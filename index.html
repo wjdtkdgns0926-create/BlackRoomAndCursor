@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.5</title>
+<title>THE BLACK ROOM · 잔광 0.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -9,7 +9,7 @@ button:disabled{opacity:.4;cursor:default}#test{margin:0}#help{min-height:72px}
 aside{gap:10px}#map{max-width:196px;width:min(100%,26vh)}#floor{font:bold 17px monospace}#progress{color:#e6bd80}#counter{font:12px monospace;color:#79ffae}meter{width:100%;height:7px;margin-top:-6px}meter::-webkit-meter-bar{background:#243139;border:none}meter::-webkit-meter-optimum-value{background:#79ffae}#gear{font-size:12px}#status{font-size:16px}
 @media(max-width:800px){#map{width:35%;top:15%}aside{gap:7px}#floor{font-size:14px}#panel button{padding:6px}#panel{padding:10px}#panel p{margin-bottom:2px}}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.5</small><div><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.6</small><div><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label>VITAL</label><b id=life></b></div><hr><div class=row><label>SECTOR MAP</label><b id=count></b></div><canvas id=map width=300 height=300></canvas>
 <div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row><label style="color:#79ffae">SAFE · 재배치</label><b id=counter></b></div><meter id=meter min=0 max=10 value=0></meter><hr><div class=row><label>강화</label><span id=gear></span></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -24,22 +24,37 @@ function beep(f,d=.1,to=f){
 }
 $('sound').onclick=()=>{audio??=new AudioContext();audio.resume();muted=!muted;$('sound').innerText=muted?'소리 켜기':'소리 끄기';beep(520)};
 function distances(i){let a=Array(N).fill(Infinity),q=[i];a[i]=0;for(let j of q)for(let k of rooms[j])if(a[k]===Infinity){a[k]=a[j]+1;q.push(k)}return a}
-const start=Math.floor(N/2),lastFloor=10,gold='#ffc87d',purple='#d09aff';
+let start,previousBoss;
+const lastFloor=10,gold='#ffc87d',purple='#d09aff';
 let floor,cleared,outside,relocated,isBoss,wins,totalSteps;
 const safe=i=>i===start,protectedRoom=i=>safe(i)||i===goal;
 let hover,fleeTime,preview,escaped;
 function fresh(){
  floor=1;totalSteps=wins=0;skills=[0,0,0];newFloor()
 }
+const cells=Array.from({length:N},(_,i)=>i);
+function neighbors(i){
+ return D.map(d=>i+d).filter(j=>j>=0&&j<N&&dist(i,j)===1)
+}
+function placeRooms(){
+ // Choose an ordered pair without using path length or repeating either role.
+ const pairs=[];
+ for(const s of cells)if(s!==start){
+   for(const g of cells)if(g!==s&&g!==previousBoss)pairs.push([s,g])
+ }
+ [start,goal]=pick(pairs);
+ previousBoss=goal
+}
 function newFloor(){
+ placeRooms();
  outside=0;cleared=relocated=isBoss=false;
  hover=null;preview=escaped=false;enemies=[];shots=[];
  rooms=Array.from({length:N},()=>[]);room=start;let stack=[room],visited=new Set(stack);
  function connect(i,j){rooms[i].push(j);rooms[j].push(i)}
- while(stack.length){let i=stack.at(-1),a=D.map(d=>d+i).filter(j=>j>=0&&j<N&&dist(i,j)==1&&!visited.has(j));if(!a.length){stack.pop();continue}let j=pick(a);connect(i,j);visited.add(j);stack.push(j)}
+ while(stack.length){let i=stack.at(-1),a=neighbors(i).filter(j=>!visited.has(j));if(!a.length){stack.pop();continue}let j=pick(a);connect(i,j);visited.add(j);stack.push(j)}
  rooms.forEach((r,i)=>{for(let j of [i+1,i+n])if(j<N&&dist(i,j)==1&&!r.includes(j)&&Math.random()<.22)connect(i,j)});
- if(rooms[start].length<2)connect(start,pick(D.map(d=>start+d).filter(j=>!rooms[start].includes(j))));
- let a=distances(room);goal=a.indexOf(Math.max(...a));seen=new Set([room]);
+ if(rooms[start].length<2)connect(start,pick(neighbors(start).filter(j=>!rooms[start].includes(j))));
+ seen=new Set([room]);
  steps=clock=warning=0;shadows=[];spawned=practice=paused=false;hp=cfg.life;p={x:360,y:360};mode='walk';panel.innerHTML='';fx=[];inv=0;target=null
 }
 $('reset').onclick=fresh;
@@ -118,7 +133,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.innerHTML='<label>THE BLACK ROOM　 /　 0.5</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.innerHTML='';f()};panel.append(b)})
+ panel.innerHTML='<label>THE BLACK ROOM　 /　 0.6</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.innerHTML='';f()};panel.append(b)})
 }
 function beginFight(){
  mode='fight';charge=cd=0;hover=null;p=target?{x:clamp(target.x),y:clamp(target.y)}:{x:360,y:360};nextWave()
@@ -331,8 +346,8 @@ function draw(){
  let j=room+D[i],open=rooms[room].includes(j),warn=open&&danger(j);
  for(let k=0;k<12;k++){if(open&&k>=5&&k<=6)continue;rect(k*60+2,6,56,22,dim?'#141a21':'#25323c');rect(k*60+2,26,56,2,combat?'#71313f':'#42505c')}
  if(open){
- let special=protectedRoom(j);
- let col=combat?red:safe(j)?green:j===goal?gold:dim?'#a9b2b9':blue;
+ let special=!preview&&protectedRoom(j);
+ let col=combat?red:!preview&&safe(j)?green:j===goal?gold:dim?'#a9b2b9':blue;
  if(!combat){
    if(j===goal)rect(276,0,168,77,'#040307');
    c.globalAlpha=hover===j?.35:j===goal?.045:.15;rect(277,0,166,76,col);c.globalAlpha=1;
@@ -347,7 +362,7 @@ function draw(){
  }
  c.shadowBlur=20;c.shadowColor=col;rect(287,0,146,3,col);for(let x of [282,433])rect(x,4,5,28,col);c.shadowBlur=0;
  if(combat){for(let x=290;x<430;x+=14)line(x,28,x+12,6,red,4)}
- else{let y=20+4*Math.sin(t*4);line(344,y+10,360,y,col,3);line(360,y,376,y+10,col,3);c.save();c.translate(360,59);c.rotate(-i*Math.PI/2);label(safe(j)?'SAFE':j===goal?(cleared?'EXIT':'BOSS'):seen.has(j)?'방문':'이동',0,5,col,15);c.restore()}
+ else{let y=20+4*Math.sin(t*4);line(344,y+10,360,y,col,3);line(360,y,376,y+10,col,3);c.save();c.translate(360,59);c.rotate(-i*Math.PI/2);label(!preview&&safe(j)?'SAFE':j===goal?(cleared?'EXIT':'BOSS'):seen.has(j)?'방문':'이동',0,5,col,15);c.restore()}
  }
  c.restore()
  }
