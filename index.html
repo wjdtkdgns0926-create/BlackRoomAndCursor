@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.10</title>
+<title>THE BLACK ROOM · 잔광 0.11</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -33,8 +33,11 @@ dialog::backdrop{background:#010609d9;backdrop-filter:blur(4px)}
 #avgStats{font-size:12px;color:#dcf8f3}#build #avgHint{margin:5px 0 0;line-height:1.5;font-size:11px;color:#acc6cb;word-break:keep-all}
 #avgBox.applied{border-color:#79ffae}#avgBox.applied #avgStats{color:#79ffae}
 @media(max-width:500px){#avgBox{padding:7px;margin:7px 0}#avgBox .row{gap:5px}#build #avgBtn{width:100%}#fields{margin:10px 0}#build #floorInfo{font-size:11px}}
+#panel.rewards button:disabled{opacity:.65;background:#152028;color:#a5b2ba;border-color:#31434c;cursor:default}
+#panel.rewards button:not(:disabled):hover{background:var(--cyan);color:#071318}
+#loadout{word-break:keep-all;font-size:11px}#build #limitInfo{margin:4px 0;line-height:1.45}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.10</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">능력치 설정 · 시작</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.11</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">능력치 설정 · 시작</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -44,8 +47,8 @@ dialog::backdrop{background:#010609d9;backdrop-filter:blur(4px)}
 <p id=floorInfo></p>
 <div class=row><button type=button id=defaults>기본값</button><button type=button id=copyStats>현재 능력치 가져오기</button><button type=button id=lastStats>최근 설정</button></div>
 <div id=avgBox><div class=row><button type=button id=avgBtn>전체 탐험 평균 적용</button><span id=avgStats></span></div><p id=avgHint aria-live=polite></p></div>
-<div id=fields></div>
-<p id=note>직접 입력하거나 − / + 버튼으로 조절하세요. 시작하면 진행 중인 판이 초기화됩니다.</p>
+<p id=limitInfo style="color:#ffce88"></p><div id=fields></div>
+<p id=note>불러온 수치는 층별 한도까지 적용됩니다. 시작하면 진행 중인 판이 초기화됩니다.</p>
 <div class=row><button class=primary id=launch type=submit></button></div>
 </form></dialog>
 <script>
@@ -66,14 +69,25 @@ const balance=f=>({
  size:5+Math.floor((f-1)/2),
  count:3+Math.floor((f-1)/2),
  attack:18+1.5*(f-1),
- defense:4*(f-1)
+ hpScale:1+.3*(f-1),
+ defense:5.5*(f-1)
 });
 const defaults={max:100,hp:100,armor:0,sweep:1,radius:95,pulse:2,shot:5};
-let base={...defaults};
-const maxHP=()=>base.max+skills[4]*20;
-const armor=()=>base.armor+skills[3]*10;
-const sweep=()=>base.sweep+skills[0];
-const radius=()=>base.radius+skills[1]*35;
+const increments={sweep:.4,radius:8,armor:4,max:8};
+const perFloor=6,absoluteRadius=215;
+let used=0,base={...defaults};
+function limits(f){
+ const cap={};
+ for(const [key,amount] of Object.entries(increments))cap[key]=Number((defaults[key]+2*f*amount).toFixed(1));
+ cap.radius=Math.min(cap.radius,absoluteRadius);
+ return cap
+}
+let caps;
+function upgraded(key,index){return Math.min(caps[key],Number((base[key]+skills[index]*increments[key]).toFixed(1)))}
+const maxHP=()=>upgraded('max',4);
+const armor=()=>upgraded('armor',3);
+const sweep=()=>upgraded('sweep',0);
+const radius=()=>Math.min(absoluteRadius,upgraded('radius',1));
 const hpPercent=()=>100*hp/maxHP();
 const fmt=v=>Number(v.toFixed(1));
 const percent=()=>hp>0&&hpPercent()<.1?'<0.1%':hpPercent().toFixed(1)+'%';
@@ -81,12 +95,12 @@ const zoneName=i=>String.fromCharCode(65+[...zones].indexOf(i));
 for(let i=1;i<=lastFloor;i++)$('level').add(new Option(i+'층',i));
 const setup=$('setup'),build=$('build'),fields=$('fields');
 const specs=[
- ['max','최대 HP',20,1,10000],['hp','시작 HP',10,.1,10000],
- ['armor','방어력',10,0,10000],['sweep','스윕 공격력',1,.1,1000],
- ['radius','클릭 반경',35,1,2000],['pulse','클릭 공격력',1,.1,1000],
+ ['max','최대 HP',8,1,10000],['hp','시작 HP',10,.1,10000],
+ ['armor','방어력',4,0,10000],['sweep','스윕 공격력',.4,.1,1000],
+ ['radius','클릭 반경',8,1,absoluteRadius],['pulse','클릭 공격력',1,.1,1000],
  ['shot','충전 사격 공격력',1,.1,1000]
 ];
-const inputs={},storageKey='blackroom.lastBuild.v1';
+const inputs={},storageKey='blackroom.lastBuild.v2';
 const readBuild=()=>Object.fromEntries(specs.map(([k])=>[k,inputs[k].valueAsNumber]));
 const validBuild=b=>b&&specs.every(([k,,step,lo,hi])=>Number.isFinite(b[k])&&b[k]>=lo&&b[k]<=hi)&&b.hp<=b.max;
 let lastBuild=null,priorMax;
@@ -103,20 +117,32 @@ for(const [k,label,step,lo,hi] of specs){
  })
 }
 const estimate=document.createElement('div');estimate.id='estimate';estimate.setAttribute('aria-live','polite');fields.append(estimate);
-// Completed full explorations of floors 1–9. Keep the unrounded means until filling the form.
-const rewardTotals=[23748,23709,35545,35685,49913,50116,67521,67068,86497];
+// Per floor: reward count, then cumulative levels of sweep, radius, armor and max HP across 2,500 runs.
+const samples=[
+ [23748,3311,3348,3361,3278],
+ [23709,6545,6658,6717,6637],
+ [35545,10214,10396,10383,10296],
+ [35685,13943,14146,13996,13995],
+ [49913,17843,17831,17668,17718],
+ [50116,21591,21506,21414,21537],
+ [67521,25272,25179,25271,25324],
+ [67068,29065,28788,29051,29142],
+ [86497,32886,31796,33112,33252]
+];
 function fullExplore(f){
- const rewards=rewardTotals.slice(0,f-1).reduce((sum,v)=>sum+v,0)/2500;
- const each=rewards/5;
- const max=fmt(defaults.max+20*each);
- return {rewards,stats:{...defaults,max,hp:max,armor:fmt(10*each),sweep:fmt(defaults.sweep+each),radius:fmt(defaults.radius+35*each)}}
+ const rewards=samples.slice(0,f-1).reduce((sum,v)=>sum+v[0],0)/2500;
+ const levels=f===1?[0,0,0,0]:samples[f-2].slice(1).map(v=>v/2500);
+ const stats={...defaults};
+ ['sweep','radius','armor','max'].forEach((key,i)=>stats[key]=fmt(defaults[key]+increments[key]*levels[i]));
+ stats.hp=stats.max;
+ return {rewards,upgrades:levels.reduce((a,b)=>a+b),stats}
 }
 function avgNotice(state){
- const f=Number($('level').value),{rewards}=fullExplore(f);
+ const f=Number($('level').value),{rewards,upgrades}=fullExplore(f);
  const prefix=state==='applied'?'적용 완료 · 직접 조정 가능':state==='edited'?'평균에서 조정 중':'';
  $('avgBox').classList.toggle('applied',!!prefix);
- $('avgStats').textContent=f===1?'1층 · 이전 강화 없음':(f===2?'1층':'1~'+(f-1)+'층')+' 평균 보상 '+rewards.toFixed(1)+'회';
- $('avgHint').textContent=(prefix?prefix+' / ':'')+(f===1?'첫 층은 기본 능력치로 시작합니다.':'이전 층 전체 탐험 시뮬레이션 기준. 회복 포함 5종 균등 선택 가정 · 누적 강화 '+(rewards*.8).toFixed(1)+'회')
+ $('avgStats').textContent=f===1?'1층 · 이전 강화 없음':(f===2?'1층':'1~'+(f-1)+'층')+' 평균 일반전 '+rewards.toFixed(1)+'회';
+ $('avgHint').textContent=(prefix?prefix+' / ':'')+(f===1?'첫 층은 기본 능력치로 시작합니다.':'이전 층 전체 탐험 시뮬레이션 기준. 층별 한도 반영 · 누적 강화 '+upgrades.toFixed(1)+'회')
 }
 $('avgBtn').onclick=()=>{
  fillBuild(fullExplore(Number($('level').value)).stats);
@@ -130,13 +156,18 @@ function refreshBuild(changed){
    inputs.hp.max=max;priorMax=max
  }
  const b=readBuild(),f=Number($('level').value);
+ const over=Object.keys(increments).find(k=>b[k]>Number(inputs[k].max));
  const valid=validBuild(b)&&Object.values(inputs).every(el=>el.validity.valid);
  $('launch').disabled=!valid;
- estimate.textContent=valid?'피격당 피해 '+fmt(balance(f).attack*100/(100+b.armor))+' HP · 시작 체력 '+(b.hp/b.max*100).toFixed(1)+'%':b.hp>b.max?'시작 HP를 최대 HP 이하로 입력하세요.':'범위 안에서 소수 첫째 자리까지 입력하세요.'
+ estimate.textContent=valid?'피격당 피해 '+fmt(balance(f).attack*100/(100+b.armor))+' HP · 시작 체력 '+(b.hp/b.max*100).toFixed(1)+'%':over?specs.find(x=>x[0]===over)[1]+' 한도는 '+inputs[over].max+'입니다.':b.hp>b.max?'시작 HP를 최대 HP 이하로 입력하세요.':'범위 안에서 소수 첫째 자리까지 입력하세요.'
 }
 function fillBuild(b){
  avgNotice();
- for(const [k] of specs)inputs[k].value=b[k];
+ const lim=limits(Number($('level').value));
+ for(const [k] of specs){
+   if(k in lim)inputs[k].max=lim[k];
+   inputs[k].value=Math.min(b[k],lim[k]??(k==='hp'?Math.min(b.max,lim.max):Infinity))
+ }
  refreshBuild()
 }
 $('defaults').onclick=()=>fillBuild(defaults);
@@ -145,7 +176,9 @@ $('copyStats').onclick=()=>fillBuild({...base,hp:Math.max(.1,fmt(hp)),max:fmt(ma
 $('jump').onclick=()=>{
  const f=Number($('level').value),b=balance(f);
  $('setupTitle').textContent=f+'층 시작 능력치';
- $('floorInfo').textContent=b.size+'×'+b.size+' 미로　·　일반전 '+b.count+'마리　·　적 공격 '+b.attack+' / 방어 '+b.defense+'%';
+ $('floorInfo').textContent=b.size+'×'+b.size+' 미로　·　일반전 '+b.count+'마리　·　적 공격 '+b.attack+' / 방어 '+b.defense+'% · HP ×'+fmt(b.hpScale);
+ const lim=limits(f);
+ $('limitInfo').textContent='이번 층 한도 · HP '+lim.max+' / 방어 '+lim.armor+' / 스윕 '+lim.sweep+' / 반경 '+lim.radius+' (최대 215)';
  $('launch').textContent=f+'층 시작';
  $('lastStats').disabled=!lastBuild;
  $('copyStats').disabled=hp<=0||maxHP()>10000||sweep()>1000||radius()>2000||armor()>10000;
@@ -191,6 +224,7 @@ function addSafeZones(){
  }
 }
 function newFloor(){
+ used=0;caps=limits(floor);
  placeRooms();
  cleared=relocated=isBoss=false;
  hover=null;preview=escaped=false;enemies=[];shots=[];
@@ -284,7 +318,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.10</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.11</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function beginFight(){
  mode='fight';charge=cd=0;hover=null;p=target?{x:clamp(target.x),y:clamp(target.y)}:{x:360,y:360};nextWave()
@@ -320,7 +354,8 @@ function nextWave(){
  const lineup=isBoss?['gate']:practice?['shooter','hunter','caster']:['shooter',pick(['hunter','caster']),pick(['shooter','hunter','caster'])];
  if(!isBoss&&!practice)while(lineup.length<packSize)lineup.push(pick(['shooter','hunter','caster']));
  enemies=lineup.map((kind,i)=>{
-   const {hp:max,r,color}=types[kind],a=i*tau/lineup.length+.4;
+   const {hp:raw,r,color}=types[kind],a=i*tau/lineup.length+.4;
+   const max=fmt(raw*balance(floor).hpScale);
    return {kind,color,x:isBoss?360:360+222*Math.cos(a),y:isBoss?280:360+222*Math.sin(a),
    hp:max,max,attack:balance(floor).attack,defense:balance(floor).defense,r,time:1.15+i*.3,a,hit:0,pattern:0,zone:null}
  });beep(260,.22,660)
@@ -342,21 +377,32 @@ function reward(){
    cleared=true;isBoss=false;mode='walk';targetsReset();p={x:360,y:360};inv=0;
    return
  }
- const choices=[
-   [0,'칼날','스윕 피해 +1'],[1,'파동','클릭 반경 +35'],
-   [3,'방어력','방어력 +10'],[4,'최대 생명력','최대·현재 HP +20'],
-   [2,'체력 회복','최대 HP의 40% 회복']
- ];
- modal('문이 열렸다','보상 하나를 선택하세요. 강화는 다음 층에도 유지됩니다.',choices.map(([i,name,note])=>[
-   name+'<small>'+note+'</small>',()=>{
-     skills[i]++;
-     if(i===2)hp=Math.min(maxHP(),hp+maxHP()*.4);
-     if(i===4)hp=Math.min(maxHP(),hp+20);
-     p={x:360,y:360};mode='walk';fx=[];inv=0
+ const options=[
+   [0,'칼날','스윕','sweep',sweep()],
+   [1,'파동','반경','radius',radius()],
+   [3,'방어력','방어','armor',armor()],
+   [4,'최대 생명력','HP','max',maxHP()]
+ ].map(([idx,name,label,key,value])=>{
+   const next=fmt(Math.min(value+increments[key],caps[key]));
+   const reason=value>=caps[key]?(key==='radius'&&value>=absoluteRadius?'최대 반경 도달':'능력치 한도 도달'):used>=perFloor?'이번 층 강화 소진':'';
+   return {idx,name,detail:reason||label+' '+value+' → '+next,disabled:!!reason}
+ });
+ options.push({idx:2,name:'체력 회복',detail:'최대 HP의 40% · 횟수 차감 없음',disabled:hp>=maxHP()});
+ const leave=()=>{p={x:360,y:360};mode='walk';fx=[];inv=0};
+ if(options.every(o=>o.disabled)){leave();return}
+ modal('문이 열렸다','이번 층 강화 '+used+' / '+perFloor+'회 사용 · 다음 층에도 능력치 유지',options.map(o=>[
+   o.name+'<small>'+o.detail+'</small>',()=>{
+     if(o.disabled)return;
+     if(o.idx===2)hp=Math.min(maxHP(),hp+maxHP()*.4);
+     else{
+       const before=maxHP();skills[o.idx]++;used++;
+       if(o.idx===4)hp=Math.min(maxHP(),hp+(maxHP()-before))
+     }
+     leave()
    }
  ]));
  panel.classList.add('rewards');
- panel.lastElementChild.disabled=hp>=maxHP()
+ panel.querySelectorAll('button').forEach((button,i)=>button.disabled=options[i].disabled)
 }
 function hit(e,d){e.hp-=d*(1-e.defense/100);if(e.hp<1e-8)e.hp=0;fx.push({x:e.x,y:e.y,r:42,time:.21,color:red});beep(e.hp<=0?170:720,.09,220)}
 function move(q){
@@ -596,7 +642,7 @@ function draw(){
  $('life').style.color=tint;$('life').textContent=percent();
  $('vital').textContent='HP '+fmt(hp)+' / '+fmt(maxHP());
  $('count').textContent=preview?'ㄱ자 통로 예시':seen.size+' / '+N;$('step').textContent=steps+' 이동';
- $('loadout').textContent='스윕 '+fmt(sweep())+' · 반경 '+fmt(radius())+' · 클릭 '+base.pulse+' · 사격 '+base.shot;
+ $('loadout').textContent='강화 '+used+'/'+perFloor+' · 스윕 '+fmt(sweep())+' · 반경 '+fmt(radius())+' · 클릭 '+base.pulse+' · 사격 '+base.shot;
  $('freeze').disabled=!['fight','flee','walk'].includes(mode);
  $('demo').disabled=$('test').disabled=mode!=='walk'||paused;$('test').style.opacity=$('test').disabled?.4:1;
  let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','강화를 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'처음부터에서 다시 도전할 수 있습니다.',blue]:combat?isBoss?['수문장','방사형 탄환과 황금색 폭발을 피하세요. 생명이 절반 이하가 되면 공격이 빨라집니다.',gold]:[practice?'전투 연습':'일반 전투','붉은 사수는 탄환, 주황 추격자는 근접 공격, 보라 술사는 지연 폭발을 사용합니다.',red]:a?['수문장 처치',floor===lastFloor?'EXIT를 클릭하면 10층에서 탈출합니다.':'EXIT를 클릭하면 다음 층으로 이동합니다. 생명은 회복되고 강화는 유지됩니다.',gold]:relocated?['재배치 완료','검은 방을 통로 세 칸 이상 떨어진 곳으로 옮겼습니다.',green]:dim?['바로 옆에 있습니다','몬스터조차 이곳을 피합니다. 검은 방에 들어가면 생명이 남아 있어도 즉시 패배합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:safe(room)?['세이프 존',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'')+'각 SAFE는 따로 충전됩니다. 준비된 곳에 들어가면 검은 방이 재배치됩니다.',green]:['미로 탐색','어두운 BOSS 문을 찾으세요. 준비된 녹색 문으로 들어가면 검은 방이 재배치됩니다.',blue];
