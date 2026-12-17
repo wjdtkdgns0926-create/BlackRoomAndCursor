@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.8</title>
+<title>THE BLACK ROOM · 잔광 0.9</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -14,15 +14,36 @@ aside{gap:10px}#map{max-width:196px;width:min(100%,26vh)}#floor{font:bold 17px m
 #life{font:bold 16px monospace;letter-spacing:0}#health{width:100%;height:8px;border:0;border-radius:5px;overflow:hidden;accent-color:var(--hp)}#health::-webkit-progress-bar{background:#24333c}#health::-webkit-progress-value{background:var(--hp);transition:width .18s}#enemyStats{color:#ffb28f}#armor{color:#addbea}#zonesUI{gap:5px}#zonesUI span{flex:1;text-align:center;padding:6px 1px;font:12px monospace;background:#142329;border-radius:4px;color:#abbdc6;border:1px solid #263942}#zonesUI .ready{color:var(--safe);background:#102c24}#zonesUI .here{border-color:var(--safe)}#gear{text-align:right;word-break:keep-all}aside{gap:7px}#help{min-height:66px}#map{max-width:195px}
 #panel.rewards{grid-template-columns:repeat(2,minmax(0,175px));gap:7px}#panel.rewards label,#panel.rewards h2,#panel.rewards p,#panel.rewards button:last-child{grid-column:1/-1}#panel.rewards button{margin:0}#panel.rewards p{margin-bottom:3px}
 @media(max-width:800px){header{flex-wrap:wrap;margin:8px 0}header button,select{padding:6px;font-size:11px}#map{max-width:35%}#zonesUI span{font-size:10px}#panel.rewards{gap:4px}#panel.rewards h2{margin:2px}#panel.rewards button{font-size:13px}#panel button small{font-size:11px;margin-top:2px}#gear{font-size:10px}#help{min-height:0}.controls{gap:3px}}
+dialog{color:#edfaff;background:#0e181f;border:1px solid #3b5967;border-radius:12px;width:min(94vw,530px);max-height:94dvh;padding:clamp(14px,3vw,24px);box-shadow:0 22px 70px #0009}
+dialog::backdrop{background:#010609d9;backdrop-filter:blur(4px)}
+#build h2{font-size:21px;margin:0}#build p{font-size:12px;margin:8px 0}#build button{padding:8px 10px;font-size:12px}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:16px 0}
+.stat label{display:block;font:600 13px "Malgun Gothic",sans-serif;color:#c7dce4;letter-spacing:0;margin-bottom:5px}
+.stat>div{display:flex;align-items:stretch;background:#071015;border:1px solid #314754;border-radius:5px;overflow:hidden}
+#build .stat button{border:0;border-radius:0;font-size:18px;padding:6px 11px}
+.stat input{width:100%;min-width:0;appearance:textfield;background:transparent;color:var(--cyan);border:0;text-align:center;font:bold 16px monospace}
+.stat input::-webkit-inner-spin-button{appearance:none}
+.stat input:invalid{color:#ff8090}#estimate{font-size:12px;color:#ffcc89;align-self:center;line-height:1.7;word-break:keep-all}
+#build #launch{padding:12px;flex:1;font-size:14px}#build .row{flex-wrap:wrap}#floorInfo{color:var(--cyan);padding-bottom:8px;border-bottom:1px solid #29404b}#build #note{color:#99acb6}
+#gear{line-height:1.6}#loadout{font-size:12px;color:#b8d4dc;line-height:1.6}
+@media(max-width:560px){#fields{gap:9px}#build .stat button{padding:5px 8px}#build h2{font-size:18px}#build button{padding:7px}#loadout{font-size:10px}.controls{row-gap:6px}}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.8</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="강화 없이 선택한 층에서 새로 시작">선택 층 시작</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.9</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">능력치 설정 · 시작</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
-<div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div class=row><label>강화</label><span id=gear></span></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
+<div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
 <footer><span>문 클릭　방 이동　　 커서 이동　스윕　　 좌클릭　파동　　 우클릭　충전 사격</span><span>SAFE　안전 지대　 /　 BOSS　수문장</span></footer></main>
+<dialog id=setup aria-labelledby=setupTitle><form id=build>
+<div class=row><h2 id=setupTitle>시작 능력치</h2><button type=button id=cancel>취소</button></div>
+<p id=floorInfo></p>
+<div class=row><button type=button id=defaults>기본값</button><button type=button id=copyStats>현재 능력치 가져오기</button><button type=button id=lastStats>최근 설정</button></div>
+<div id=fields></div>
+<p id=note>직접 입력하거나 − / + 버튼으로 조절하세요. 시작하면 진행 중인 판이 초기화됩니다.</p>
+<div class=row><button class=primary id=launch type=submit></button></div>
+</form></dialog>
 <script>
 const $=id=>document.getElementById(id),game=$('game'),c=game.getContext('2d'),m=$('map').getContext('2d'),panel=$('panel'),blue='#77edff',red='#ff5268',green='#79ffae',tau=Math.PI*2;
-const cfg={delay:5,chase:.6,encounterRate:.30,life:100};
+const cfg={delay:5,chase:.6,encounterRate:.30};
 let n,N,D,cells,zones,packSize;
 const X=i=>i%n,Y=i=>Math.floor(i/n),pick=a=>a[Math.floor(Math.random()*a.length)],dist=(a,b)=>Math.max(Math.abs(X(a)-X(b)),Math.abs(Y(a)-Y(b))),clamp=x=>Math.min(674,Math.max(46,x));
 let rooms,room,goal,seen,steps,clock,shadows,spawned,mode,p,hp,skills,enemies,shots,fx,inv,cd,charge,practice,target,t=0,paused=false,audio,muted=true,warning=0;
@@ -40,19 +61,80 @@ const balance=f=>({
  attack:18+1.5*(f-1),
  defense:4*(f-1)
 });
-const maxHP=()=>cfg.life+skills[4]*20;
-const armor=()=>skills[3]*10;
+const defaults={max:100,hp:100,armor:0,sweep:1,radius:95,pulse:2,shot:5};
+let base={...defaults};
+const maxHP=()=>base.max+skills[4]*20;
+const armor=()=>base.armor+skills[3]*10;
+const sweep=()=>base.sweep+skills[0];
+const radius=()=>base.radius+skills[1]*35;
 const hpPercent=()=>100*hp/maxHP();
 const fmt=v=>Number(v.toFixed(1));
 const percent=()=>hp>0&&hpPercent()<.1?'<0.1%':hpPercent().toFixed(1)+'%';
 const zoneName=i=>String.fromCharCode(65+[...zones].indexOf(i));
 for(let i=1;i<=lastFloor;i++)$('level').add(new Option(i+'층',i));
-$('jump').onclick=()=>startRun(Number($('level').value));
+const setup=$('setup'),build=$('build'),fields=$('fields');
+const specs=[
+ ['max','최대 HP',20,1,10000],['hp','시작 HP',10,.1,10000],
+ ['armor','방어력',10,0,10000],['sweep','스윕 공격력',1,.1,1000],
+ ['radius','클릭 반경',35,1,2000],['pulse','클릭 공격력',1,.1,1000],
+ ['shot','충전 사격 공격력',1,.1,1000]
+];
+const inputs={},storageKey='blackroom.lastBuild.v1';
+const readBuild=()=>Object.fromEntries(specs.map(([k])=>[k,inputs[k].valueAsNumber]));
+const validBuild=b=>b&&specs.every(([k,,step,lo,hi])=>Number.isFinite(b[k])&&b[k]>=lo&&b[k]<=hi)&&b.hp<=b.max;
+let lastBuild=null,priorMax;
+try{const b=JSON.parse(localStorage.getItem(storageKey));if(validBuild(b))lastBuild=b}catch{}
+for(const [k,label,step,lo,hi] of specs){
+ const el=document.createElement('div');el.className='stat';
+ el.innerHTML='<label for="field-'+k+'">'+label+'</label><div><button type="button" aria-label="'+label+' 감소">−</button><input id="field-'+k+'" type="number" inputmode="decimal" required step="0.1" min="'+lo+'" max="'+hi+'"><button type="button" aria-label="'+label+' 증가">+</button></div>';
+ fields.append(el);const input=inputs[k]=el.querySelector('input');
+ input.oninput=()=>refreshBuild(k);
+ el.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+   const v=Number.isFinite(input.valueAsNumber)?input.valueAsNumber:defaults[k];
+   input.value=fmt(Math.max(lo,Math.min(Number(input.max),v+(i?step:-step))));
+   refreshBuild(k)
+ })
+}
+const estimate=document.createElement('div');estimate.id='estimate';estimate.setAttribute('aria-live','polite');fields.append(estimate);
+function refreshBuild(changed){
+ const max=inputs.max.valueAsNumber;
+ if(inputs.max.validity.valid){
+   if(changed==='max'&&inputs.hp.valueAsNumber===priorMax)inputs.hp.value=max;
+   inputs.hp.max=max;priorMax=max
+ }
+ const b=readBuild(),f=Number($('level').value);
+ const valid=validBuild(b)&&Object.values(inputs).every(el=>el.validity.valid);
+ $('launch').disabled=!valid;
+ estimate.textContent=valid?'피격당 피해 '+fmt(balance(f).attack*100/(100+b.armor))+' HP · 시작 체력 '+(b.hp/b.max*100).toFixed(1)+'%':b.hp>b.max?'시작 HP를 최대 HP 이하로 입력하세요.':'범위 안에서 소수 첫째 자리까지 입력하세요.'
+}
+function fillBuild(b){
+ for(const [k] of specs)inputs[k].value=b[k];
+ refreshBuild()
+}
+$('defaults').onclick=()=>fillBuild(defaults);
+$('lastStats').onclick=()=>fillBuild(lastBuild);
+$('copyStats').onclick=()=>fillBuild({...base,hp:Math.max(.1,fmt(hp)),max:fmt(maxHP()),armor:fmt(armor()),sweep:fmt(sweep()),radius:fmt(radius())});
+$('jump').onclick=()=>{
+ const f=Number($('level').value),b=balance(f);
+ $('setupTitle').textContent=f+'층 시작 능력치';
+ $('floorInfo').textContent=b.size+'×'+b.size+' 미로　·　일반전 '+b.count+'마리　·　적 공격 '+b.attack+' / 방어 '+b.defense+'%';
+ $('launch').textContent=f+'층 시작';
+ $('lastStats').disabled=!lastBuild;
+ $('copyStats').disabled=hp<=0||maxHP()>10000||sweep()>1000||radius()>2000||armor()>10000;
+ fillBuild(lastBuild||defaults);setup.showModal()
+};
+$('cancel').onclick=()=>setup.close();
+build.onsubmit=e=>{
+ e.preventDefault();const b=readBuild();if(!validBuild(b))return;
+ lastBuild=b;try{localStorage.setItem(storageKey,JSON.stringify(b))}catch{}
+ setup.close();startRun(Number($('level').value),b)
+};
 const safe=i=>zones.has(i),protectedRoom=i=>safe(i)||i===goal;
 let hover,fleeTime,preview,escaped;
 function fresh(){startRun(1)}
-function startRun(first){
- floor=first;totalSteps=wins=0;skills=[0,0,0,0,0];newFloor()
+function startRun(first,stats=defaults){
+ base={...stats};
+ floor=first;totalSteps=wins=0;skills=[0,0,0,0,0];newFloor();hp=base.hp
 }
 function neighbors(i){
  return D.map(d=>i+d).filter(j=>j>=0&&j<N&&dist(i,j)===1)
@@ -174,7 +256,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.8</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.9</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function beginFight(){
  mode='fight';charge=cd=0;hover=null;p=target?{x:clamp(target.x),y:clamp(target.y)}:{x:360,y:360};nextWave()
@@ -185,8 +267,8 @@ function trial(){
    const state=[hp,skills,p,escaped,hover];
    resumeMaze=()=>{[hp,skills,p,escaped,hover]=state;practice=isBoss=false;mode='walk';targetsReset();inv=0}
  }
- practice=true;mode='ready';hp=cfg.life;skills=[0,0,0,0,0];isBoss=false;targetsReset();
- modal('전투 연습','붉은 사수의 탄환, 주황색 추격자의 근접 공격, 보라색 술사의 폭발 지대를 피하세요. 연습 결과는 미로에 영향을 주지 않습니다.',[
+ practice=true;mode='ready';hp=maxHP();isBoss=false;targetsReset();
+ modal('전투 연습','붉은 사수의 탄환, 주황색 추격자의 근접 공격, 보라색 술사의 폭발 지대를 피하세요. 현재 능력치와 최대 HP로 연습하며, 종료하면 원래 HP로 돌아갑니다.',[
  ['일반 몬스터 3종',beginFight],['보스 · 수문장',()=>{isBoss=true;beginFight()}],['미로로 돌아가기',resumeMaze]])
 }
 function targetsReset(){shots=[];enemies=[];fx=[];target=null}
@@ -223,7 +305,7 @@ function end(outcome){
  if(practice)return modal('전투 연습 종료',why+'<br>실제 미로의 생명은 그대로입니다.',[['미로로 돌아가기',resumeMaze],['다시 연습',trial]]);
  modal(win?'탈출 성공':'GAME OVER',why+'<br><br>'+stats,[['1층부터 시작',fresh]])
 }
-const names=['칼날','파동','회복','방어','생명'];
+
 function reward(){
  mode='reward';beep(540,.4,980);
  if(practice)return modal('전투 연습 완료','남은 생명 '+percent()+'　·　실전에서는 승리 후 강화를 선택합니다.',[['미로로 돌아가기',resumeMaze],['다시 연습',trial]]);
@@ -241,7 +323,7 @@ function reward(){
    name+'<small>'+note+'</small>',()=>{
      skills[i]++;
      if(i===2)hp=Math.min(maxHP(),hp+maxHP()*.4);
-     if(i===4)hp+=20;
+     if(i===4)hp=Math.min(maxHP(),hp+20);
      p={x:360,y:360};mode='walk';fx=[];inv=0
    }
  ]));
@@ -253,16 +335,16 @@ function move(q){
  let u=clamp(q.x),v=clamp(q.y),x=u-p.x,y=v-p.y,L=x*x+y*y;
  if(L>1){
  fx.push({...p,u,v,time:.16});
- for(let e of enemies){let a=Math.max(0,Math.min(1,((e.x-p.x)*x+(e.y-p.y)*y)/L));if(e.hp>0&&e.hit<=0&&Math.hypot(e.x-p.x-a*x,e.y-p.y-a*y)<e.r+13){hit(e,1+skills[0]);e.hit=.26}}
+ for(let e of enemies){let a=Math.max(0,Math.min(1,((e.x-p.x)*x+(e.y-p.y)*y)/L));if(e.hp>0&&e.hit<=0&&Math.hypot(e.x-p.x-a*x,e.y-p.y-a*y)<e.r+13){hit(e,sweep());e.hit=.26}}
  }
  p={x:u,y:v}
 }
 function clickAttack(){
- if(cd>0)return;cd=.38;let r=95+skills[1]*35;fx.push({...p,r,time:.21,color:blue});beep(450,.14,90);
- for(let e of enemies)if(Math.hypot(e.x-p.x,e.y-p.y)<r+e.r)hit(e,2)
+ if(cd>0)return;cd=.38;let r=radius();fx.push({...p,r,time:.21,color:blue});beep(450,.14,90);
+ for(let e of enemies)if(Math.hypot(e.x-p.x,e.y-p.y)<r+e.r)hit(e,base.pulse)
 }
 function fire(){
- if(charge<3||!enemies.length)return;charge=0;let d=e=>Math.hypot(e.x-p.x,e.y-p.y),e=enemies.reduce((a,b)=>d(a)<d(b)?a:b);fx.push({...p,u:e.x,v:e.y,time:.22});hit(e,5);beep(1250,.22,170)
+ if(charge<3||!enemies.length)return;charge=0;let d=e=>Math.hypot(e.x-p.x,e.y-p.y),e=enemies.reduce((a,b)=>d(a)<d(b)?a:b);fx.push({...p,u:e.x,v:e.y,time:.22});hit(e,base.shot);beep(1250,.22,170)
 }
 function hurt(attack){
  if(inv>0)return;
@@ -346,8 +428,8 @@ game.onpointerdown=e=>{
 };
 $('freeze').onclick=pause;
 function pause(){if(!['walk','fight','flee'].includes(mode))return;paused=!paused;target=null;if(paused)modal('일시정지','',[['계속하기',pause],['처음부터',fresh]]);else panel.innerHTML=''}
-window.onblur=()=>{if(!paused)pause()};
-window.onkeydown=e=>{if(e.key==='Escape'&&!e.repeat)pause()};
+window.onblur=()=>{if(!paused&&!setup.open)pause()};
+window.onkeydown=e=>{if(!setup.open&&e.key==='Escape'&&!e.repeat)pause()};
 function circle(x,y,r,col,glow=0){c.fillStyle=c.shadowColor=col;c.shadowBlur=glow;c.beginPath();c.arc(x,y,r,0,tau);c.fill();c.shadowBlur=0}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function line(x,y,u,v,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
@@ -478,20 +560,20 @@ function draw(){
  }).join('');
  if($('zonesUI').innerHTML!==zoneHtml)$('zonesUI').innerHTML=zoneHtml;
  const stats=balance(floor);
- $('armor').textContent='방어 '+armor();
+ $('armor').textContent='방어 '+fmt(armor());
  $('enemyStats').textContent='적 공격 '+stats.attack+' · 방어 '+stats.defense+'%';
  $('health').value=hpPercent();
  const tint=hpPercent()<=25?red:hpPercent()<=50?gold:blue;
  $('health').style.setProperty('--hp',tint);
  $('life').style.color=tint;$('life').textContent=percent();
- $('vital').textContent='HP '+fmt(hp)+' / '+maxHP();
+ $('vital').textContent='HP '+fmt(hp)+' / '+fmt(maxHP());
  $('count').textContent=preview?'ㄱ자 통로 예시':seen.size+' / '+N;$('step').textContent=steps+' 이동';
- $('gear').textContent=skills.map((v,i)=>v&&i!==2?names[i]+' ×'+v:'').filter(Boolean).join(' · ')||'없음';
+ $('loadout').textContent='스윕 '+fmt(sweep())+' · 반경 '+fmt(radius())+' · 클릭 '+base.pulse+' · 사격 '+base.shot;
  $('freeze').disabled=!['fight','flee','walk'].includes(mode);
  $('demo').disabled=$('test').disabled=mode!=='walk'||paused;$('test').style.opacity=$('test').disabled?.4:1;
  let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','강화를 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'처음부터에서 다시 도전할 수 있습니다.',blue]:combat?isBoss?['수문장','방사형 탄환과 황금색 폭발을 피하세요. 생명이 절반 이하가 되면 공격이 빨라집니다.',gold]:[practice?'전투 연습':'일반 전투','붉은 사수는 탄환, 주황 추격자는 근접 공격, 보라 술사는 지연 폭발을 사용합니다.',red]:a?['수문장 처치',floor===lastFloor?'EXIT를 클릭하면 10층에서 탈출합니다.':'EXIT를 클릭하면 다음 층으로 이동합니다. 생명은 회복되고 강화는 유지됩니다.',gold]:relocated?['재배치 완료','검은 방을 통로 세 칸 이상 떨어진 곳으로 옮겼습니다.',green]:dim?['바로 옆에 있습니다','몬스터조차 이곳을 피합니다. 검은 방에 들어가면 생명이 남아 있어도 즉시 패배합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:safe(room)?['세이프 존',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'')+'각 SAFE는 따로 충전됩니다. 준비된 곳에 들어가면 검은 방이 재배치됩니다.',green]:['미로 탐색','어두운 BOSS 문을 찾으세요. 준비된 녹색 문으로 들어가면 검은 방이 재배치됩니다.',blue];
  $('status').textContent=title;$('status').style.color=col;$('help').textContent=desc;
 }
-let last=performance.now();function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;if(!paused){t+=dt;if(mode==='walk')walk(dt);else if(mode==='fight')fight(dt);else if(mode==='flee')runAway(dt)}draw();requestAnimationFrame(loop)}
+let last=performance.now();function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;if(!paused&&!setup.open){t+=dt;if(mode==='walk')walk(dt);else if(mode==='fight')fight(dt);else if(mode==='flee')runAway(dt)}draw();requestAnimationFrame(loop)}
 fresh();requestAnimationFrame(loop)
 </script></html>
