@@ -1,0 +1,245 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>THE BLACK ROOM · 잔광 0.4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
+main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
+@media(max-width:800px){main{min-width:0;width:min(96vw,600px)}article{display:block}aside{margin-top:8px;padding:12px 12px 12px 40%;gap:6px}#map{position:absolute;left:2%;width:35%;top:14%}h1{font-size:16px}header small,footer{display:none}#help{min-height:0}#panel button{padding:7px}h2{font-size:21px}#panel p{font-size:13px}}
+button:disabled{opacity:.4;cursor:default}#test{margin:0}#help{min-height:72px}
+@media(max-width:560px){header button,aside button{padding:7px 5px;font-size:11px}h1{letter-spacing:0;font-size:14px}}
+</style>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.4</small><div><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>새 미로</button></div></header>
+<article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
+<aside><div class=row><label>VITAL</label><b id=life></b></div><hr><div class=row><label>SECTOR MAP</label><b id=count></b></div><canvas id=map width=300 height=300></canvas>
+<div class=row><span id=status></span><label id=step></label></div><p id=help></p><hr><div class=row><label>강화</label><span id=gear></span></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
+<footer><span>문 클릭　방 이동　　 커서 이동　스윕　　 좌클릭　파동　　 우클릭　충전 사격</span><span>5 × 5　/　검은 방 1개</span></footer></main>
+<script>
+const $=id=>document.getElementById(id),game=$('game'),c=game.getContext('2d'),m=$('map').getContext('2d'),panel=$('panel'),blue='#77edff',red='#ff5268',green='#79ffae',tau=Math.PI*2;
+const cfg={size:5,delay:5,hunters:1,chase:.6,encounterRate:.30,life:5};
+const n=cfg.size,N=n*n,D=[-n,1,n,-1],X=i=>i%n,Y=i=>Math.floor(i/n),pick=a=>a[Math.floor(Math.random()*a.length)],dist=(a,b)=>Math.max(Math.abs(X(a)-X(b)),Math.abs(Y(a)-Y(b))),clamp=x=>Math.min(674,Math.max(46,x));
+let rooms,room,goal,seen,steps,clock,shadows,spawned,mode,p,hp,skills,wave,enemies,shots,fx,inv,cd,charge,practice,target,t=0,paused=false,audio,muted=true,warning=0;
+function beep(f,d=.1,to=f){
+ if(muted||!audio)return;let o=audio.createOscillator(),g=audio.createGain(),s=audio.currentTime;o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.value=.065;g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(audio.destination);o.start();o.stop(s+d)
+}
+$('sound').onclick=()=>{audio??=new AudioContext();audio.resume();muted=!muted;$('sound').innerText=muted?'소리 켜기':'소리 끄기';beep(520)};
+function distances(i){let a=Array(N).fill(Infinity),q=[i];a[i]=0;for(let j of q)for(let k of rooms[j])if(a[k]===Infinity){a[k]=a[j]+1;q.push(k)}return a}
+const start=12;
+let hover,fleeTime,preview,escaped;
+function fresh(){
+ hover=null;preview=escaped=false;enemies=[];shots=[];
+ rooms=Array.from({length:N},()=>[]);room=start;let stack=[room],visited=new Set(stack);
+ function connect(i,j){rooms[i].push(j);rooms[j].push(i)}
+ while(stack.length){let i=stack.at(-1),a=D.map(d=>d+i).filter(j=>j>=0&&j<N&&dist(i,j)==1&&!visited.has(j));if(!a.length){stack.pop();continue}let j=pick(a);connect(i,j);visited.add(j);stack.push(j)}
+ rooms.forEach((r,i)=>{for(let j of [i+1,i+n])if(j<N&&dist(i,j)==1&&!r.includes(j)&&Math.random()<.22)connect(i,j)});
+ let a=distances(room);goal=a.indexOf(Math.max(...a));seen=new Set([room]);
+ steps=clock=warning=0;shadows=[];spawned=practice=paused=false;hp=cfg.life;skills=[0,0,0];p={x:360,y:360};mode='walk';panel.innerHTML='';fx=[];inv=0;target=null
+}
+$('reset').onclick=fresh;
+function spawn(){spawned=true;let a=distances(room);for(let i=0;i<cfg.hunters;i++)shadows.push(pick(a.flatMap((v,j)=>v>=3&&j!==start&&j!==goal&&!shadows.includes(j)?[j]:[])));beep(170,.6,40)}
+function enter(j){
+ if(mode!=='walk'||!rooms[room].includes(j))return;
+ room=j;steps++;seen.add(j);hover=null;escaped=false;p={x:360,y:360};beep(300,.16,500);
+ // Only entering an already black room is fatal. Resolve the pursuit afterwards.
+ if(shadows.includes(j))return end('black');
+ let a=distances(j);
+ shadows=shadows.map(k=>{
+ let r=rooms[k].filter(h=>h!==j&&h!==goal&&h!==start);
+ if(!r.length)return k;
+ return a[k]<=2&&Math.random()<cfg.chase?pick(r.filter(h=>a[h]===Math.min(...r.map(l=>a[l])))):pick(r)
+ });
+ enemies=[];shots=[];fx=[];
+ if(near()===1)return;
+ if(rollEncounter(j)){
+   if(rooms[j].some(danger))scatter(false);
+   else beginFight();
+ }
+}
+function rollEncounter(j){
+ return j!==start&&j!==goal&&Math.random()<cfg.encounterRate
+}
+function scatter(demo){
+ mode='flee';preview=demo;fleeTime=0;beep(490,.65,65)
+}
+function runAway(dt){
+ fleeTime+=dt;if(fleeTime<(preview?2.6:1.32))return;
+ if(preview){restoreDemo();return}
+ escaped=true;mode='walk'
+}
+function paintFlight(){
+ let f=preview?fleeTime*.51:fleeTime;
+ for(let i=0;i<5;i++){
+ let angle=i*tau/5+.5,dx=Math.cos(angle),dy=Math.sin(angle),u=Math.min(1,Math.max(0,(f-.22-i*.045)/.86));
+ let r=100+335*u*u,x=360+dx*r+Math.sin(f*31+i)*4,y=360+dy*r;
+ c.globalAlpha=Math.max(0,1-u**4);
+ for(let k=1;k<=6;k++)line(x-dx*12,y-dy*12,x-dx*u*100+dy*(k-3)*7,y-dy*u*100-dx*(k-3)*7,'#ff54684d',2);
+ circle(x,y,22,'#380d24',16);ring(x,y,22,red);circle(x+dx*8,y+dy*8,7,red,13);circle(x+dx*8,y+dy*8,3,'white');
+ if(f<.34)label('!',x,y-32,'#ffc78c',24);
+ c.globalAlpha=1
+ }
+ label('적들이 흩어집니다',360,568,'#ff99a8',22)
+}
+// Only connected doors count. A two-step route may turn at the first door.
+function near(){
+ if(!shadows.length)return Infinity;
+ const d=distances(room);
+ return Math.min(...shadows.map(k=>d[k]))
+}
+function danger(j){
+ return near()===2&&rooms[room].includes(j)&&rooms[j].some(k=>shadows.includes(k))
+}
+function walk(dt){
+ clock+=dt;if(!spawned&&clock>=cfg.delay)spawn();
+ if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
+}
+function modal(title,desc,opts){
+ panel.innerHTML='<label>THE BLACK ROOM　 /　 0.4</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.innerHTML='';f()};panel.append(b)})
+}
+function beginFight(){
+ mode='fight';wave=0;charge=cd=0;hover=null;p=target?{x:clamp(target.x),y:clamp(target.y)}:{x:360,y:360};nextWave()
+}
+function practiceIntro(){
+ mode='ready';beep(250,.5,42);
+ modal('전투 연습','커서로 적을 쓸거나 왼쪽 버튼으로 공격하세요.<br>붉은 탄환을 피하며 두 웨이브를 돌파하세요.',[['전투 시작',beginFight],['미로로 돌아가기',resumeMaze]])
+}
+let resumeMaze;
+function trial(){
+ if(!practice){
+ const saved=[rooms,room,goal,seen,steps,clock,shadows,spawned,p,hp,skills,escaped];
+ resumeMaze=()=>{fresh();[rooms,room,goal,seen,steps,clock,shadows,spawned,p,hp,skills,escaped]=saved}
+ }
+ fresh();practice=true;room=rooms[start][0];practiceIntro()
+}
+$('test').onclick=trial;
+let restoreDemo;
+$('demo').onclick=()=>{
+ const saved=[room,rooms,goal,shadows,seen];
+ restoreDemo=()=>{[room,rooms,goal,shadows,seen]=saved;preview=false;mode='walk'};
+ room=21;goal=24;shadows=[17];seen=new Set([21,16,17]);
+ rooms=Array.from({length:N},()=>[]);
+ rooms[21]=[16];rooms[16]=[21,17];rooms[17]=[16];
+ hover=null;if(rooms[room].some(danger))scatter(true)
+};
+function nextWave(){
+ wave++;shots=[];fx=[];inv=1.2;enemies=Array.from({length:wave+2},(_,i)=>{let a=i*tau/(wave+2)+.4;let max=wave===2&&i===0?9:4;return{x:360+234*Math.cos(a),y:360+234*Math.sin(a),hp:max,max,r:max===9?37:25,time:1+i*.31,a,hit:0}});beep(260,.22,660)
+}
+function end(outcome){
+ const win=outcome==='exit';
+ mode='end';beep(win?420:180,.8,win?1100:35);
+ const why={black:'검은 방에 들어갔습니다. 남은 생명과 관계없이 탐색이 끝납니다.',combat:'몬스터의 공격으로 생명을 모두 잃었습니다.',exit:'미로를 빠져나왔습니다.'}[outcome];
+ const stats=steps+'회 이동　·　'+seen.size+'개 방 탐색　·　전투 '+skills.reduce((a,b)=>a+b,0)+'회 승리';
+ if(practice)return modal('전투 연습 종료',why+'<br>실제 미로의 생명은 그대로입니다.',[['미로로 돌아가기',resumeMaze],['다시 연습',trial]]);
+ modal(win?'탈출 성공':'GAME OVER',why+'<br><br>'+stats,[['새 미로 시작',fresh]])
+}
+const names=['칼날','파동','회복'];
+function reward(){
+ mode='reward';beep(540,.4,980);
+ if(practice)return modal('전투 연습 완료','남은 생명 '+hp+' / '+cfg.life+'　·　실전에서는 승리 후 강화를 선택합니다.',[['미로로 돌아가기',resumeMaze],['다시 연습',trial]]);
+ modal('문이 열렸다','이번 미로에서 사용할 보상을 하나 고르세요.',['칼날<small>스윕 피해 +1</small>','파동<small>클릭 반경 +35</small>','회복<small>생명 2 회복 · 최대 5</small>'].map((v,i)=>[v,()=>{skills[i]++;if(i===2)hp=Math.min(cfg.life,hp+2);p={x:360,y:360};mode='walk';fx=[];inv=0}]))
+}
+function hit(e,d){e.hp-=d;fx.push({x:e.x,y:e.y,r:42,time:.21,color:red});beep(e.hp<=0?170:720,.09,220)}
+function move(q){
+ let u=clamp(q.x),v=clamp(q.y),x=u-p.x,y=v-p.y,L=x*x+y*y;
+ if(L>1){
+ fx.push({...p,u,v,time:.16});
+ for(let e of enemies){let a=Math.max(0,Math.min(1,((e.x-p.x)*x+(e.y-p.y)*y)/L));if(e.hp>0&&e.hit<=0&&Math.hypot(e.x-p.x-a*x,e.y-p.y-a*y)<e.r+13){hit(e,1+skills[0]);e.hit=.26}}
+ }
+ p={x:u,y:v}
+}
+function clickAttack(){
+ if(cd>0)return;cd=.38;let r=95+skills[1]*35;fx.push({...p,r,time:.21,color:blue});beep(450,.14,90);
+ for(let e of enemies)if(Math.hypot(e.x-p.x,e.y-p.y)<r+e.r)hit(e,2)
+}
+function fire(){
+ if(charge<3||!enemies.length)return;charge=0;let d=e=>Math.hypot(e.x-p.x,e.y-p.y),e=enemies.reduce((a,b)=>d(a)<d(b)?a:b);fx.push({...p,u:e.x,v:e.y,time:.22});hit(e,5);beep(1250,.22,170)
+}
+function fight(dt){
+ cd-=dt;inv-=dt;charge=Math.min(3,charge+dt);fx=fx.filter(f=>(f.time-=dt)>0);enemies=enemies.filter(e=>e.hp>0);
+ if(!enemies.length)return practice&&wave===1?nextWave():reward();
+ for(let e of enemies){
+ e.hit-=dt;e.time-=dt;let a=Math.atan2(p.y-e.y,p.x-e.x);e.x=clamp(e.x+dt*(30*Math.cos(a)+40*Math.cos(t+e.a)));e.y=clamp(e.y+dt*(30*Math.sin(a)+40*Math.sin(t+e.a)));
+ if(e.time<=0){e.time=e.max>4?1.5:2.1;for(let b of e.max>4?[a-.32,a,a+.32]:[a])shots.push({x:e.x,y:e.y,dx:185*Math.cos(b),dy:185*Math.sin(b)})}
+ }
+ shots=shots.filter(b=>{b.x+=b.dx*dt;b.y+=b.dy*dt;if(inv<=0&&Math.hypot(b.x-p.x,b.y-p.y)<21){hp--;inv=1.15;beep(130,.36,35);return false}return b.x>28&&b.x<692&&b.y>28&&b.y<692});if(hp<=0)end('combat')
+}
+function pos(e){let b=game.getBoundingClientRect();return{x:(e.clientX-b.left)*720/b.width,y:(e.clientY-b.top)*720/b.height}}
+function door(q){
+ return rooms[room].find(j=>{
+ let d=D.indexOf(j-room);
+ return Math.abs((d%2?q.y:q.x)-360)<=86&&[q.y,720-q.x,720-q.y,q.x][d]<=80
+ })
+}
+game.oncontextmenu=e=>e.preventDefault();
+game.onpointerleave=()=>{hover=null;target=null};
+game.onpointermove=e=>{
+ if(paused)return;target=pos(e);
+ if(mode==='fight')move(target);else if(mode==='walk')hover=door(target)
+};
+game.onpointerdown=e=>{
+ if(paused)return;target=pos(e);
+ if(mode==='fight'){move(target);if(e.button===2)fire();else if(!e.button)clickAttack()}
+ else if(mode==='walk'&&!e.button){
+ if(room===goal&&Math.hypot(target.x-360,target.y-360)<68)return end('exit');
+ let j=door(target);if(j!==undefined)enter(j)
+ }
+};
+$('freeze').onclick=pause;
+function pause(){if(!['walk','fight','flee'].includes(mode))return;paused=!paused;target=null;if(paused)modal('일시정지','',[['계속하기',pause],['새 미로',fresh]]);else panel.innerHTML=''}
+window.onblur=()=>{if(!paused)pause()};
+window.onkeydown=e=>{if(e.key==='Escape'&&!e.repeat)pause()};
+function circle(x,y,r,col,glow=0){c.fillStyle=c.shadowColor=col;c.shadowBlur=glow;c.beginPath();c.arc(x,y,r,0,tau);c.fill();c.shadowBlur=0}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function line(x,y,u,v,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function ring(x,y,r,col,part=1){c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.arc(x,y,r,-Math.PI/2,tau*part-Math.PI/2);c.stroke()}
+function label(s,x,y,col,size=16){c.fillStyle=col;c.textAlign='center';c.font='bold '+size+'px monospace';c.fillText(s,x,y)}
+function draw(){
+ let combat=mode==='fight',close=near(),dim=close===1&&mode==='walk',a=room===goal&&mode==='walk';
+ game.style.cursor=combat?'none':mode==='walk'&&(hover!=null||a&&target&&Math.hypot(target.x-360,target.y-360)<68)?'pointer':'default';
+ rect(0,0,720,720,'#060a0f');let g=c.createRadialGradient(p.x,p.y,10,p.x,p.y,dim?190+12*Math.sin(t*9):670);
+ g.addColorStop(0,combat?'#33202d':'#203a46');g.addColorStop(1,combat?'#120c14':'#060b11');rect(27,27,666,666,g);
+ for(let i=30;i<=690;i+=44){line(i,30,i,690,'#adcfe00c');line(30,i,690,i,'#adcfe00c')}
+ for(let i=52;i<680;i+=44)for(let j=52;j<680;j+=44)rect(i,j,2,2,'#b9dde520');
+ label(preview?'DEMO':String(room+1).padStart(2,'0'),360,405,'#c6ecff09',140);
+ for(let i=0;i<4;i++){
+ c.save();c.translate(360,360);c.rotate(i*Math.PI/2);c.translate(-360,-360);
+ let j=room+D[i],open=rooms[room].includes(j),warn=open&&danger(j);
+ for(let k=0;k<12;k++){if(open&&k>=5&&k<=6)continue;rect(k*60+2,6,56,22,dim?'#141a21':'#25323c');rect(k*60+2,26,56,2,combat?'#71313f':'#42505c')}
+ if(open){
+ let col=combat?red:warn?(Math.sin(t*7)>0?red:'#802130'):j===goal?green:dim?'#83828b':blue;
+ if(!combat){c.globalAlpha=hover===j?.36:.13;rect(277,0,166,76,col);c.globalAlpha=1;rect(277,75,166,hover===j?4:1,col)}
+ c.shadowBlur=20;c.shadowColor=col;rect(287,0,146,3,col);for(let x of [282,433])rect(x,4,5,28,col);c.shadowBlur=0;
+ if(combat){for(let x=290;x<430;x+=14)line(x,28,x+12,6,red,4)}
+ else{let y=20+4*Math.sin(t*4);line(344,y+10,360,y,col,3);line(360,y,376,y+10,col,3);c.save();c.translate(360,59);c.rotate(-i*Math.PI/2);label(j===goal?'EXIT':seen.has(j)?'방문':'이동',0,5,col,15);c.restore()}
+ }
+ c.restore()
+ }
+ if(a){ring(360,360,55+3*Math.sin(t*4),green);label('EXIT',360,367,green,24);label('클릭하여 탈출',360,451,green,19)}
+ if(combat){
+ for(let e of enemies){
+ if(e.time<.5){ring(e.x,e.y,e.r+8,red,1-e.time*2);line(e.x,e.y,p.x,p.y,'#ff59724a')}
+ c.save();c.translate(e.x,e.y);c.rotate(t*.6+e.a);for(let i=0;i<8;i++){c.rotate(tau/8);rect(-6,-e.r-4,12,15,'#a43350')}c.restore();
+ circle(e.x,e.y,e.r,e.hit>.16?'#ffe3ed':'#380d24',14);ring(e.x,e.y,e.r,red);circle(e.x,e.y,8,red,15);circle(e.x,e.y,4,'white');
+ rect(e.x-e.r,e.y-e.r-16,e.r*2,4,'#503042');rect(e.x-e.r,e.y-e.r-16,e.r*2*Math.max(0,e.hp/e.max),4,red)
+ }
+ for(let b of shots){circle(b.x,b.y,9,red,16);circle(b.x,b.y,5,'#ffe1ba')}
+ for(let f of fx){c.globalAlpha=Math.min(1,5*f.time);if(f.r)ring(f.x,f.y,f.r*(1-f.time*4),f.color);else line(f.x,f.y,f.u,f.v,blue,6)}c.globalAlpha=1;
+ label(practice?'연습   /   0'+wave+' OF 02':'일반 전투   /   '+enemies.length+' 마리',360,74,'#ff9aab',19);label(charge===3?'우클릭  준비 완료':'우클릭  '+Math.ceil(3-charge)+'s',360,652,blue);
+ ring(p.x,p.y,23,blue,Math.min(1,1-cd/.38))
+ }else if(mode==='flee')paintFlight();
+ else if(mode==='walk'&&!a){
+ label(room===start?'SAFE  /  시작 방':escaped?'적들이 달아난 방':'SECTOR   '+String(room+1).padStart(2,'0'),360,350,room===start?blue:'#c6dbe4',24);
+ label(!steps?'빛나는 문을 클릭하세요':dim?'검은 방이 문 바로 너머에 있습니다':'이동할 문을 선택하세요',360,391,dim?red:'#b4cad4',19)
+ }
+ if(combat){if(inv>0)ring(p.x,p.y,30,'#ffffff88');circle(p.x,p.y,14,blue,24);circle(p.x,p.y,7,'#efffff')}
+ m.clearRect(0,0,300,300);let s=300/n;
+ rooms.forEach((r,i)=>{let x=X(i)*s,y=Y(i)*s;m.fillStyle=seen.has(i)?'#304751':'#18232a';m.fillRect(x+4,y+4,s-8,s-8);
+ if(seen.has(i))for(let j of r){m.fillRect(x+s/2-8+(X(j)-X(i))*(s/2-4),y+s/2-8+(Y(j)-Y(i))*(s/2-4),16,16)}
+ if(i===room||i===goal&&seen.has(i)||preview&&shadows.includes(i)){m.fillStyle=i===room?blue:preview?red:green;m.beginPath();m.arc(x+s/2,y+s/2,10,0,tau);m.fill()}});
+ $('life').textContent='◆'.repeat(hp)+'◇'.repeat(cfg.life-hp);$('count').textContent=preview?'ㄱ자 통로 예시':seen.size+' / '+N;$('step').textContent=steps+' 이동';
+ $('gear').textContent=skills.map((v,i)=>v?names[i]+' ×'+v:'').filter(Boolean).join(' · ')||'없음';
+ $('freeze').disabled=!['fight','flee','walk'].includes(mode);
+ $('demo').disabled=$('test').disabled=mode!=='walk'||paused;$('test').style.opacity=$('test').disabled?.4:1;
+ let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','강화를 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'새 미로에서 다시 도전할 수 있습니다.',blue]:combat?[practice?'전투 연습':'일반 전투','커서로 쓸거나 좌클릭하세요. 붉은 탄환을 피하고 우클릭으로 충전 사격하세요.',red]:a?['출구 발견','가운데 EXIT를 클릭하세요.',green]:dim?['바로 옆에 있습니다','몬스터조차 이곳을 피합니다. 검은 방에 들어가면 생명이 남아 있어도 즉시 패배합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:['미로 탐색',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'검은 방에 들어가면 즉시 패배합니다. ')+'초록색 출구를 찾으세요.',blue];
+ $('status').textContent=title;$('status').style.color=col;$('help').textContent=desc;
+}
+let last=performance.now();function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;if(!paused){t+=dt;if(mode==='walk')walk(dt);else if(mode==='fight')fight(dt);else if(mode==='flee')runAway(dt)}draw();requestAnimationFrame(loop)}
+fresh();requestAnimationFrame(loop)
+</script></html>
