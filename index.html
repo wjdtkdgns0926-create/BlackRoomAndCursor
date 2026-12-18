@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.17</title>
+<title>THE BLACK ROOM · 잔광 0.18</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -37,7 +37,7 @@ dialog::backdrop{background:#010609d9;backdrop-filter:blur(4px)}
 #panel.rewards button:not(:disabled):hover{background:var(--cyan);color:#071318}
 #loadout{word-break:keep-all;font-size:11px}#build #limitInfo{margin:4px 0;line-height:1.45}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.17</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">능력치 설정 · 시작</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.18</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">능력치 설정 · 시작</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -118,21 +118,22 @@ for(const [k,label,step,lo,hi] of specs){
  })
 }
 const estimate=document.createElement('div');estimate.id='estimate';estimate.setAttribute('aria-live','polite');fields.append(estimate);
-// Per floor: reward count, then cumulative levels of sweep, radius, armor and max HP across 2,500 runs.
+// Per floor: reward count, then cumulative levels of sweep, radius, armor and max HP across 10,000 runs.
+const sampleCount=10000;
 const samples=[
- [23748,3311,3348,3361,3278],
- [23709,6545,6658,6717,6637],
- [35545,10214,10396,10383,10296],
- [35685,13943,14146,13996,13995],
- [49913,17843,17831,17668,17718],
- [50116,21591,21506,21414,21537],
- [67521,25272,25179,25271,25324],
- [67068,29065,28788,29051,29142],
- [86497,32886,31796,33112,33252]
+ [96860,14288,14262,14134,14154],
+ [96843,28465,28493,28310,28326],
+ [150521,43358,43521,43188,43311],
+ [151756,58364,58405,58389,58029],
+ [205493,73368,73468,73392,72956],
+ [204522,88339,88389,88382,88064],
+ [281210,103338,103426,103479,102931],
+ [280064,118485,117856,118644,118189],
+ [355686,134560,129698,134633,134283]
 ];
 function fullExplore(f){
- const rewards=samples.slice(0,f-1).reduce((sum,v)=>sum+v[0],0)/2500;
- const levels=f===1?[0,0,0,0]:samples[f-2].slice(1).map(v=>v/2500);
+ const rewards=samples.slice(0,f-1).reduce((sum,v)=>sum+v[0],0)/sampleCount;
+ const levels=f===1?[0,0,0,0]:samples[f-2].slice(1).map(v=>v/sampleCount);
  const stats={...defaults};
  ['sweep','radius','armor','max'].forEach((key,i)=>stats[key]=fmt(defaults[key]+increments[key]*levels[i]));
  stats.hp=stats.max;stats.pulse=fmt(stats.sweep+1);
@@ -143,7 +144,7 @@ function avgNotice(state){
  const prefix=state==='applied'?'적용 완료 · 직접 조정 가능':state==='edited'?'평균에서 조정 중':'';
  $('avgBox').classList.toggle('applied',!!prefix);
  $('avgStats').textContent=f===1?'1층 · 이전 강화 없음':(f===2?'1층':'1~'+(f-1)+'층')+' 평균 일반전 '+rewards.toFixed(1)+'회';
- $('avgHint').textContent=(prefix?prefix+' / ':'')+(f===1?'첫 층은 기본 능력치로 시작합니다.':'기존 전체 탐험 추정치 (회복·출현율 변경 전). 층별 한도 반영 · 누적 강화 '+upgrades.toFixed(1)+'회')
+ $('avgHint').textContent=(prefix?prefix+' / ':'')+(f===1?'첫 층은 기본 능력치로 시작합니다.':'전체 탐험 1만 회 평균 · 층별 한도 반영 · 누적 강화 '+upgrades.toFixed(1)+'회')
 }
 $('avgBtn').onclick=()=>{
  fillBuild(fullExplore(Number($('level').value)).stats);
@@ -285,7 +286,7 @@ function enter(j){
 }
 function rollEncounter(j){
  if(protectedRoom(j))return false;
- const rate=neighbors(j).some(safe)?cfg.nearSafeRate:cfg.encounterRate;
+ const rate=rooms[j].some(safe)?cfg.nearSafeRate:cfg.encounterRate;
  return Math.random()<rate
 }
 function scatter(demo){
@@ -324,7 +325,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.17</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.18</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function beginFight(){
  mode='fight';charge=cd=0;hover=null;p=target?{x:clamp(target.x),y:clamp(target.y)}:{x:360,y:360};nextWave()
