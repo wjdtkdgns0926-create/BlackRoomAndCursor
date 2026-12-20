@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.21</title>
+<title>THE BLACK ROOM · 잔광 0.22</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -97,8 +97,25 @@ header{flex-wrap:wrap;gap:6px}.controls{flex-wrap:wrap}
  #attributes{display:grid;grid-template-columns:repeat(3,1fr)}
  .rules{margin:10px 0}
 }
+#ancestry{margin:9px 0;padding:9px 11px;background:#15202a;border:1px solid #385061;border-radius:7px;font-size:13px}
+#ancestry summary{font-weight:bold;color:#daedf7;cursor:pointer;line-height:1.6}
+#profileSummary{color:#ffce88;float:right;font-size:12px}
+#ancestry summary::after{display:block;content:"";clear:both}
+#ancestry .row{margin-top:10px}#ancestry select{font-size:12px;min-width:0;padding:7px}
+#testClan{flex:1}#ranks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+#ranks label{display:flex;align-items:center;justify-content:space-between;font:13px sans-serif;color:#d3eaf3;letter-spacing:0}
+#ranks select{width:78px}
+@media(min-width:511px) and (max-height:820px){
+ #setup{padding:14px 18px}#setup #fields{margin:9px 0;gap:8px 14px}
+ #setup #build p{margin:5px 0}#setup #avgBox{padding:7px 10px;margin:6px 0}
+ #setup #ancestry{margin:6px 0;padding:7px 10px}
+ #setup #build button{padding:6px 9px}#setup #build #launch{padding:10px}
+ #setup #build .stat button{padding:4px 10px}
+}
+#build #ancestry p{color:#9cb6c2;font-size:11px;word-break:keep-all;margin-bottom:0}
+@media(max-width:510px){#testClan{flex-basis:100%}#ancestry button{flex:1}#profileSummary{float:none;display:block;font-size:11px}}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.21</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>마을</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.22</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=runInfo><span id=who></span><span id=bag></span><b id=timeLeft></b></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -115,8 +132,13 @@ header{flex-wrap:wrap;gap:6px}.controls{flex-wrap:wrap}
 </dialog>
 <dialog id=setup aria-labelledby=setupTitle><form id=build>
 <div class=row><h2 id=setupTitle>시작 능력치</h2><button type=button id=cancel>취소</button></div>
-<p id=floorInfo></p>
-<div class=row><button type=button id=defaults>기본값</button><button type=button id=copyStats>현재 능력치 가져오기</button><button type=button id=lastStats>최근 설정</button></div>
+<p id=floorInfo></p><details id=ancestry>
+<summary>종족 · 마을 강화 <span id=profileSummary></span></summary>
+<div class=row><select id=testClan aria-label="테스트 종족"></select><button type=button id=useHero>내 캐릭터</button><button type=button id=neutral>보너스 없음</button></div>
+<div class=row id=rankHeader>영구 강화 단계<select id=allRanks aria-label="영구 강화 일괄 설정"></select></div>
+<div id=ranks></div><p>변경하면 선택한 탐험 평균을 다시 적용합니다. 직접 입력한 수치는 초기화됩니다.</p>
+</details>
+<div class=row><button type=button id=defaults>시작값</button><button type=button id=copyStats>현재 능력치 가져오기</button><button type=button id=lastStats>최근 설정</button></div>
 <div id=avgBox><div class=row><button type=button id=avgBtn>전체 탐험 평균 적용</button><button type=button id=bossAvgBtn>보스 직행 평균 적용</button></div><button type=button id=routeOpen>층별 탐험률 설정</button><span id=avgStats></span><p id=avgHint aria-live=polite></p></div>
 <p id=limitInfo style="color:#ffce88"></p><div id=fields></div>
 <p id=note>테스트에서는 조각을 얻거나 캐릭터를 잃지 않습니다. 시작 시 진행 중인 던전과 미반납 조각은 사라집니다.</p>
@@ -184,11 +206,60 @@ const specs=[
  ['radius','클릭 반경',8,1,absoluteRadius],['pulse','클릭 공격력',1,.1,1000],
  ['shot','충전 사격 공격력',1,.1,1000]
 ];
-const inputs={},storageKey='blackroom.lastBuild.v3';
+const inputs={},storageKey='blackroom.lastBuild.v4';
 const readBuild=()=>Object.fromEntries(specs.map(([k])=>[k,inputs[k].valueAsNumber]));
 const validBuild=b=>b&&specs.every(([k,,step,lo,hi])=>Number.isFinite(b[k])&&b[k]>=lo&&b[k]<=hi)&&b.hp<=b.max;
 let lastBuild=null,priorMax;
-try{const b=JSON.parse(localStorage.getItem(storageKey));if(validBuild(b))lastBuild=b}catch{}
+const noBonuses=()=>({clan:-1,ranks:[0,0,0,0]});
+const profileCopy=p=>p?{clan:p.clan,ranks:p.ranks.slice()}:noBonuses();
+let draft=noBonuses(),testSeed={...defaults},runProfile=noBonuses(),runSeed={...defaults},lastProfile=noBonuses();
+function profileText(p){
+ const who=p.clan<0?'종족 없음':clans[p.clan][0]+' '+clans[p.clan][1];
+ return who+' · '+(p.ranks.every(n=>n===p.ranks[0])?'전체 '+p.ranks[0]+'단계':'칼날 '+p.ranks[0]+' · 파동 '+p.ranks[1]+' · 수호 '+p.ranks[2]+' · 생명 '+p.ranks[3])
+}
+function selectProfile(profile,reapply=true){
+ draft=profileCopy(profile);testSeed=origin(draft);
+ averages.clear();
+ $('profileSummary').textContent=profileText(draft);
+ $('testClan').value=draft.clan;
+ $('allRanks').value=draft.ranks.every(n=>n===draft.ranks[0])?draft.ranks[0]:'';
+ draft.ranks.forEach((v,i)=>$('rank'+i).value=v);
+ const lim=limits(Number($('level').value),testSeed);
+ $('limitInfo').textContent='테스트 한도 · HP '+prec(lim.max)+' / 방어 '+prec(lim.armor)+' / 스윕 '+prec(lim.sweep)+' / 클릭 '+prec(lim.pulse)+' / 반경 '+prec(lim.radius);
+ if(!reapply)return;
+ if(activeAverage==='route'){
+   const rows=rates.slice(0,Number($('level').value)-1).map((pct,i)=>{
+     const size=balance(i+1).size;
+     return {data:roomSamples[size-5][Math.ceil(size*size*pct/100)]}
+   });
+   routeBuild=routeAverage(rows);fillBuild(routeBuild.stats);activeAverage='route';avgNotice('applied')
+ }else if(activeAverage)applyAverage(activeAverage);
+ else fillBuild(testSeed)
+}
+function setupProfiles(){
+ $('testClan').add(new Option('종족 없음',-1));
+ clans.forEach((c,i)=>$('testClan').add(new Option(c[0]+' · '+c[4],i)));
+ $('testClan').onchange=e=>selectProfile({...draft,clan:Number(e.target.value)});
+ $('useHero').onclick=()=>selectProfile(hero);
+ $('neutral').onclick=()=>selectProfile(noBonuses());
+ const all=$('allRanks');all.add(new Option('개별 설정',''));all.options[0].disabled=true;
+ for(let n=0;n<=10;n++)all.add(new Option('전체 '+n+'단계',n));
+ all.onchange=()=>selectProfile({...draft,ranks:Array(4).fill(Number(all.value))});
+ arts.forEach(([name],i)=>{
+   const label=document.createElement('label'),sel=document.createElement('select');
+   label.textContent=name;sel.id='rank'+i;sel.setAttribute('aria-label',name+' 영구 강화');
+   for(let n=0;n<=10;n++)sel.add(new Option(n+'단계',n));
+   sel.onchange=()=>{const p=profileCopy(draft);p.ranks[i]=Number(sel.value);selectProfile(p)};
+   label.append(sel);$('ranks').append(label)
+ });
+ try{
+   const saved=JSON.parse(localStorage.getItem(storageKey));
+   const p=saved?.profile;
+   if(validBuild(saved?.stats)&&Number.isInteger(p?.clan)&&p.clan>=-1&&p.clan<8&&Array.isArray(p.ranks)&&p.ranks.length===4&&p.ranks.every(v=>Number.isInteger(v)&&v>=0&&v<=10)){
+     lastProfile=profileCopy(p);lastBuild=saved.stats
+   }
+ }catch{}
+}
 for(const [k,label,step,lo,hi] of specs){
  const el=document.createElement('div');el.className='stat';
  el.innerHTML='<label for="field-'+k+'">'+label+'</label><div><button type="button" aria-label="'+label+' 감소">−</button><input id="field-'+k+'" type="number" inputmode="decimal" required step="0.01" min="'+lo+'" max="'+hi+'"><button type="button" aria-label="'+label+' 증가">+</button></div>';
@@ -218,6 +289,7 @@ function routeAverage(rows){
  // Fixed seed keeps the same route repeatable without affecting gameplay randomness.
  let seed=318457;
  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const radiusLevels=Math.ceil(Math.log(absoluteRadius/testSeed.radius)/Math.log(1+increments.radius));
  const paths=new Uint8Array(sampleCount*4),totals=[];
  for(const [i,row] of rows.entries()){
    const data=row.data,limit=2*(i+1),counts=[0,0,0,0],choices=[];
@@ -226,7 +298,7 @@ function routeAverage(rows){
      while(uses<perFloor&&draw>=data[uses+2]){draw-=data[uses+2];uses++}
      for(let u=0;u<uses;u++){
        let len=0;
-       for(let j=0;j<4;j++)if(paths[k+j]<limit&&(j!==1||paths[k+j]<Math.ceil(Math.log(215/95)/Math.log(1.06))))choices[len++]=j;
+       for(let j=0;j<4;j++)if(paths[k+j]<limit&&(j!==1||paths[k+j]<radiusLevels))choices[len++]=j;
        if(!len)break;
        const chosen=choices[Math.floor(random()*len)];paths[k+chosen]++
      }
@@ -234,9 +306,9 @@ function routeAverage(rows){
    }
    totals.push([data[0]*sampleCount/2500,...counts])
  }
- const stats={...defaults};
+ const stats={...testSeed,shot:prec(testSeed.shot)};
  for(const [j,key] of ['sweep','radius','armor','max','pulse'].entries()){
-   const table=Array.from({length:21},(_,i)=>grow(defaults[key],key,i));
+   const table=Array.from({length:21},(_,i)=>grow(testSeed[key],key,i));
    let sum=0;for(let k=0;k<paths.length;k+=4)sum+=table[paths[k+(j%4)]];
    stats[key]=prec(sum/sampleCount)
  }
@@ -259,7 +331,7 @@ function showRoute(){
  }
  previewBuild=routeAverage(rateRows);
  const {rewards,upgrades,stats:s}=previewBuild;
- $('routeResult').innerHTML='<b>'+ (rateRows.length+1)+'층 진입 예상</b> · 일반전 '+rewards.toFixed(1)+'회 · 강화 '+upgrades.toFixed(1)+'회<br>HP '+s.max+' · 방어 '+s.armor+' · 스윕 '+s.sweep+' · 클릭 '+s.pulse+' · <span style="white-space:nowrap">반경 '+s.radius+'</span>'
+ $('routeResult').innerHTML='<b>'+ (rateRows.length+1)+'층 진입 예상</b> · 일반전 '+rewards.toFixed(1)+'회 · 강화 '+upgrades.toFixed(1)+'회<br>HP '+s.max+' · 방어 '+s.armor+' · 스윕 '+s.sweep+' · 클릭 '+s.pulse+' · <span style="white-space:nowrap">반경 '+s.radius+'</span> · 사격 '+s.shot
 }
 function setRate(row,v){row.value=+v;row.slider.value=v;row.number.value=v}
 $('routeOpen').onclick=()=>{
@@ -296,13 +368,13 @@ function avgNotice(state){
  $('bossAvgBtn').setAttribute('aria-pressed',String(boss));
  $('avgBox').classList.toggle('applied',!!activeAverage);
  if(!activeAverage){
-   $('avgStats').textContent=f===1?'1층은 이전 탐험 기록이 없어 기본 능력치로 시작합니다.':'이전 층에서 얻은 평균 강화 횟수 · 전체 탐험 '+fullExplore(f).upgrades.toFixed(1)+'회 / 보스 직행 '+fullExplore(f,true).upgrades.toFixed(1)+'회';
+   $('avgStats').textContent=f===1?'1층은 선택한 종족과 영구 강화만 적용됩니다.':'이전 층에서 얻은 평균 강화 횟수 · 전체 탐험 '+fullExplore(f).upgrades.toFixed(1)+'회 / 보스 직행 '+fullExplore(f,true).upgrades.toFixed(1)+'회';
    $('avgHint').textContent='보스 직행은 BOSS 문을 발견하면 바로 들어가 처치 후 다음 층으로 이동합니다.';
    return
  }
  const {rewards,upgrades}=activeAverage==='route'?routeBuild:fullExplore(f,boss);
  $('avgStats').textContent=(activeAverage==='route'?'층별 탐험률':boss?'보스 직행':'전체 탐험')+(state==='edited'?' · 평균에서 조정 중':' · 적용 완료 · 직접 조정 가능');
- $('avgHint').textContent=f===1?'첫 층은 기본 능력치로 시작합니다.':(f===2?'1층':'1~'+(f-1)+'층')+' 누적 평균 · 일반전 '+rewards.toFixed(1)+'회 · 강화 '+upgrades.toFixed(1)+'회'
+ $('avgHint').textContent=f===1?'첫 층은 선택한 시작 능력치로 진행합니다.':(f===2?'1층':'1~'+(f-1)+'층')+' 누적 평균 · 일반전 '+rewards.toFixed(1)+'회 · 강화 '+upgrades.toFixed(1)+'회'
 }
 function applyAverage(kind){
  fillBuild(fullExplore(Number($('level').value),kind==='boss').stats);
@@ -326,7 +398,7 @@ function refreshBuild(changed){
 }
 function fillBuild(b){
  avgNotice();
- const lim=limits(Number($('level').value));
+ const lim=limits(Number($('level').value),testSeed);
  for(const [k] of specs){
    if(k in lim)inputs[k].max=prec(lim[k]);
    inputs[k].value=prec(Math.min(b[k],lim[k]??(k==='hp'?Math.min(b.max,lim.max):Infinity)))
@@ -334,32 +406,33 @@ function fillBuild(b){
 
  refreshBuild()
 }
-$('defaults').onclick=()=>fillBuild(defaults);
-$('lastStats').onclick=()=>fillBuild(lastBuild);
-$('copyStats').onclick=()=>fillBuild({...base,hp:Math.max(.1,prec(hp)),max:prec(maxHP()),armor:prec(armor()),sweep:sweep(),pulse:pulse(),radius:fmt(radius())});
+$('defaults').onclick=()=>fillBuild(testSeed);
+$('lastStats').onclick=()=>{selectProfile(lastProfile,false);fillBuild(lastBuild)};
+$('copyStats').onclick=()=>{selectProfile(runProfile,false);fillBuild({...base,hp:Math.max(.1,prec(hp)),max:prec(maxHP()),armor:prec(armor()),sweep:sweep(),pulse:pulse(),radius:prec(radius())})};
 $('jump').onclick=()=>{
  const f=Number($('level').value),b=balance(f);
  $('setupTitle').textContent=f+'층 테스트 · 영구 저장과 분리';
  $('floorInfo').textContent=b.size+'×'+b.size+' 미로　·　일반전 '+b.count+'마리　·　적 공격 '+b.attack+' / 방어 '+b.defense+'% · HP ×'+fmt(b.hpScale);
- const lim=limits(f);
- $('limitInfo').textContent='테스트 한도 · HP '+prec(lim.max)+' / 방어 '+prec(lim.armor)+' / 스윕 '+prec(lim.sweep)+' / 클릭 '+prec(lim.pulse)+' / 반경 '+prec(lim.radius);
+ $('ancestry').open=false;
+ $('useHero').disabled=!hero;
+ selectProfile(testing?runProfile:hero,false);
  $('launch').textContent=f+'층 시작';
  $('lastStats').disabled=!lastBuild;
- $('copyStats').disabled=hp<=0||maxHP()>10000||sweep()>1000||radius()>2000||armor()>10000;
- fillBuild(lastBuild||defaults);setup.showModal()
+ $('copyStats').disabled=fromHome||hp<=0||maxHP()>10000||sweep()>1000||radius()>2000||armor()>10000;
+ fillBuild(testSeed);setup.showModal();setup.scrollTop=0
 };
 $('cancel').onclick=()=>setup.close();
 setup.onclose=()=>{if(fromHome){fromHome=false;showHome()}};
 build.onsubmit=e=>{
  e.preventDefault();const b=readBuild();if(!validBuild(b))return;
- lastBuild=b;try{localStorage.setItem(storageKey,JSON.stringify(b))}catch{}
+ lastBuild=b;lastProfile=profileCopy(draft);try{localStorage.setItem(storageKey,JSON.stringify({stats:b,profile:lastProfile}))}catch{}
  fromHome=false;setup.close();startRun(Number($('level').value),b)
 };
 const safe=i=>zones.has(i),protectedRoom=i=>safe(i)||i===goal;
 let hover,fleeTime,preview,escaped;
 function fresh(){startRun(1,origin(),true)}
 function startRun(first,stats=defaults,real=false){
- testing=!real;loot=0;found=0;collapsed=false;
+ testing=!real;runProfile=profileCopy(real?hero:draft);runSeed=origin(runProfile);loot=0;found=0;collapsed=false;
  base={...stats};
  floor=first;totalSteps=wins=0;skills=[0,0,0,0,0];newFloor();hp=base.hp
 }
@@ -390,7 +463,7 @@ function addSafeZones(){
  }
 }
 function newFloor(){
- used=0;caps=limits(floor,testing?defaults:base);remaining=floorSeconds(floor);found=0;
+ used=0;caps=limits(floor,runSeed);remaining=floorSeconds(floor);found=0;
  placeRooms();
  cleared=relocated=isBoss=false;
  hover=null;preview=escaped=false;enemies=[];shots=[];
@@ -493,7 +566,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.21</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.22</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function beginFight(){
  mode='fight';charge=cd=0;hover=null;p=target?{x:clamp(target.x),y:clamp(target.y)}:{x:360,y:360};nextWave()
@@ -760,7 +833,7 @@ function draw(){
  const sec=Math.ceil(remaining);
  $('timeLeft').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
  $('timeLeft').classList.toggle('urgent',sec<=30);
- $('who').textContent=testing?'테스트':hero?clans[hero.clan][0]+' · '+floor+'층':'';
+ $('who').textContent=testing?'테스트'+(runProfile.clan<0?'':' · '+clans[runProfile.clan][0]):hero?clans[hero.clan][0]+' · '+floor+'층':'';
  $('bag').textContent=testing?'저장 제외':'조각 '+loot+(found>0?' (+1)':'');
  $('runInfo').classList.toggle('found',found>0);
  $('jump').disabled=$('reset').disabled=mode!=='walk'||practice||preview||paused;
@@ -912,10 +985,10 @@ function storeHero(){
   if(hero)localStorage.setItem(saveKey,JSON.stringify(hero));else localStorage.removeItem(saveKey)
  }catch{canSave=false}
 }
-function origin(){
- const v={...defaults},clan=clans[hero?.clan??chosen];
- for(const key of clan[5].split(' '))v[key]*=clan[6];
- if(hero)arts.forEach((item,i)=>{for(const key of item[2].split(' '))v[key]*=1.05**hero.ranks[i]});
+function origin(profile=hero??{clan:chosen,ranks:[0,0,0,0]}){
+ const v={...defaults},clan=clans[profile.clan];
+ if(clan)for(const key of clan[5].split(' '))v[key]*=clan[6];
+ arts.forEach((item,i)=>{for(const key of item[2].split(' '))v[key]*=1.05**profile.ranks[i]});
  v.hp=v.max;return v
 }
 function showHome(msg=''){
@@ -991,5 +1064,5 @@ function paintReturn(){
 }
 
 window.addEventListener('storage',ev=>{if(ev.key===saveKey||ev.key===null){hero=readHero();route.close();setup.close();fromHome=false;showHome('다른 창에서 캐릭터 정보가 바뀌어 마을로 돌아왔습니다.')}});
-startRun(1);showHome();requestAnimationFrame(loop)
+setupProfiles();startRun(1);showHome();requestAnimationFrame(loop)
 </script></html>
