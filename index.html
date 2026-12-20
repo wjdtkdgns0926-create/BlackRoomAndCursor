@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.20</title>
+<title>THE BLACK ROOM · 잔광 0.21</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -53,19 +53,73 @@ dialog::backdrop{background:#010609d9;backdrop-filter:blur(4px)}
 #routeApply{width:100%;margin-top:10px}
 @media(max-width:500px){.rateLine{grid-template-columns:25px 1fr 51px 65px;gap:3px;font-size:12px}#rateHead{font-size:11px}.rateLine input[type=number]{width:39px;appearance:textfield}.rateLine input::-webkit-inner-spin-button{appearance:none}}
 @media(min-width:501px) and (max-height:790px){#route{padding:15px 20px}#route p{margin:6px 0}.rateLine{padding:4px 0}#routeResult{padding:6px 10px}#routeApply{margin-top:6px}}
+
+#home{width:min(94vw,704px);background:radial-gradient(ellipse at 85% 0%,#19373c,transparent 55%),#0b151d;padding:clamp(16px,3vw,30px)}
+#home::backdrop{background:#04080bee;backdrop-filter:blur(7px)}
+.mast{color:#82deed;font:12px monospace;letter-spacing:2px;border-bottom:1px solid #28434b;padding-bottom:14px}
+#saveState{letter-spacing:0;color:#a8bfc7}
+#notice:not(:empty){background:#30251e;color:#ffd293;padding:10px;margin-top:12px;border-radius:6px;line-height:1.6}
+#homeTitle{font-size:25px;margin:18px 0 6px}#wallet{color:#ffcd84}
+#subtitle{font-size:13px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+#cards button{padding:16px 3px;line-height:1.6;background:#111f2a;border:1px solid #30444f;color:#dce8ed;border-radius:8px}
+#cards button:hover:enabled,#cards button[aria-pressed=true]{background:#12363e;box-shadow:inset 0 0 0 1px var(--cyan);border-color:var(--cyan);color:#a1f4ff}
+#cards small{display:block;letter-spacing:0;font:12px/1.7 sans-serif}
+#cards strong{display:block;font-size:17px}
+#cards em{display:block;color:#ffcf8a;font:normal 13px/2 sans-serif}
+.sigil{display:grid;gap:4px;margin:0 auto 12px;width:40px}
+.sigil i{height:5px;background:var(--ink);box-shadow:0 0 12px #ffffff11}
+.sigil .split{background:linear-gradient(to right,var(--ink) 41%,transparent 41% 59%,var(--ink) 59%)}
+#attributes{display:flex;gap:10px;justify-content:space-around;background:#071015;padding:12px;border-radius:8px;flex-wrap:wrap}
+#attributes span{color:#95aeb8;font-size:12px;text-align:center}#attributes b{display:block;font:600 17px/1.6 monospace}
+.rules{margin:14px 0;color:#a7bcc5;line-height:1.85;font-size:13px;word-break:keep-all}.rules strong{color:#89e5eb}.rules strong+strong{color:#ff8e96}
+#depart{flex:1;padding:12px}#sandbox{padding:12px}
+header{flex-wrap:wrap;gap:6px}.controls{flex-wrap:wrap}
+#runInfo{display:flex;justify-content:space-between;align-items:center;color:#f6ce8b;gap:8px;padding:6px 9px;background:#14232b;border-radius:5px;font-size:12px}
+#timeLeft{font:700 18px monospace;color:#a3efff}#timeLeft.urgent{color:#ff7382}#runInfo.found{background:#594220}
+@media(max-width:800px){#runInfo{position:sticky;top:0;z-index:2}#cards{grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}#cards button{padding:8px 2px}#cards strong{font-size:15px}.sigil{gap:3px;width:28px;margin-bottom:6px}.sigil i{height:3px}#homeTitle{font-size:21px}#attributes{gap:6px;padding:8px}#attributes b{font-size:14px}.mast{letter-spacing:0;font-size:11px}.rules{font-size:12px}}
+#cards button:disabled{opacity:.78}
+.rules strong:last-of-type{color:#ff939d}
+@media(max-width:520px){
+ #home{width:97vw;max-height:97dvh;padding:12px}
+ #home .mast{padding-bottom:7px}
+ #homeTitle{font-size:18px;margin:10px 0 4px}
+ #subtitle,#home #notice,.rules{font-size:12px;line-height:1.5}
+ #home #cards{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
+ #cards button{padding:7px 2px}
+ #cards .sigil{display:inline-grid;vertical-align:middle;width:22px;margin:0 6px 0 0;gap:2px}
+ #cards strong,#cards small{display:inline;vertical-align:middle;font-size:12px}
+ #cards small{margin-left:4px;font-size:11px}
+ #cards em{line-height:1.55;font-size:12px}
+ #home .row:last-child{display:grid;grid-template-columns:1fr 2fr}
+ #home #depart{grid-column:1/-1;grid-row:1}
+ #home #sandbox,#home select,#home #depart{padding:8px}
+ #attributes{display:grid;grid-template-columns:repeat(3,1fr)}
+ .rules{margin:10px 0}
+}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.20</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">능력치 설정 · 시작</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>처음부터</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.21</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
-<aside><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
+<aside><div id=runInfo><span id=who></span><span id=bag></span><b id=timeLeft></b></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
 <footer><span>문 클릭　방 이동　　 커서 이동　스윕　　 좌클릭　파동　　 우클릭　충전 사격</span><span>SAFE　안전 지대　 /　 BOSS　수문장</span></footer></main>
+<dialog id=home aria-labelledby=homeTitle>
+<div class="row mast"><span>THE BLACK ROOM　/　잔광</span><span id=saveState></span></div>
+<div id=notice role=status></div>
+<div class=row><h2 id=homeTitle></h2><strong id=wallet></strong></div>
+<p id=subtitle></p>
+<div id=cards></div>
+<div id=attributes></div>
+<div class=rules><strong>검은 방 · 시간 초과</strong>　마을로 귀환하고 조각과 영구 강화를 지킵니다.<br><strong>전투 사망</strong>　종족, 영구 강화, 보유 조각을 모두 잃습니다.</div>
+<div class=row><select id=homeFloor aria-label="마을 테스트 층"></select><button id=sandbox>층별 테스트</button><button class=primary id=depart></button></div>
+</dialog>
 <dialog id=setup aria-labelledby=setupTitle><form id=build>
 <div class=row><h2 id=setupTitle>시작 능력치</h2><button type=button id=cancel>취소</button></div>
 <p id=floorInfo></p>
 <div class=row><button type=button id=defaults>기본값</button><button type=button id=copyStats>현재 능력치 가져오기</button><button type=button id=lastStats>최근 설정</button></div>
 <div id=avgBox><div class=row><button type=button id=avgBtn>전체 탐험 평균 적용</button><button type=button id=bossAvgBtn>보스 직행 평균 적용</button></div><button type=button id=routeOpen>층별 탐험률 설정</button><span id=avgStats></span><p id=avgHint aria-live=polite></p></div>
 <p id=limitInfo style="color:#ffce88"></p><div id=fields></div>
-<p id=note>불러온 수치는 층별 한도까지 적용됩니다. 시작하면 진행 중인 판이 초기화됩니다.</p>
+<p id=note>테스트에서는 조각을 얻거나 캐릭터를 잃지 않습니다. 시작 시 진행 중인 던전과 미반납 조각은 사라집니다.</p>
 <div class=row><button class=primary id=launch type=submit></button></div>
 </form></dialog>
 <dialog id=route aria-labelledby=routeTitle>
@@ -99,22 +153,24 @@ const balance=f=>({
  hpScale:1+.3*(f-1),
  defense:5.5*(f-1)
 });
-const defaults={max:100,hp:100,armor:0,sweep:1,radius:95,pulse:2,shot:5};
-const increments={sweep:.4,radius:8,armor:4,max:8};
+const defaults={max:100,hp:100,armor:10,sweep:1,radius:95,pulse:2,shot:5};
+const increments={sweep:.15,radius:.06,armor:.14,max:.055,pulse:.10};
+const prec=v=>Number(v.toFixed(2));
+function grow(v,key,level){return Math.min(key==='radius'?215:Infinity,v*(1+increments[key])**level)}
 const perFloor=6,absoluteRadius=215;
 let used=0,base={...defaults};
-function limits(f){
- const cap={};
- for(const [key,amount] of Object.entries(increments))cap[key]=Number((defaults[key]+2*f*amount).toFixed(1));
- cap.radius=Math.min(cap.radius,absoluteRadius);
- return cap
+function limits(f,seed=defaults){
+ return Object.fromEntries(Object.keys(increments).map(k=>[k,grow(seed[k],k,2*f)]))
 }
 let caps;
-function upgraded(key,index){return Math.min(caps[key],Number((base[key]+skills[index]*increments[key]).toFixed(1)))}
+function upgraded(key,index){
+ const v=grow(base[key],key,skills[index]);
+ return Math.min(caps[key],v)
+}
 const maxHP=()=>upgraded('max',4);
 const armor=()=>upgraded('armor',3);
 const sweep=()=>upgraded('sweep',0);
-const pulse=(power=sweep())=>fmt(base.pulse+power-base.sweep);
+const pulse=()=>upgraded('pulse',0);
 const radius=()=>Math.min(absoluteRadius,upgraded('radius',1));
 const hpPercent=()=>100*hp/maxHP();
 const fmt=v=>Number(v.toFixed(1));
@@ -124,68 +180,41 @@ for(let i=1;i<=lastFloor;i++)$('level').add(new Option(i+'층',i));
 const setup=$('setup'),build=$('build'),fields=$('fields');
 const specs=[
  ['max','최대 HP',8,1,10000],['hp','시작 HP',10,.1,10000],
- ['armor','방어력',4,0,10000],['sweep','스윕 공격력',.4,.1,1000],
+ ['armor','방어력',1,.1,10000],['sweep','스윕 공격력',.4,.1,1000],
  ['radius','클릭 반경',8,1,absoluteRadius],['pulse','클릭 공격력',1,.1,1000],
  ['shot','충전 사격 공격력',1,.1,1000]
 ];
-const inputs={},storageKey='blackroom.lastBuild.v2';
+const inputs={},storageKey='blackroom.lastBuild.v3';
 const readBuild=()=>Object.fromEntries(specs.map(([k])=>[k,inputs[k].valueAsNumber]));
 const validBuild=b=>b&&specs.every(([k,,step,lo,hi])=>Number.isFinite(b[k])&&b[k]>=lo&&b[k]<=hi)&&b.hp<=b.max;
 let lastBuild=null,priorMax;
 try{const b=JSON.parse(localStorage.getItem(storageKey));if(validBuild(b))lastBuild=b}catch{}
 for(const [k,label,step,lo,hi] of specs){
  const el=document.createElement('div');el.className='stat';
- el.innerHTML='<label for="field-'+k+'">'+label+'</label><div><button type="button" aria-label="'+label+' 감소">−</button><input id="field-'+k+'" type="number" inputmode="decimal" required step="0.1" min="'+lo+'" max="'+hi+'"><button type="button" aria-label="'+label+' 증가">+</button></div>';
+ el.innerHTML='<label for="field-'+k+'">'+label+'</label><div><button type="button" aria-label="'+label+' 감소">−</button><input id="field-'+k+'" type="number" inputmode="decimal" required step="0.01" min="'+lo+'" max="'+hi+'"><button type="button" aria-label="'+label+' 증가">+</button></div>';
  fields.append(el);const input=inputs[k]=el.querySelector('input');
  input.oninput=()=>refreshBuild(k);
  el.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
    const v=Number.isFinite(input.valueAsNumber)?input.valueAsNumber:defaults[k];
-   input.value=fmt(Math.max(lo,Math.min(Number(input.max),v+(i?step:-step))));
+   input.value=prec(Math.max(lo,Math.min(Number(input.max),v+(i?step:-step))));
    refreshBuild(k)
  })
 }
 const estimate=document.createElement('div');estimate.id='estimate';estimate.setAttribute('aria-live','polite');fields.append(estimate);
-// Per floor: reward count, then cumulative levels of sweep, radius, armor and max HP across 10,000 runs.
-const sampleCount=10000;
-const fullSamples=[
- [96860,14288,14262,14134,14154],
- [96843,28465,28493,28310,28326],
- [150521,43358,43521,43188,43311],
- [151756,58364,58405,58389,58029],
- [205493,73368,73468,73392,72956],
- [204522,88339,88389,88382,88064],
- [281210,103338,103426,103479,102931],
- [280064,118485,117856,118644,118189],
- [355686,134560,129698,134633,134283]
-];
-// Enter the first visible boss door and leave immediately after victory.
-const bossSamples=[
- [25742,5856,5898,5863,5888],
- [25632,11700,11680,11796,11842],
- [40787,19822,19758,20059,19905],
- [41020,27927,27920,28187,28042],
- [59756,37747,37781,38035,38116],
- [57759,47514,47463,47817,47792],
- [81999,58556,58539,58871,58886],
- [83044,69746,69631,69830,70020],
- [107943,81736,81587,81772,81960]
-];
-function fullExplore(f,samples=fullSamples){
- const rewards=samples.slice(0,f-1).reduce((sum,v)=>sum+v[0],0)/sampleCount;
- const levels=f===1?[0,0,0,0]:samples[f-2].slice(1).map(v=>v/sampleCount);
- const stats={...defaults};
- ['sweep','radius','armor','max'].forEach((key,i)=>stats[key]=fmt(defaults[key]+increments[key]*levels[i]));
- stats.hp=stats.max;stats.pulse=fmt(stats.sweep+1);
- return {rewards,upgrades:levels.reduce((a,b)=>a+b),stats}
+const sampleCount=10000,averages=new Map();
+function fullExplore(f,boss=false){
+ const key=f+(boss?'b':'a');
+ if(!averages.has(key))averages.set(key,routeAverage(Array.from({length:f-1},(_,i)=>{
+   const size=balance(i+1).size;
+   return {data:roomSamples[size-5][boss?0:size*size]}
+ })));
+ return averages.get(key)
 }
 // Each row holds total fights, visited rooms, then the histogram of 0..6 upgrades.
 const roomSamples=[[[6529,28366,647,408,395,325,237,154,334],[6529,28366,647,408,395,325,237,154,334],[6529,28366,647,408,395,325,237,154,334],[6611,28614,565,490,395,325,237,154,334],[6796,28994,441,560,442,332,237,154,334],[7044,29520,340,559,509,358,245,155,334],[7314,30210,269,534,542,392,265,162,336],[7637,31057,207,475,575,445,288,170,340],[8031,32024,172,403,561,485,338,188,353],[8431,33210,132,354,552,503,368,217,374],[8866,34450,108,297,515,519,406,248,407],[9359,35866,82,252,473,530,413,289,461],[9859,37375,70,223,436,491,437,303,540],[10453,39126,54,190,379,481,440,342,614],[11025,40687,47,156,333,449,455,337,723],[11651,42465,34,142,299,403,451,373,798],[12278,44336,28,118,284,387,404,376,903],[12891,46155,25,112,243,339,392,376,1013],[13657,48103,20,99,213,307,372,350,1139],[14548,50034,10,80,169,299,345,338,1259],[15310,51965,8,72,142,261,323,334,1360],[16347,54009,6,45,124,240,307,303,1475],[17406,56085,5,38,95,219,275,283,1585],[18991,58169,5,28,78,149,246,258,1736],[20601,60329,3,13,59,123,198,222,1882],[24083,62500,1,13,30,82,115,187,2072]],[[9961,39067,427,313,320,264,242,210,724],[9961,39067,427,313,320,264,242,210,724],[9961,39067,427,313,320,264,242,210,724],[10015,39216,373,367,320,264,242,210,724],[10132,39474,303,395,357,269,242,210,724],[10309,39844,228,397,407,287,246,211,724],[10521,40323,163,396,423,313,264,216,725],[10795,40852,117,350,441,347,286,231,728],[11109,41645,93,297,425,385,308,249,743],[11437,42451,70,255,398,400,342,274,761],[11850,43442,54,207,369,400,372,299,799],[12307,44543,44,169,319,389,398,323,858],[12706,45640,34,150,285,365,394,351,921],[13214,46849,26,112,271,330,386,371,1004],[13679,48215,12,106,234,319,382,364,1083],[14182,49591,10,85,200,306,364,382,1153],[14777,51144,10,77,155,288,339,372,1259],[15350,52721,11,57,146,231,324,373,1358],[15935,54259,10,48,120,221,288,364,1449],[16528,55936,9,44,98,191,259,360,1539],[17140,57589,9,30,93,170,250,336,1612],[17823,59400,6,32,75,159,220,305,1703],[18439,61204,6,28,70,142,197,288,1769],[19217,63127,7,23,65,117,192,243,1853],[20007,65137,6,21,38,109,178,216,1932],[20710,66934,4,16,32,89,174,199,1986],[21592,68755,2,14,27,80,131,203,2043],[22585,70725,3,9,26,61,114,173,2114],[23608,72721,3,8,20,50,98,156,2165],[24767,74763,2,5,20,46,76,145,2206],[25932,76826,1,4,14,37,70,126,2248],[27441,78961,1,3,11,35,60,99,2291],[28693,81160,1,2,9,27,52,75,2334],[30397,83315,1,2,3,21,34,65,2374],[32370,85554,0,2,4,13,21,50,2410],[34486,87792,0,1,3,3,17,30,2446],[38280,90000,0,1,0,1,10,19,2469]],[[14895,54643,288,220,228,218,189,182,1175],[14895,54643,288,220,228,218,189,182,1175],[14895,54643,288,220,228,218,189,182,1175],[14924,54739,259,249,228,218,189,182,1175],[15003,54916,200,288,248,218,189,182,1175],[15126,55171,149,287,283,232,192,182,1175],[15261,55459,122,260,299,257,202,185,1175],[15475,55894,87,222,312,291,216,192,1180],[15697,56364,60,200,293,308,250,202,1187],[15936,56944,56,155,278,317,263,232,1199],[16205,57518,44,127,272,295,282,247,1233],[16491,58259,38,111,228,302,278,278,1265],[16754,59026,29,95,208,291,285,283,1309],[17059,59855,20,76,194,280,291,280,1359],[17438,60758,10,71,159,254,291,299,1416],[17785,61731,10,54,138,246,270,295,1487],[18215,62873,7,49,116,225,257,294,1552],[18629,64100,6,39,109,212,232,277,1625],[19040,65242,4,36,96,179,229,271,1685],[19533,66492,3,32,74,159,210,259,1763],[19952,67791,2,29,62,136,191,262,1818],[20442,69167,2,22,59,123,149,251,1894],[20994,70581,2,17,45,110,147,228,1951],[21535,72104,2,14,34,98,127,223,2002],[22051,73506,2,11,31,84,117,191,2064],[22589,74959,2,7,28,72,107,160,2124],[23144,76589,2,7,22,59,101,147,2162],[23801,78318,2,6,25,37,94,138,2198],[24494,79983,1,4,19,35,77,118,2246],[25131,81617,1,3,19,34,66,95,2282],[25746,83288,1,2,16,26,62,86,2307],[26415,85050,1,1,11,18,59,83,2327],[27257,86804,1,0,10,17,50,73,2349],[28129,88682,1,1,9,14,44,62,2369],[28977,90600,0,2,6,12,33,61,2386],[29704,92581,1,1,3,11,30,44,2410],[30592,94532,0,2,1,13,19,36,2429],[31554,96499,0,0,3,9,19,29,2440],[32671,98533,0,0,4,5,20,20,2451],[33726,100599,0,0,0,6,18,18,2458],[34768,102692,0,0,0,3,15,20,2462],[36076,104803,0,0,0,3,10,11,2476],[37222,106965,0,0,2,1,5,8,2484],[38579,109192,0,0,0,0,9,6,2485],[40102,111386,0,0,0,1,3,5,2491],[41772,113595,0,0,0,1,1,3,2495],[43573,115823,0,0,0,1,0,2,2497],[45719,117997,0,0,0,1,0,3,2496],[48368,120261,0,0,0,0,0,1,2499],[52183,122500,0,0,0,0,0,0,2500]],[[20437,68894,241,187,183,157,159,140,1433],[20437,68894,241,187,183,157,159,140,1433],[20437,68894,241,187,183,157,159,140,1433],[20471,68992,207,221,183,157,159,140,1433],[20551,69145,155,246,209,158,159,140,1433],[20667,69360,111,242,235,178,161,140,1433],[20794,69618,82,225,245,201,172,141,1434],[20946,69946,59,197,251,222,188,148,1435],[21134,70424,41,175,242,230,212,157,1443],[21351,70897,33,130,239,245,216,180,1457],[21596,71419,22,117,197,247,244,190,1483],[21875,72065,15,86,187,236,248,215,1513],[22132,72739,12,64,176,214,266,215,1553],[22451,73402,9,56,137,191,276,235,1596],[22767,74150,8,48,111,181,248,254,1650],[23080,74975,8,36,92,162,238,259,1705],[23450,75898,9,22,77,155,213,244,1780],[23821,76823,8,22,60,136,194,238,1842],[24188,77848,7,17,49,123,170,230,1904],[24528,78906,6,10,44,102,153,227,1958],[24952,79984,5,7,38,71,150,224,2005],[25401,81072,4,9,30,62,132,191,2072],[25858,82277,3,8,26,56,114,175,2118],[26313,83588,4,5,17,42,113,160,2159],[26821,84877,4,4,15,40,94,143,2200],[27242,86170,4,4,14,33,80,131,2234],[27716,87584,3,4,15,19,69,120,2270],[28248,88906,4,1,11,20,58,102,2304],[28802,90390,3,1,6,19,52,82,2337],[29333,91974,3,1,5,21,41,74,2355],[29926,93436,0,2,6,14,38,64,2376],[30477,95024,1,2,3,13,35,50,2396],[31161,96717,0,0,7,8,29,43,2413],[31718,98208,0,0,6,7,26,33,2428],[32319,99921,0,1,5,2,23,35,2434],[32960,101486,0,0,4,2,16,28,2450],[33570,103274,0,0,4,0,16,25,2455],[34302,104900,0,0,1,1,15,20,2463],[34972,106650,0,0,1,1,11,20,2467],[35632,108354,0,0,1,2,6,21,2470],[36415,110206,0,0,1,2,6,15,2476],[37164,111998,0,0,1,1,6,13,2479],[37931,113841,0,0,1,0,6,13,2480],[38660,115750,0,0,1,1,3,15,2480],[39512,117613,0,0,1,0,3,9,2487],[40430,119445,0,0,0,1,2,4,2493],[41213,121387,0,0,1,0,1,5,2493],[42113,123428,0,0,0,0,1,5,2494],[43154,125453,0,0,0,0,1,4,2495],[44035,127425,0,0,0,0,1,2,2497],[45001,129482,0,0,0,0,1,1,2498],[46140,131558,0,0,0,0,1,0,2499],[47273,133628,0,0,0,0,2,1,2497],[48587,135815,0,0,0,0,2,1,2497],[49848,138010,0,0,0,0,1,1,2498],[51077,140020,0,0,0,0,0,2,2498],[52494,142185,0,0,0,0,0,1,2499],[54162,144430,0,0,0,0,0,0,2500],[55738,146621,0,0,0,0,0,0,2500],[57468,148766,0,0,0,0,0,0,2500],[59253,150980,0,0,0,0,0,0,2500],[61451,153239,0,0,0,0,0,0,2500],[63658,155476,0,0,0,0,0,0,2500],[66350,157760,0,0,0,0,0,0,2500],[70346,160000,0,0,0,0,0,0,2500]],[[26749,88632,194,125,126,127,144,146,1638],[26749,88632,194,125,126,127,144,146,1638],[26749,88632,194,125,126,127,144,146,1638],[26775,88698,168,151,126,127,144,146,1638],[26836,88818,133,162,148,129,144,146,1638],[26923,88981,98,163,167,141,147,146,1638],[27035,89188,72,149,173,166,154,147,1639],[27165,89448,49,130,187,167,172,155,1640],[27297,89761,34,115,174,185,185,162,1645],[27466,90118,24,96,165,182,197,178,1658],[27630,90523,18,73,157,188,197,188,1679],[27813,90957,14,61,145,171,208,198,1703],[28043,91535,11,53,113,167,220,205,1731],[28248,92020,9,38,92,152,226,224,1759],[28485,92597,9,30,79,127,218,232,1805],[28782,93286,6,23,76,101,196,238,1860],[29053,94035,6,19,60,89,175,241,1910],[29293,94735,6,14,57,85,154,224,1960],[29525,95298,4,12,46,75,148,205,2010],[29866,96158,2,13,36,80,123,187,2059],[30193,96969,1,7,29,72,122,170,2099],[30622,97955,1,7,23,61,109,167,2132],[30928,98890,1,5,23,45,100,159,2167],[31328,99911,1,2,21,42,89,136,2209],[31638,100970,0,4,15,34,83,117,2247],[32062,102112,0,1,12,26,60,119,2282],[32541,103221,0,1,6,29,49,101,2314],[32939,104396,0,0,8,21,40,92,2339],[33374,105539,0,0,6,20,39,78,2357],[33859,106575,0,1,4,14,35,70,2376],[34360,107828,0,0,3,12,30,63,2392],[34821,109253,0,0,0,10,25,54,2411],[35232,110568,0,0,0,8,21,47,2424],[35721,111983,0,0,0,7,12,42,2439],[36266,113395,0,0,0,6,9,31,2454],[36803,114725,0,0,0,5,6,25,2464],[37274,116165,0,0,0,3,5,25,2467],[37867,117572,0,0,0,3,4,15,2478],[38403,118985,0,0,0,2,4,15,2479],[38924,120524,0,0,0,2,3,12,2483],[39569,122015,0,0,0,1,1,10,2488],[40138,123717,0,0,0,1,2,11,2486],[40865,125375,0,0,0,0,1,8,2491],[41469,126856,0,0,0,0,1,7,2492],[42119,128530,0,0,0,0,1,6,2493],[42731,130299,0,0,0,0,1,3,2496],[43409,131982,0,0,0,0,1,2,2497],[44084,133603,0,0,0,0,1,2,2497],[44680,135220,0,0,0,0,1,2,2497],[45436,136943,0,0,0,0,1,2,2497],[46160,138664,0,0,0,0,0,1,2499],[46899,140437,0,0,0,0,0,1,2499],[47597,142221,0,0,0,0,0,1,2499],[48390,144104,0,0,0,0,0,1,2499],[49138,145879,0,0,0,0,0,1,2499],[50049,147646,0,0,0,0,0,0,2500],[50879,149624,0,0,0,0,0,0,2500],[51713,151602,0,0,0,0,0,0,2500],[52574,153503,0,0,0,0,0,0,2500],[53312,155428,0,0,0,0,0,0,2500],[54051,157277,0,0,0,0,0,0,2500],[55073,159213,0,0,0,0,0,0,2500],[56210,161242,0,0,0,0,0,0,2500],[57295,163265,0,0,0,0,0,0,2500],[58444,165341,0,0,0,0,0,0,2500],[59422,167409,0,0,0,0,0,0,2500],[60592,169402,0,0,0,0,0,0,2500],[61621,171505,0,0,0,0,0,0,2500],[62902,173563,0,0,0,0,0,0,2500],[64280,175700,0,0,0,0,0,0,2500],[65613,177877,0,0,0,0,0,0,2500],[66969,180092,0,0,0,0,0,0,2500],[68507,182295,0,0,0,0,0,0,2500],[70069,184508,0,0,0,0,0,0,2500],[71697,186815,0,0,0,0,0,0,2500],[73408,189032,0,0,0,0,0,0,2500],[75406,191276,0,0,0,0,0,0,2500],[77367,193472,0,0,0,0,0,0,2500],[79648,195699,0,0,0,0,0,0,2500],[82068,197951,0,0,0,0,0,0,2500],[85019,200205,0,0,0,0,0,0,2500],[89113,202500,0,0,0,0,0,0,2500]]];
 const route=$('route'),rates=Array(9).fill(50);
 let routeBuild,previewBuild;
 function routeAverage(rows){
- const f=rows.length+1;
- if(rows.every(r=>r.value===0))return fullExplore(f,bossSamples);
- if(rows.every(r=>r.value===100))return fullExplore(f);
  // Fixed seed keeps the same route repeatable without affecting gameplay randomness.
  let seed=318457;
  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -197,7 +226,7 @@ function routeAverage(rows){
      while(uses<perFloor&&draw>=data[uses+2]){draw-=data[uses+2];uses++}
      for(let u=0;u<uses;u++){
        let len=0;
-       for(let j=0;j<4;j++)if(paths[k+j]<limit&&(j!==1||paths[k+j]<15))choices[len++]=j;
+       for(let j=0;j<4;j++)if(paths[k+j]<limit&&(j!==1||paths[k+j]<Math.ceil(Math.log(215/95)/Math.log(1.06))))choices[len++]=j;
        if(!len)break;
        const chosen=choices[Math.floor(random()*len)];paths[k+chosen]++
      }
@@ -205,7 +234,14 @@ function routeAverage(rows){
    }
    totals.push([data[0]*sampleCount/2500,...counts])
  }
- return fullExplore(f,totals)
+ const stats={...defaults};
+ for(const [j,key] of ['sweep','radius','armor','max','pulse'].entries()){
+   const table=Array.from({length:21},(_,i)=>grow(defaults[key],key,i));
+   let sum=0;for(let k=0;k<paths.length;k+=4)sum+=table[paths[k+(j%4)]];
+   stats[key]=prec(sum/sampleCount)
+ }
+ stats.hp=stats.max;
+ return {stats,rewards:totals.reduce((a,b)=>a+b[0],0)/sampleCount,upgrades:paths.reduce((a,b)=>a+b,0)/sampleCount}
 }
 let rateRows=[];
 function showRoute(){
@@ -260,22 +296,22 @@ function avgNotice(state){
  $('bossAvgBtn').setAttribute('aria-pressed',String(boss));
  $('avgBox').classList.toggle('applied',!!activeAverage);
  if(!activeAverage){
-   $('avgStats').textContent=f===1?'1층은 이전 탐험 기록이 없어 기본 능력치로 시작합니다.':'이전 층에서 얻은 평균 강화 횟수 · 전체 탐험 '+fullExplore(f).upgrades.toFixed(1)+'회 / 보스 직행 '+fullExplore(f,bossSamples).upgrades.toFixed(1)+'회';
+   $('avgStats').textContent=f===1?'1층은 이전 탐험 기록이 없어 기본 능력치로 시작합니다.':'이전 층에서 얻은 평균 강화 횟수 · 전체 탐험 '+fullExplore(f).upgrades.toFixed(1)+'회 / 보스 직행 '+fullExplore(f,true).upgrades.toFixed(1)+'회';
    $('avgHint').textContent='보스 직행은 BOSS 문을 발견하면 바로 들어가 처치 후 다음 층으로 이동합니다.';
    return
  }
- const {rewards,upgrades}=activeAverage==='route'?routeBuild:fullExplore(f,boss?bossSamples:fullSamples);
+ const {rewards,upgrades}=activeAverage==='route'?routeBuild:fullExplore(f,boss);
  $('avgStats').textContent=(activeAverage==='route'?'층별 탐험률':boss?'보스 직행':'전체 탐험')+(state==='edited'?' · 평균에서 조정 중':' · 적용 완료 · 직접 조정 가능');
  $('avgHint').textContent=f===1?'첫 층은 기본 능력치로 시작합니다.':(f===2?'1층':'1~'+(f-1)+'층')+' 누적 평균 · 일반전 '+rewards.toFixed(1)+'회 · 강화 '+upgrades.toFixed(1)+'회'
 }
 function applyAverage(kind){
- fillBuild(fullExplore(Number($('level').value),kind==='boss'?bossSamples:fullSamples).stats);
+ fillBuild(fullExplore(Number($('level').value),kind==='boss').stats);
  activeAverage=kind;avgNotice('applied')
 }
 $('avgBtn').onclick=()=>applyAverage('full');
 $('bossAvgBtn').onclick=()=>applyAverage('boss');
 function refreshBuild(changed){
- if(changed==='sweep'&&inputs.sweep.validity.valid)inputs.pulse.value=fmt(inputs.sweep.valueAsNumber+1);
+ 
  if(changed&&$('avgBox').classList.contains('applied'))avgNotice('edited');
  const max=inputs.max.valueAsNumber;
  if(inputs.max.validity.valid){
@@ -286,42 +322,44 @@ function refreshBuild(changed){
  const over=Object.keys(increments).find(k=>b[k]>Number(inputs[k].max));
  const valid=validBuild(b)&&Object.values(inputs).every(el=>el.validity.valid);
  $('launch').disabled=!valid;
- estimate.textContent=valid?'피격당 피해 '+fmt(balance(f).attack*100/(100+b.armor))+' HP · 시작 체력 '+(b.hp/b.max*100).toFixed(1)+'%':over?specs.find(x=>x[0]===over)[1]+' 한도는 '+inputs[over].max+'입니다.':b.hp>b.max?'시작 HP를 최대 HP 이하로 입력하세요.':'범위 안에서 소수 첫째 자리까지 입력하세요.'
+ estimate.textContent=valid?'피격당 피해 '+fmt(balance(f).attack*100/(100+b.armor))+' HP · 시작 체력 '+(b.hp/b.max*100).toFixed(1)+'%':over?specs.find(x=>x[0]===over)[1]+' 한도는 '+inputs[over].max+'입니다.':b.hp>b.max?'시작 HP를 최대 HP 이하로 입력하세요.':'범위 안에서 소수 둘째 자리까지 입력하세요.'
 }
 function fillBuild(b){
  avgNotice();
  const lim=limits(Number($('level').value));
  for(const [k] of specs){
-   if(k in lim)inputs[k].max=lim[k];
-   inputs[k].value=Math.min(b[k],lim[k]??(k==='hp'?Math.min(b.max,lim.max):Infinity))
+   if(k in lim)inputs[k].max=prec(lim[k]);
+   inputs[k].value=prec(Math.min(b[k],lim[k]??(k==='hp'?Math.min(b.max,lim.max):Infinity)))
  }
- if(b.sweep>lim.sweep&&b.pulse===fmt(b.sweep+1))inputs.pulse.value=fmt(lim.sweep+1);
+
  refreshBuild()
 }
 $('defaults').onclick=()=>fillBuild(defaults);
 $('lastStats').onclick=()=>fillBuild(lastBuild);
-$('copyStats').onclick=()=>fillBuild({...base,hp:Math.max(.1,fmt(hp)),max:fmt(maxHP()),armor:fmt(armor()),sweep:sweep(),pulse:pulse(),radius:fmt(radius())});
+$('copyStats').onclick=()=>fillBuild({...base,hp:Math.max(.1,prec(hp)),max:prec(maxHP()),armor:prec(armor()),sweep:sweep(),pulse:pulse(),radius:fmt(radius())});
 $('jump').onclick=()=>{
  const f=Number($('level').value),b=balance(f);
- $('setupTitle').textContent=f+'층 시작 능력치';
+ $('setupTitle').textContent=f+'층 테스트 · 영구 저장과 분리';
  $('floorInfo').textContent=b.size+'×'+b.size+' 미로　·　일반전 '+b.count+'마리　·　적 공격 '+b.attack+' / 방어 '+b.defense+'% · HP ×'+fmt(b.hpScale);
  const lim=limits(f);
- $('limitInfo').textContent='이번 층 한도 · HP '+lim.max+' / 방어 '+lim.armor+' / 스윕 '+lim.sweep+' / 반경 '+lim.radius+' (최대 215)';
+ $('limitInfo').textContent='테스트 한도 · HP '+prec(lim.max)+' / 방어 '+prec(lim.armor)+' / 스윕 '+prec(lim.sweep)+' / 클릭 '+prec(lim.pulse)+' / 반경 '+prec(lim.radius);
  $('launch').textContent=f+'층 시작';
  $('lastStats').disabled=!lastBuild;
  $('copyStats').disabled=hp<=0||maxHP()>10000||sweep()>1000||radius()>2000||armor()>10000;
  fillBuild(lastBuild||defaults);setup.showModal()
 };
 $('cancel').onclick=()=>setup.close();
+setup.onclose=()=>{if(fromHome){fromHome=false;showHome()}};
 build.onsubmit=e=>{
  e.preventDefault();const b=readBuild();if(!validBuild(b))return;
  lastBuild=b;try{localStorage.setItem(storageKey,JSON.stringify(b))}catch{}
- setup.close();startRun(Number($('level').value),b)
+ fromHome=false;setup.close();startRun(Number($('level').value),b)
 };
 const safe=i=>zones.has(i),protectedRoom=i=>safe(i)||i===goal;
 let hover,fleeTime,preview,escaped;
-function fresh(){startRun(1)}
-function startRun(first,stats=defaults){
+function fresh(){startRun(1,origin(),true)}
+function startRun(first,stats=defaults,real=false){
+ testing=!real;loot=0;found=0;collapsed=false;
  base={...stats};
  floor=first;totalSteps=wins=0;skills=[0,0,0,0,0];newFloor();hp=base.hp
 }
@@ -352,7 +390,7 @@ function addSafeZones(){
  }
 }
 function newFloor(){
- used=0;caps=limits(floor);
+ used=0;caps=limits(floor,testing?defaults:base);remaining=floorSeconds(floor);found=0;
  placeRooms();
  cleared=relocated=isBoss=false;
  hover=null;preview=escaped=false;enemies=[];shots=[];
@@ -366,7 +404,11 @@ function newFloor(){
  panel.classList.remove('rewards');seen=new Set([room]);
  steps=clock=warning=0;shadows=[];spawned=practice=paused=false;hp=maxHP();p={x:360,y:360};mode='walk';panel.innerHTML='';fx=[];inv=0;target=null
 }
-$('reset').onclick=fresh;
+$('reset').onclick=()=>{
+ if(mode!=='walk'||paused||practice||preview)return;
+ if(!testing&&loot&&!confirm('마을로 돌아가면 이번 탐험의 조각 '+loot+'개를 잃습니다. 돌아가시겠습니까?'))return;
+ showHome('던전 탐험을 중단했습니다.')
+};
 function spawn(){
  const d=distances(room);
  const pool=d.flatMap((v,i)=>v>=3&&!protectedRoom(i)&&!shadows.includes(i)?[i]:[]);
@@ -379,9 +421,11 @@ function takeExit(){
 }
 function enter(j){
  if(mode!=='walk'||!rooms[room].includes(j))return;
+ const firstVisit=!seen.has(j);
  room=j;steps++;totalSteps++;relocated=false;seen.add(j);hover=null;escaped=false;p={x:360,y:360};beep(300,.16,500);
  // Only entering an already black room is fatal. Resolve the pursuit afterwards.
  if(shadows.includes(j))return end('black');
+ if(!testing&&firstVisit&&!protectedRoom(j)&&Math.random()<.15){loot++;found=2;beep(640,.2,1350)}
  if(safe(j)){
    hp=maxHP();
    // A return before this zone is ready does not consume its progress.
@@ -449,7 +493,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.20</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.21</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function beginFight(){
  mode='fight';charge=cd=0;hover=null;p=target?{x:clamp(target.x),y:clamp(target.y)}:{x:360,y:360};nextWave()
@@ -495,12 +539,13 @@ function nextWave(){
  }beep(260,.22,660)
 }
 function end(outcome){
+ if(mode==='return'||mode==='town')return;
  const win=outcome==='exit';
  mode='end';beep(win?420:180,.8,win?1100:35);
- const why={black:'검은 방에 들어갔습니다. 남은 생명과 관계없이 탐색이 끝납니다.',combat:'몬스터의 공격으로 생명을 모두 잃었습니다.',exit:'수문장 열 명을 쓰러뜨리고 10층을 모두 탈출했습니다.'}[outcome];
- const stats=floor+'층　·　'+totalSteps+'회 이동　·　전투 '+wins+'회 승리';
+ const why='몬스터의 공격으로 생명을 모두 잃었습니다.';
+ 
  if(practice)return modal('전투 연습 종료',why+'<br>실제 미로의 생명은 그대로입니다.',[['미로로 돌아가기',resumeMaze],['다시 연습',trial]]);
- modal(win?'탈출 성공':'GAME OVER',why+'<br><br>'+stats,[['1층부터 시작',fresh]])
+ returnTown(outcome)
 }
 
 function reward(){
@@ -517,7 +562,7 @@ function reward(){
    [1,'파동','클릭 공격 범위 확대','radius',radius()],
    [3,'방어력','받는 피해 감소','armor',armor()],
    [4,'최대 생명력','최대 체력 증가','max',maxHP()]
- ].map(([idx,name,effect,key,value])=>({idx,name,effect,disabled:value>=caps[key]}));
+ ].map(([idx,name,effect,key,value])=>({idx,name,effect,disabled:value>=caps[key]-1e-9||(testing&&prec(value)>=prec(caps[key]))}));
  if(used>=perFloor||options.every(o=>o.disabled)){leave();return}
  modal('문이 열렸다','강화를 선택하세요.',options.map(o=>[
    o.name+'<small>'+(o.disabled?'강화 한도 도달':o.effect)+'</small>',()=>{
@@ -537,7 +582,7 @@ function hit(e,d){
  if(e.hp<1e-8)e.hp=0;
  fx.push({x:e.x,y:e.y,r:42,time:.21,color:stunned?blue:red});
  if(boss&&!stunned&&e.hp>0){
-   e.guard=fmt(Math.max(0,e.guard-d));
+   e.guard=Math.max(0,e.guard-d);if(e.guard<1e-8)e.guard=0;
    if(!e.guard){
      e.phase='stun';e.time=stunSeconds;e.zone=null;shots=[];
      fx.push({x:e.x,y:e.y,r:115,time:.21,color:blue});
@@ -666,9 +711,9 @@ game.onpointerdown=e=>{
  }
 };
 $('freeze').onclick=pause;
-function pause(){if(!['walk','fight','flee'].includes(mode))return;paused=!paused;target=null;if(paused)modal('일시정지','',[['계속하기',pause],['처음부터',fresh]]);else panel.innerHTML=''}
-window.onblur=()=>{if(!paused&&!setup.open)pause()};
-window.onkeydown=e=>{if(!setup.open&&e.key==='Escape'&&!e.repeat)pause()};
+function pause(){if(!['walk','fight','flee'].includes(mode))return;paused=!paused;target=null;if(paused)modal('일시정지','',[['계속하기',pause]]);else panel.innerHTML=''}
+window.onblur=()=>{if(!paused&&!setup.open&&!home.open)pause()};
+window.onkeydown=e=>{if(!home.open&&!setup.open&&e.key==='Escape'&&!e.repeat)pause()};
 function circle(x,y,r,col,glow=0){c.fillStyle=c.shadowColor=col;c.shadowBlur=glow;c.beginPath();c.arc(x,y,r,0,tau);c.fill();c.shadowBlur=0}
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function line(x,y,u,v,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
@@ -712,6 +757,15 @@ function paintEnemy(e){
  if(kind!=='gate'){rect(x-r,y-r-20,r*2,4,'#503042');rect(x-r,y-r-20,r*2*Math.max(0,e.hp/e.max),4,color)}
 }
 function draw(){
+ const sec=Math.ceil(remaining);
+ $('timeLeft').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ $('timeLeft').classList.toggle('urgent',sec<=30);
+ $('who').textContent=testing?'테스트':hero?clans[hero.clan][0]+' · '+floor+'층':'';
+ $('bag').textContent=testing?'저장 제외':'조각 '+loot+(found>0?' (+1)':'');
+ $('runInfo').classList.toggle('found',found>0);
+ $('jump').disabled=$('reset').disabled=mode!=='walk'||practice||preview||paused;
+ if(mode==='return'){$('freeze').disabled=$('demo').disabled=$('test').disabled=true;paintReturn();return}
+ if(mode==='town')return;
  let combat=mode==='fight',close=near(),dim=close===1&&mode==='walk'&&room!==goal,a=room===goal&&cleared&&mode==='walk';
  game.style.cursor=combat?'none':mode==='walk'&&(hover!=null||a&&target&&Math.hypot(target.x-360,target.y-360)<68)?'pointer':'default';
  rect(0,0,720,720,'#060a0f');let g=c.createRadialGradient(p.x,p.y,10,p.x,p.y,dim?190+12*Math.sin(t*9):670);
@@ -779,6 +833,7 @@ function draw(){
  label(safe(room)?'SAFE '+zoneName(room)+'  /  세이프 존':escaped?'적들이 달아난 방':'SECTOR   '+String(room+1).padStart(2,'0'),360,350,safe(room)?green:'#c6dbe4',24);
  label(relocated?'검은 방이 멀리 이동했습니다':!steps?floor+'층  ·  빛나는 문을 클릭하세요':dim?'검은 방이 문 바로 너머에 있습니다':'이동할 문을 선택하세요',360,391,dim?red:'#b4cad4',19)
  }
+ if(!preview&&!practice){rect(22,21,90,32,'#041015db');label($('timeLeft').textContent,67,44,sec<=30?red:blue,20)}
  if(combat){if(inv>0)ring(p.x,p.y,30,'#ffffff88');circle(p.x,p.y,14,blue,24);circle(p.x,p.y,7,'#efffff')}
  const side=m.canvas.width,s=side/n,gap=s*.09,opening=s*.32;
  m.clearRect(0,0,side,side);
@@ -825,12 +880,116 @@ function draw(){
  $('count').textContent=preview?'ㄱ자 통로 예시':seen.size+' / '+N;$('step').textContent=steps+' 이동';
  const choosing=mode==='reward'&&!practice;
  $('armor').hidden=$('vital').hidden=$('life').hidden=choosing;
- $('loadout').textContent=choosing?'강화 효과는 다음 층에도 유지됩니다.':'강화 '+used+'/'+perFloor+' · 스윕 '+fmt(sweep())+' · 반경 '+fmt(radius())+' · 클릭 '+pulse()+' · 사격 '+base.shot;
+ $('loadout').textContent=choosing?'강화 효과는 다음 층에도 유지됩니다.':'강화 '+used+'/'+perFloor+' · 스윕 '+prec(sweep())+' · 반경 '+prec(radius())+' · 클릭 '+prec(pulse())+' · 사격 '+prec(base.shot);
  $('freeze').disabled=!['fight','flee','walk'].includes(mode);
  $('demo').disabled=$('test').disabled=mode!=='walk'||paused;$('test').style.opacity=$('test').disabled?.4:1;
  let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','강화를 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'처음부터에서 다시 도전할 수 있습니다.',blue]:combat?isBoss?gateCue(enemies[0]):[practice?'전투 연습':'일반 전투','붉은 사수는 탄환, 주황 추격자는 근접 공격, 보라 술사는 지연 폭발을 사용합니다.',red]:a?['수문장 처치',floor===lastFloor?'EXIT를 클릭하면 10층에서 탈출합니다.':'EXIT를 클릭하면 다음 층으로 이동합니다. 다음 층의 세이프 존에서 체력이 회복됩니다.',gold]:relocated?['재배치 완료','체력을 모두 회복하고 검은 방을 통로 세 칸 이상 떨어진 곳으로 옮겼습니다.',green]:dim?['바로 옆에 있습니다','몬스터조차 이곳을 피합니다. 검은 방에 들어가면 생명이 남아 있어도 즉시 패배합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:safe(room)?['세이프 존',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'')+'SAFE에 들어오면 체력이 모두 회복됩니다. 검은 방 재배치는 각 SAFE에서 따로 충전됩니다.',green]:['미로 탐색','어두운 BOSS 문을 찾으세요. 준비된 녹색 문으로 들어가면 검은 방이 재배치됩니다.',blue];
  $('status').textContent=title;$('status').style.color=col;$('help').textContent=desc;
 }
-let last=performance.now();function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;if(!paused&&!setup.open){t+=dt;if(mode==='walk')walk(dt);else if(mode==='fight')fight(dt);else if(mode==='flee')runAway(dt)}draw();requestAnimationFrame(loop)}
-fresh();requestAnimationFrame(loop)
+let last=performance.now();function loop(now){let elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.04,elapsed);last=now;if(!paused&&!setup.open&&!home.open){if(mode==='return'&&(returnDelay-=elapsed)<=0)showHome(summaryText);tickLimit(elapsed);t+=dt;if(mode==='walk')walk(dt);else if(mode==='fight')fight(dt);else if(mode==='flee')runAway(dt)}draw();requestAnimationFrame(loop)}
+const home=$('home'),saveKey='blackroom.character.v1';
+const clans=[
+ ['건','乾','하늘','111','스윕 +12%','sweep',1.12,'#ffcf8a'],
+ ['곤','坤','땅','000','최대 HP +12%','max',1.12,'#d9b18e'],
+ ['진','震','우레','001','클릭 위력 +12%','pulse',1.12,'#d4a0ff'],
+ ['손','巽','바람','110','클릭 반경 +10%','radius',1.1,'#9fe4b0'],
+ ['감','坎','물','010','방어력 +30%','armor',1.3,'#87baff'],
+ ['리','離','불','101','충전 사격 +20%','shot',1.2,'#ff937e'],
+ ['간','艮','산','100','HP·방어 +7%','max armor',1.07,'#a9c4cf'],
+ ['태','兌','못','011','스윕·클릭 +7%','sweep pulse',1.07,'#82eaf7']
+];
+const arts=[['칼날','스윕·클릭','sweep pulse'],['파동','클릭 반경','radius'],['수호','방어력','armor'],['생명','최대 HP','max']];
+let hero=null,chosen=0,canSave=true,testing=false,loot=0,remaining=0,found=0,collapsed=false,returnDelay=0,summaryText='',fromHome=false;
+function readHero(){
+ try{
+  const v=JSON.parse(localStorage.getItem(saveKey));
+  return v&&Number.isInteger(v.clan)&&clans[v.clan]&&Number.isInteger(v.coins)&&v.coins>=0&&Array.isArray(v.ranks)&&v.ranks.length===4&&v.ranks.every(n=>Number.isInteger(n)&&n>=0&&n<=10)?v:null
+ }catch{canSave=false;return null}
+}
+hero=readHero();
+function storeHero(){
+ try{
+  if(hero)localStorage.setItem(saveKey,JSON.stringify(hero));else localStorage.removeItem(saveKey)
+ }catch{canSave=false}
+}
+function origin(){
+ const v={...defaults},clan=clans[hero?.clan??chosen];
+ for(const key of clan[5].split(' '))v[key]*=clan[6];
+ if(hero)arts.forEach((item,i)=>{for(const key of item[2].split(' '))v[key]*=1.05**hero.ranks[i]});
+ v.hp=v.max;return v
+}
+function showHome(msg=''){
+ mode='town';paused=false;practice=preview=testing=false;loot=0;panel.innerHTML='';targetsReset();
+ $('notice').textContent=msg;
+ renderHome();if(!home.open)home.showModal();home.scrollTop=0
+}
+function renderHome(){
+ const clan=clans[hero?.clan??chosen],v=origin();
+ $('saveState').textContent=canSave?'이 브라우저에 자동 저장':'저장 불가 · 이번 창만 유지';
+ $('wallet').textContent=hero?'잔광 조각  '+hero.coins+'개':'';
+ $('homeTitle').textContent=hero?'귀환 마을  /  '+clan[0]+' '+clan[1]:'팔괘의 종족을 선택하세요';
+ $('subtitle').textContent=hero?clan[2]+' · '+clan[4]+'　/　조각으로 시작 능력치를 5%씩 영구 강화합니다. 항목당 최대 10회입니다.':'종족을 선택하면 아래에서 시작 능력치를 비교할 수 있습니다. 전투로 사망할 때까지 종족이 유지됩니다.';
+ $('cards').replaceChildren();
+ (hero?arts:clans).forEach((item,i)=>{
+   const btn=document.createElement('button');
+   if(hero){
+     const n=hero.ranks[i],cost=n+1;
+     btn.innerHTML='<strong>'+item[0]+'</strong><small>'+item[1]+' · '+n+'/10</small><em>'+(n>=10?'강화 완료':'조각 '+cost+'개')+'</em>';
+     btn.disabled=n>=10||hero.coins<cost;
+     btn.onclick=()=>{if(n!==hero.ranks[i]||hero.coins<cost)return;hero.coins-=cost;hero.ranks[i]++;storeHero();renderHome()}
+   }else{
+     btn.setAttribute('aria-pressed',String(chosen===i));
+     btn.innerHTML='<span class=sigil aria-hidden=true style="--ink:'+item[7]+'">'+[...item[3]].map(b=>b==='1'?'<i></i>':'<i class=split></i>').join('')+'</span><strong>'+item[0]+' '+item[1]+'</strong><small>'+item[2]+'</small><em>'+item[4]+'</em>';
+     btn.onclick=()=>{chosen=i;renderHome();$('cards').children[i].focus({preventScroll:true})}
+   }
+   $('cards').append(btn)
+ });
+ $('attributes').innerHTML=[['HP','max'],['방어','armor'],['스윕','sweep'],['클릭','pulse'],['반경','radius'],['사격','shot']].map(([name,k])=>'<span>'+name+'<b>'+prec(v[k])+'</b></span>').join('');
+ $('depart').textContent=hero?'던전 입장 · 1층':'종족 확정 · '+clan[0]+' / 마을로'
+}
+home.oncancel=e=>e.preventDefault();
+$('depart').onclick=()=>{
+ if(!hero){hero={clan:chosen,coins:0,ranks:[0,0,0,0]};storeHero();showHome('일반 방에 처음 들어갈 때마다 15% 확률로 잔광 조각을 발견합니다. 귀환 시 가져옵니다.');return}
+ home.close();fresh()
+};
+$('homeFloor').innerHTML=$('level').innerHTML;
+$('sandbox').onclick=()=>{home.close();fromHome=true;$('level').value=$('homeFloor').value;$('jump').onclick()};
+function floorSeconds(f){return 180+30*(f-1)}
+function tickLimit(dt){
+ if(paused||setup.open||practice||preview||!['walk','fight','flee'].includes(mode))return;
+ remaining=Math.max(0,remaining-dt);found=Math.max(0,found-dt);
+ if(remaining===0)end('timeout')
+}
+function returnTown(outcome){
+ const lost=outcome==='combat',timeout=outcome==='timeout';
+ const why=lost?'전투 사망':timeout?'시간 초과 · 현재 층 침식':outcome==='black'?'검은 방 진입':'10층 탈출 성공';
+ collapsed=timeout;
+ if(timeout){shadows=cells.slice();seen=new Set(cells)}
+ summaryText=why+'  /  '+floor+'층 · '+totalSteps+'회 이동 · '+wins+'승. ';
+ if(testing)summaryText+='테스트 종료. 실제 캐릭터는 그대로입니다.';
+ else if(lost){
+   hero=null;storeHero();chosen=0;summaryText+='캐릭터와 영구 강화, 조각을 모두 잃었습니다. 새 종족을 선택하세요.'
+ }else{
+   hero.coins+=loot;storeHero();summaryText+='잔광 조각 '+loot+'개를 가져왔습니다. 영구 강화는 유지됩니다.'
+ }
+ targetsReset();isBoss=false;mode='return';panel.innerHTML='';returnDelay=timeout?2:1.3
+}
+function paintReturn(){
+ $('progress').textContent=collapsed?'시간 초과':'탐험 종료';
+ $('zonesUI').innerHTML='';$('zcount').textContent=collapsed?'SAFE 0':'';
+ $('status').textContent=summaryText.split('  /')[0];$('status').style.color=gold;
+ $('help').textContent=summaryText.split('승. ').at(-1);
+ $('test').style.opacity=.4;
+ if(collapsed)$('count').textContent='전체 침식';
+ rect(0,0,720,720,collapsed?'#010203':'#04090df5');
+ label(collapsed?'시간 초과 · 모든 방이 검게 물들었습니다':summaryText.split('  /')[0],360,340,collapsed||!hero?red:gold,24);
+ label(!hero&&!testing?'새 캐릭터 생성으로 이동합니다':'마을로 귀환합니다',360,385,'#d8e5eb',18);
+ if(collapsed){
+  const w=m.canvas.width/n;m.fillStyle='#36202b';m.fillRect(0,0,w*n,w*n);
+  for(const i of cells){m.fillStyle='#010101';m.fillRect(X(i)*w+1,Y(i)*w+1,w-2,w-2)}
+ }
+}
+
+window.addEventListener('storage',ev=>{if(ev.key===saveKey||ev.key===null){hero=readHero();route.close();setup.close();fromHome=false;showHome('다른 창에서 캐릭터 정보가 바뀌어 마을로 돌아왔습니다.')}});
+startRun(1);showHome();requestAnimationFrame(loop)
 </script></html>
