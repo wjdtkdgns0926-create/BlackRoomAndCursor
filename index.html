@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.30</title>
+<title>THE BLACK ROOM · 잔광 0.31</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -138,7 +138,8 @@ header{flex-wrap:wrap;gap:6px}.controls{flex-wrap:wrap}
 #suspend:enabled{border-color:#6ae2ac;color:#83f8bc}
 body.peakFight #map,body.peakFight #dimensions,body.peakFight #zonesUI,body.peakFight #count,body.peakFight #step,body.peakFight #zcount,body.peakFight #clocks{display:none}
 @media(max-width:550px){#home .row:last-child{grid-template-columns:auto 1fr 1.5fr}#peakOpen{font-size:12px;padding:8px 4px}}
-#townTabs{grid-template-columns:repeat(7,1fr)}
+#townTabs{grid-template-columns:repeat(8,1fr)}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));font-size:12px;gap:5px;margin:5px 0 12px}
 #panel.rewards .prize{grid-column:1/-1;border-color:#e6b673;color:#ffe1a4;background:#362716}
 #panel.rewards .prize:hover{background:#f0c988;color:#111}
 #partner{display:flex;align-items:center;gap:6px}
@@ -148,7 +149,7 @@ body.peakFight #map,body.peakFight #dimensions,body.peakFight #zonesUI,body.peak
 .disc,.book{display:grid;place-items:center;margin:2px auto 9px;width:50px;height:50px}
 .disc{border-radius:50%;background:radial-gradient(circle,#151d20 6%,#ffd399 7% 23%,transparent 24%),repeating-radial-gradient(circle,#09141bb0 0 2px,transparent 3px 4px),conic-gradient(#243039,#7fb9b9,#16232e,#506c7d,#1b2634);border:1px solid #71909c}
 .book{box-shadow:inset 4px 0 #a17848;border:1px solid #ae8e58;width:38px;background:#36291e;color:#ffe097;font-size:25px}
-@media(max-width:540px){#townTabs{grid-template-columns:repeat(4,1fr)}#townTabs button:last-child{grid-column:span 2}}
+@media(max-width:540px){#townTabs{grid-template-columns:repeat(4,1fr)}}
 #stock button:is(:hover,:focus-visible):not(:disabled){color:#081a20}
 #stock .portrait{float:left;margin:0 10px 6px 0}
 #stock .disc,#stock .book{margin:0 auto 4px}
@@ -159,10 +160,10 @@ body.peakFight #map,body.peakFight #dimensions,body.peakFight #zonesUI,body.peak
 #stock .townCard .portrait{grid-row:1/3}
 #stock .townCard:has(.portrait) button{grid-column:1/-1}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.30</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.31</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
-<div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
+<div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
 <footer><span>문 클릭　방 이동　　 커서 이동　스윕　　 좌클릭　파동　　 우클릭　충전 사격</span><span>SAFE　안전 지대　 /　 BOSS　수문장</span></footer></main>
 <dialog id=peak aria-labelledby=peakTitle>
 <div class="mast row">THE BLACK ROOM　/　F 100</div>
@@ -498,7 +499,7 @@ function canLeave(){return mode==='walk'&&!paused&&!practice&&!preview&&(testing
 function fresh(){startRun(1,origin(),true)}
 function startRun(first,stats=defaults,real=false){
  mission=false;runXp=oreLoot=healTime=logLeft=boost=0;testing=!real;runProfile=profileCopy(real?hero:draft);runSeed=origin(runProfile);loot=0;found=0;collapsed=false;
- base={...stats};entryMax=runSeed.max;carried=[];offers=0;stopAlbum();
+ base={...stats};entryMax=runSeed.max;carried=[];haul={};stopAlbum();
  floor=first;totalSteps=wins=0;skills=[0,0,0,0,0];newFloor();hp=base.hp
 }
 function neighbors(i){
@@ -635,7 +636,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.30</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.31</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -746,7 +747,7 @@ function reward(){
  mode='reward';beep(540,.4,980);
  if(practice)return modal('전투 연습 완료','남은 생명 '+percent()+'　·　실전에서는 강화나 전리품을 선택합니다.',[['미로로 돌아가기',resumeMaze],['다시 연습',trial]]);
  wins++;
- if(!testing){loot+=isBoss?3:1;if(isBoss||Math.random()<.35)oreLoot++;gainExperience(isBoss?3:1)}
+ if(!testing){localDrops(isBoss);loot+=isBoss?3:1;if(isBoss||Math.random()<.35)oreLoot++;gainExperience(isBoss?3:1)}
  if(isBoss){
    cleared=true;isBoss=false;mode='walk';targetsReset();p={x:360,y:360};inv=0;
    return
@@ -760,7 +761,7 @@ function reward(){
  ].map(([idx,name,effect,key,value])=>({idx,name,effect,disabled:(idx===1&&!runProfile.unlocked)||value>=caps[key]-1e-9||(testing&&prec(value)>=prec(caps[key]))}));
  const prize=testing?null:rollPrize();
  if(used>=perFloor||options.every(o=>o.disabled)){if(prize)prize[2]();leave();return}
- modal('문이 열렸다',prize?'강화 또는 전리품을 하나 선택하세요.':'강화를 선택하세요.',options.map(o=>[
+ modal('문이 열렸다',prize?'탐험 '+Math.round(discovery()*100)+'% · '+oddsText()+' · 하나 선택':'강화를 선택하세요.',options.map(o=>[
    o.name+'<small>'+(o.idx===1&&!runProfile.unlocked?'수련장 해금 필요':o.disabled?'강화 한도 도달':o.effect)+'</small>',()=>{
      if(o.disabled)return;
      skills[o.idx]++;used++;leave()
@@ -968,7 +969,9 @@ function draw(){
  $('timeLeft').classList.toggle('urgent',sec<=30);
  $('who').textContent=testing?'테스트'+(runProfile.clan<0?'':' · '+clans[runProfile.clan][0]):hero?clans[hero.clan][0]+' · '+floor+'층':'';
  $('bag').textContent=mission?'파동 미션':testing?'저장 제외':'조각 '+loot+' · 광석 '+oreLoot+(carried.length?' · 수집 '+carried.length:'');
- $('bag').title=carried.map(i=>catalog[i][0]).join(' · ');
+ $('bag').title=[extras(haul),...carried.map(i=>catalog[i][0])].filter(Boolean).join(' · ');
+ $('localLoot').hidden=testing||mission||preview||practice||apex;
+ if(!$('localLoot').hidden)$('localLoot').textContent=goods[floor-1]+' ×'+(haul[floor-1]||0)+' · '+goods[mint(floor)]+' ×'+(haul[mint(floor)]||0)+'　/　'+oddsText();
  $('runInfo').classList.toggle('found',found>0);
  $('jump').disabled=$('reset').disabled=!canLeave();
  $('suspend').disabled=!maySave();
@@ -1120,12 +1123,14 @@ const clans=[
 const weapons=[
  {name:'맨손',power:1},
  {name:'순찰검',power:1.2,cost:3,ore:0,life:6,desc:'스윕·클릭 +20%'},
- {name:'월식검',power:1.45,cost:8,ore:4,life:12,desc:'스윕·클릭 +45% · 특성 각인 가능'}
+ {name:'월식검',power:1.45,cost:8,ore:4,life:12,desc:'스윕·클릭 +45% · 특성 각인 가능'},
+ {name:'전설의 붉은 검',power:1.85,cost:18,ore:6,life:18,recipe:{0:2,2:2,4:1,6:1,8:1,10:2,11:1,12:1}}
 ];
 const armors=[
  {name:'천옷',power:1},
  {name:'가죽 갑옷',power:1.6,cost:3,ore:0,life:6,desc:'방어력 +60%'},
- {name:'흑철 갑옷',power:2.5,cost:8,ore:4,life:12,desc:'방어력 +150% · 전투마다 첫 피격 무효'}
+ {name:'흑철 갑옷',power:2.5,cost:8,ore:4,life:12,desc:'방어력 +150% · 전투마다 첫 피격 무효'},
+ {name:'심연의 판갑',power:3.4,cost:18,ore:6,life:18,recipe:{1:2,3:2,5:1,7:1,9:1,10:1,11:2,12:1}}
 ];
 const friends=[
  ['동행 없음','혼자 탐험합니다.'],
@@ -1149,7 +1154,7 @@ const testOptions={
  rune:['클릭 특성',traits.map(v=>v[0])]
 };
 function newHero(clan,coins=0){
- return {clan,coins,version:2,ore:0,level:1,xp:0,friend:0,weapon:0,armorId:0,trait:0,training:0,rune:0,unlocked:0,stock:{},enhanced:{}}
+ return {clan,coins,version:2,ore:0,level:1,xp:0,friend:0,weapon:0,armorId:0,trait:0,training:0,rune:0,unlocked:0,goods:{},stock:{},enhanced:{}}
 }
 let migration='',shopTab='장비',oreLoot=0,runXp=0,mission=false,missionTime=0,logLine='',logLeft=0,allyTime=0,healTime=0,boost=0,barrier=false;
 function gearKey(slot,id){return slot+id}
@@ -1189,7 +1194,7 @@ function wearGear(){
 }
 function loadProgress(v){
  if(!v||!Number.isInteger(v.clan)||!clans[v.clan]||!Number.isInteger(v.coins)||v.coins<0)return null;
- if(v.version===2){v.enhanced??={};return v}
+ if(v.version===2){v.enhanced??={};v.goods??={};return v}
  if(!Array.isArray(v.ranks)||v.ranks.length!==4||!v.ranks.every(n=>Number.isInteger(n)&&n>=0&&n<=10))return null;
  const refund=v.ranks.reduce((sum,n)=>sum+n*(n+1)/2,0);
  migration='기존 종족과 조각을 유지하고 이전 마을 강화 비용 '+refund+'조각을 환급했습니다. 클릭은 수련장에서 새로 해금하세요.';
@@ -1241,10 +1246,22 @@ function equipmentCard(slot,id,buy){
  const kind=slot==='weapon'?'무기':'방어구';
  const info=kind+'  /  '+gearEffect(slot,id,rank)+(id===2?(slot==='weapon'?' · 특성 각인 가능':' · 전투마다 첫 피격 무효'):'')+' · 내구도 '+(owned?left+'/':left===0&&!buy?'0/':'')+item.life;
  if(buy){
+  const needs=Object.entries(item.recipe??{});
+  const ready=()=>needs.every(([k,n])=>(hero.goods[k]??0)>=n);
   const price='조각 '+item.cost+(item.ore?' · 광석 '+item.ore:'');
-  townCard(title,info+'　'+price,owned?'보유 중':item.ore?'제작 · 장착':'구매 · 장착',()=>{
-   pay(item.cost,item.ore,()=>{hero.stock[key]=item.life;hero.enhanced[key]=0;hero[slot]=id;if(id===2&&slot==='weapon')hero.trait=0},item.name+' 장착 완료')
-  },owned||hero.coins<item.cost||hero.ore<item.ore,id===2?'rare':'')
+  townCard(title,info+'　'+price+(needs.length?' · 층별 재료와 주화 필요':''),owned?'보유 중':item.ore?'제작 · 장착':'구매 · 장착',()=>{
+   if(!ready()||hero.stock[key]>0)return;
+   pay(item.cost,item.ore,()=>{for(const [k,n] of needs)hero.goods[k]-=n;hero.stock[key]=item.life;hero.enhanced[key]=0;hero[slot]=id;if(id===2&&slot==='weapon')hero.trait=0},item.name+' 장착 완료')
+  },owned||hero.coins<item.cost||hero.ore<item.ore||!ready(),id>=2?'rare':'')
+  if(needs.length){
+    const list=document.createElement('div');list.className='needs';
+    for(const [key,n] of needs){
+      const k=Number(key),have=hero.goods[k]??0,row=document.createElement('div');
+      row.style.color=have>=n?'#87dfbc':'#ffab96';
+      row.textContent=sourceName(k)+' '+goods[k]+' '+have+'/'+n;list.append(row)
+    }
+    const card=$('stock').lastChild;card.insertBefore(list,card.lastChild)
+  }
  }else townCard(title,info,left===0?'사용 불가':active?'장착 해제':'장착',()=>{
    if(owned)pay(0,0,()=>hero[slot]=active?0:id,active?'장착을 해제했습니다.':item.name+' 장착 완료')
  },!owned,active?'selected':'')
@@ -1267,8 +1284,23 @@ const pages=[
  ['마지막 바늘','시곗바늘이 멎은 방에서 오래전 주점의 노래가 들렸다.']
 ];
 const catalog=[...outfits,...records,...pages];
+const sources=[2,4,7,10,1,3,6,10,1,5,8,9];
+const goods=['불씨','서리실','적철광','청동편','용혈석','은비늘','홍련목','밤의 가죽','태양핵','심연석','동화','은화','금화'];
+const mint=f=>f<=3?10:f<=6?11:12;
+const sourceName=k=>k<10?(k+1)+'층':['1~3층','4~6층','7~10층'][k-10];
+const extras=bag=>goods.flatMap((name,k)=>bag?.[k]?[name+' ×'+bag[k]]:[]).join(' · ');
+let haul={};
+function collect(k){haul[k]=(haul[k]??0)+1}
+function localDrops(boss){
+ if(boss||Math.random()<.25)collect(floor-1);
+ if(boss)collect(mint(floor))
+}
+const discovery=()=>seen.size/N;
+const chance=()=>.02+.38*discovery()**2;
+const available=()=>sources.flatMap((f,i)=>f===floor&&!library.ids.includes(i)&&!carried.includes(i)?[i]:[]);
+const oddsText=()=>available().length?'수집 '+(100*chance()).toFixed(1)+'%':'이 층 수집 완료';
 const category=i=>['아바타','음반','기록'][Math.floor(i/4)];
-let carried=[],offers=0,archivePage=0,album=-1,player,discTimer,master;
+let carried=[],archivePage=0,album=-1,player,discTimer,master;
 function readCollection(){
  try{
   const a=JSON.parse(localStorage.getItem(archiveKey));
@@ -1283,13 +1315,14 @@ function commitLibrary(add=[],worn=library.worn){
  library=next;return true
 }
 function rollPrize(){
- const pool=catalog.map((_,i)=>i).filter(i=>!library.ids.includes(i)&&!carried.includes(i));
- const special=++offers===1||Math.random()<.12;
+ const pool=available();
+ const special=Math.random()<chance();
  if(pool.length&&special){
   const i=pick(pool);
   return [category(i)+' · '+catalog[i][0],'마을 귀환 시 영구 등록',()=>{carried.push(i);announce('획득 · '+catalog[i][0])}]
  }
- return Math.random()<.35?['광석','제작 재료 추가 획득',()=>{oreLoot++;announce('광석 +1')}]:['잔광 조각','마을 재화 추가 획득',()=>{loot++;announce('조각 +1')}]
+ const k=Math.random()<.6?floor-1:mint(floor);
+ return [goods[k]+' ×1',sourceName(k)+(k<10?' 제작 재료':' 대장간 주화'),()=>{collect(k);announce(goods[k]+' +1')}]
 }
 function portrait(i,fancy){
  const color=outfits[i][2];
@@ -1332,7 +1365,7 @@ function playAlbum(i){
 }
 function renderArchive(){
  const stock=$('stock'),bar=document.createElement('div');bar.className='shelf';
- $('shopHint').textContent='영구 소장 '+library.ids.length+' / '+catalog.length+' · 귀환한 수집품은 캐릭터가 사망해도 남습니다.';
+ $('shopHint').textContent='영구 소장 '+library.ids.length+' / '+catalog.length+' · 해당 층의 탐험률에 따라 일반전 수집 확률 2~40% · 귀환 시 영구 등록';
  ['의상실','축음기','기록실'].forEach((s,i)=>{
   const b=document.createElement('button');b.textContent=s+' '+library.ids.filter(k=>Math.floor(k/4)===i).length+'/4';
   b.setAttribute('aria-pressed',i===archivePage);b.onclick=()=>{archivePage=i;renderHome()};bar.append(b)
@@ -1341,7 +1374,7 @@ function renderArchive(){
  for(let i=4*archivePage;i<4*archivePage+4;i++){
   const [name,desc]=catalog[i],owned=library.ids.includes(i),active=library.worn.includes(i);
   const text=i<4?desc+' 전용 외형':i<8?'주점에서 반복 재생':owned?desc:'미로에 남겨진 이야기';
-  townCard(name,text,!owned?'미발견':i<4?(active?'기본 복장':'입히기'):i<8?(album===i?'정지':'▶ 재생'):'소장 중',()=>{
+  townCard(name,sources[i]+'층 · '+text,!owned?'미발견':i<4?(active?'기본 복장':'입히기'):i<8?(album===i?'정지':'▶ 재생'):'소장 중',()=>{
    if(i>=4)return playAlbum(i);
    if(!commitLibrary([],active?library.worn.filter(k=>k!==i):[...library.worn,i]))$('notice').textContent='저장 불가 · 이번 창에서만 유지됩니다.';
    renderHome()
@@ -1353,7 +1386,7 @@ function renderArchive(){
 function renderMarket(){
  $('market').hidden=!hero;
  if(!hero)return;
- const tabs=['장비','동료','상점','대장간','강화','수련장','주점'];
+ const tabs=['장비','동료','상점','대장간','강화','수련장','창고','주점'];
  if(shopTab!=='주점')stopAlbum();
  $('townTabs').replaceChildren();$('stock').replaceChildren();
  for(const title of tabs){
@@ -1363,24 +1396,33 @@ function renderMarket(){
  $('townLevel').textContent='Lv.'+level+(level===50?' · MAX':'  ·  경험치 '+hero.xp+'/'+need(level))+'　/　'+friends[hero.friend][0]+'　/　'+gearName(hero,'weapon')+' · '+gearName(hero,'armorId');
  const hint=$('shopHint');
  if(shopTab==='주점')return renderArchive();
+ if(shopTab==='창고'){
+   hint.textContent='일반전에서 층별 재료 25% · 보스는 재료와 주화 각 1개 확정 · 귀환 시 입고되며 전투 사망 시 소멸합니다.';
+   for(let k of [10,11,12,0,1,2,3,4,5,6,7,8,9]){
+     const use=k>=10?'붉은 검 · 심연의 판갑':k%2?'심연의 판갑':'전설의 붉은 검';
+     townCard(sourceName(k)+' · '+goods[k]+' ×'+(hero.goods[k]??0),use,'대장간 보기',()=>chooseTab('대장간'))
+   }
+   return
+ }
  if(shopTab==='장비'){
    hint.textContent='장착 장비는 던전 입장마다 내구도 1을 씁니다. 마지막 1회도 이번 탐험 내내 유효하며 이후 파손됩니다.';
    for(const slot of ['weapon','armorId']){
-    const owned=[1,2].filter(id=>gearKey(slot,id) in hero.stock);
+    const owned=[1,2,3].filter(id=>gearKey(slot,id) in hero.stock);
     if(!owned.length)townCard(slot==='weapon'?'무기 · 맨손':'방어구 · 천옷',slot==='weapon'?'무기는 스윕과 해금한 클릭의 공격력을 높입니다.':'방어구는 받는 피해를 줄입니다.','상점 보기',()=>chooseTab('상점'));
     for(const id of owned)equipmentCard(slot,id,false)
    }
  }else if(shopTab==='강화'){
    hint.textContent='장비별 최대 +5 · 매번 현재 배율이 5%씩 상승합니다. 성공률 100%이며 파손 후 새 장비는 +0부터 시작합니다.';
-   for(const slot of gearSlots)for(const id of [1,2])if(hero.stock[gearKey(slot,id)]>0)upgradeCard(slot,id);
+   for(const slot of gearSlots)for(const id of [1,2,3])if(hero.stock[gearKey(slot,id)]>0)upgradeCard(slot,id);
    if(!$('stock').childElementCount)townCard('강화할 장비가 없습니다','상점이나 대장간에서 장비를 먼저 마련하세요.','상점 보기',()=>chooseTab('상점'))
  }else if(shopTab==='동료'){
    hint.textContent='한 명만 무료로 동행합니다. 수련장 미션에서는 혼자 싸웁니다.';
    friends.forEach(([name,desc],i)=>{if(i)townCard(name,desc,hero.friend===i?'동행 해제':'동행 선택',()=>pay(0,0,()=>hero.friend=hero.friend===i?0:i,'동료 설정을 변경했습니다.'),false,hero.friend===i?'selected':'');if(i)$('stock').lastChild.insertAdjacentHTML('afterbegin',portrait(i-1,library.worn.includes(i-1)))})
  }else if(shopTab==='상점'||shopTab==='대장간'){
    const forge=shopTab==='대장간';
-   hint.textContent=forge?'전투로 얻은 광석과 조각을 사용합니다. 월식검 제작 후 스윕 특성을 한 가지 선택하세요.':'조각만으로 구매하고 바로 장착합니다. 파손된 장비는 같은 종류로 다시 구매할 수 있습니다.';
+   hint.textContent=forge?'창고에서 층별 재료와 주화를 확인하세요. 제작에 필요한 수량은 보유량 / 필요량으로 표시됩니다.':'조각만으로 구매하고 바로 장착합니다. 파손된 장비는 같은 종류로 다시 구매할 수 있습니다.';
    for(const slot of ['weapon','armorId'])equipmentCard(slot,forge?2:1,true);
+   if(forge)for(const slot of gearSlots)equipmentCard(slot,3,true);
    if(forge&&hero.stock.weapon2>0)for(let i=1;i<=3;i++)townCard('각인 · '+traits[i][0],'스윕 적중 시 25% 확률로 '+traits[i][1],hero.trait===i?'각인 중':'무료 변경',()=>pay(0,0,()=>hero.trait=i,'월식검 특성을 변경했습니다.'),hero.trait===i,hero.trait===i?'selected':'')
  }else{
    hint.textContent='2레벨에 파동 미션이 열립니다. 이후 레벨에 따라 수련 한도와 클릭 특성이 열립니다.';
@@ -1442,7 +1484,7 @@ function maySave(){
 function showCamp(){
  const s=hero.suspended;
  $('campInfo').textContent=s.floor+'층 · SAFE '+String.fromCharCode(65+s.zones.indexOf(s.room))+' · '+s.seen.length+'/'+s.rooms.length+'개 방 탐험 · 남은 시간 '+realTime(s.remaining);
- $('campBag').textContent='Lv.'+hero.level+'　/　조각 '+s.loot+' · 광석 '+s.oreLoot+' · 수집 '+(s.carried?.length??0)+'　/　'+gearName(s.runProfile,'weapon')+' · '+gearName(s.runProfile,'armorId');
+ $('campBag').textContent='Lv.'+hero.level+'　/　조각 '+s.loot+' · 광석 '+s.oreLoot+' · 수집 '+(s.carried?.length??0)+'　/　'+gearName(s.runProfile,'weapon')+' · '+gearName(s.runProfile,'armorId')+(extras(s.haul)?' / '+extras(s.haul):'');
  $('campError').textContent='';
  if(!camp.open)camp.showModal()
 }
@@ -1451,7 +1493,7 @@ $('suspend').onclick=()=>{
  if(!maySave())return;
  const suspended={version:1,floor,start,goal,room,rooms,zones:[...zones],zoneMoves:[...zoneMoves],seen:[...seen],
    steps,totalSteps,wins,clock,shadows,spawned,cleared,relocated,hp,skills,used,base,runSeed,runProfile,
-   remaining,entryCarry,loot,oreLoot,runXp,healTime,blockedTime,entryMax,carried,offers};
+   remaining,entryCarry,loot,oreLoot,runXp,healTime,blockedTime,entryMax,carried,haul};
  const saved={...hero,suspended};
  try{
    localStorage.setItem(saveKey,JSON.stringify(saved))
@@ -1476,7 +1518,7 @@ $('continueRun').onclick=()=>{
  hero=active;
  ({floor,start,goal,room,rooms,steps,totalSteps,wins,clock,shadows,spawned,cleared,relocated,hp,skills,used,base,runSeed,runProfile,
    remaining,entryCarry,loot,oreLoot,runXp,healTime,blockedTime}=s);
- entryMax=s.entryMax??runSeed.max;carried=s.carried??[];offers=s.offers??0;
+ entryMax=s.entryMax??runSeed.max;carried=s.carried??[];haul=s.haul??{};
  previousBoss=goal;n=balance(floor).size;N=n*n;D=[-n,1,n,-1];cells=Array.from({length:N},(_,i)=>i);
  zones=new Set(s.zones);seen=new Set(s.seen);zoneMoves=new Map(s.zoneMoves);
  $('level').value=floor;caps=limits(floor,runSeed);hp=Math.min(hp,maxHP());
@@ -1486,7 +1528,7 @@ $('continueRun').onclick=()=>{
 };
 
 function showHome(msg=''){
- stopAlbum();carried=[];offers=0;
+ stopAlbum();carried=[];haul={};
  apex=false;
  mission=false;mode='town';paused=false;practice=preview=testing=false;loot=0;panel.innerHTML='';targetsReset();
  if(hero?.suspended){home.close();showCamp();return}
@@ -1549,7 +1591,9 @@ function returnTown(outcome){
  else if(lost){
    hero=null;storeHero();chosen=0;summaryText+='캐릭터와 장비, 수련, 재화를 모두 잃었습니다. 새 종족을 선택하세요.'
  }else{
+   for(const [k,n] of Object.entries(haul))hero.goods[k]=(hero.goods[k]??0)+n;
    hero.coins+=loot;hero.ore+=oreLoot;storeHero();summaryText+='조각 +'+loot+' · 광석 +'+oreLoot+' · 경험치 +'+runXp;
+   if(extras(haul))summaryText+=" · "+extras(haul);
    if(carried.length){const persisted=commitLibrary(carried);summaryText+=(persisted?' · 주점에 등록 ':' · 저장 불가, 이번 창만 유지 ')+carried.map(i=>catalog[i][0]).join(', ')}
  }
  targetsReset();isBoss=false;mode='return';panel.innerHTML='';returnDelay=timeout?2:1.3
