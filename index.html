@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.23</title>
+<title>THE BLACK ROOM · 잔광 0.24</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -118,11 +118,23 @@ header{flex-wrap:wrap;gap:6px}.controls{flex-wrap:wrap}
 #gameTime{color:#c3d6df;font-size:11px;font-variant-numeric:tabular-nums}
 #runInfo{gap:4px;flex-wrap:wrap}
 @media(max-width:800px){#clocks{flex-wrap:wrap;gap:2px 6px}#runInfo{font-size:11px}}
+#townLevel{color:#f6d79c;margin:12px 0;font-size:14px}
+#townTabs,#stock{display:grid;gap:7px;grid-template-columns:repeat(5,1fr)}
+#townTabs button{padding:9px 0}#townTabs [aria-pressed=true]{color:#081820;background:#95e2ed}
+#shopHint,.townCard p{color:#abc0cc;font-size:13px;line-height:1.55;margin:8px 0}
+#stock{grid-template-columns:1fr 1fr}
+.townCard{display:flex;flex-direction:column;border:1px solid #324754;border-radius:8px;background:#101e28;padding:12px}
+.townCard button{margin-top:auto;color:#abe9ff}.townCard button:disabled{opacity:.6}
+.townCard.selected{border-color:#71dacb;background:#10292b}.selected strong{color:#99ffdf}.rare strong{color:#ffd28b}
+#ranks select{width:105px}#perks{color:#98ddcb;font-size:12px;line-height:1.6}
+@media(max-width:540px){#stock,#ranks{grid-template-columns:1fr}#townTabs button{font-size:12px}}
+#home>.row:last-child{position:sticky;bottom:-1px;background:#0b151dfc;padding:10px 0;border-top:1px solid #304652;z-index:2}
+#home{padding-bottom:10px}#attributes{margin-top:10px}#home #notice:empty{display:none}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.23</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>마을</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.24</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
-<aside><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
-<div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
+<aside><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
+<div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=perks></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
 <footer><span>문 클릭　방 이동　　 커서 이동　스윕　　 좌클릭　파동　　 우클릭　충전 사격</span><span>SAFE　안전 지대　 /　 BOSS　수문장</span></footer></main>
 <dialog id=home aria-labelledby=homeTitle>
 <div class="row mast"><span>THE BLACK ROOM　/　잔광</span><span id=saveState></span></div>
@@ -130,22 +142,21 @@ header{flex-wrap:wrap;gap:6px}.controls{flex-wrap:wrap}
 <div class=row><h2 id=homeTitle></h2><strong id=wallet></strong></div>
 <p id=subtitle></p>
 <div id=cards></div>
-<div id=attributes></div>
-<div class=rules>게임 1일은 현실 1분입니다. 3일로 시작하며 남은 시간은 다음 층으로 이월됩니다.<br><strong>검은 방 · 시간 초과</strong>　마을로 귀환하고 조각과 영구 강화를 지킵니다.<br><strong>전투 사망</strong>　종족, 영구 강화, 보유 조각을 모두 잃습니다.</div>
+<div id=attributes></div><div id=market hidden><div id=townLevel></div><nav id=townTabs></nav><p id=shopHint></p><div id=stock></div></div>
+<div class=rules>모든 종족은 전투 중 3초마다 우클릭으로 가장 가까운 적을 사격합니다. 좌클릭은 수련장에서 해금하세요.<br>게임 1일은 현실 1분입니다. 3일로 시작하며 남은 시간은 다음 층으로 이월됩니다.<br><strong>검은 방 · 시간 초과</strong>　마을로 귀환하고 전리품과 성장을 지킵니다.<br><strong>전투 사망</strong>　캐릭터, 장비, 수련과 재화를 모두 잃습니다.</div>
 <div class=row><select id=homeFloor aria-label="마을 테스트 층"></select><button id=sandbox>층별 테스트</button><button class=primary id=depart></button></div>
 </dialog>
 <dialog id=setup aria-labelledby=setupTitle><form id=build>
 <div class=row><h2 id=setupTitle>시작 능력치</h2><button type=button id=cancel>취소</button></div>
 <p id=floorInfo></p><details id=ancestry>
-<summary>종족 · 마을 강화 <span id=profileSummary></span></summary>
+<summary>종족 · 장비 · 수련 <span id=profileSummary></span></summary>
 <div class=row><select id=testClan aria-label="테스트 종족"></select><button type=button id=useHero>내 캐릭터</button><button type=button id=neutral>보너스 없음</button></div>
-<div class=row id=rankHeader>영구 강화 단계<select id=allRanks aria-label="영구 강화 일괄 설정"></select></div>
 <div id=ranks></div><p>변경하면 선택한 탐험 평균을 다시 적용합니다. 직접 입력한 수치는 초기화됩니다.</p>
 </details>
 <div class=row><button type=button id=defaults>시작값</button><button type=button id=copyStats>현재 능력치 가져오기</button><button type=button id=lastStats>최근 설정</button></div>
 <div id=avgBox><div class=row><button type=button id=avgBtn>전체 탐험 평균 적용</button><button type=button id=bossAvgBtn>보스 직행 평균 적용</button></div><button type=button id=routeOpen>층별 탐험률 설정</button><span id=avgStats></span><p id=avgHint aria-live=polite></p></div>
 <p id=limitInfo style="color:#ffce88"></p><div id=fields></div>
-<p id=note>테스트에서는 조각을 얻거나 캐릭터를 잃지 않습니다. 시작 시 진행 중인 던전과 미반납 조각은 사라집니다.</p>
+<p id=note>테스트에서는 조각을 얻거나 캐릭터를 잃지 않습니다. 시작 시 진행 중인 던전과 미반납 전리품은 사라집니다.</p>
 <div class=row><button class=primary id=launch type=submit></button></div>
 </form></dialog>
 <dialog id=route aria-labelledby=routeTitle>
@@ -210,24 +221,23 @@ const specs=[
  ['radius','클릭 반경',8,1,absoluteRadius],['pulse','클릭 공격력',1,.1,1000],
  ['shot','충전 사격 공격력',1,.1,1000]
 ];
-const inputs={},storageKey='blackroom.lastBuild.v4';
+const inputs={},storageKey='blackroom.lastBuild.v5';
 const readBuild=()=>Object.fromEntries(specs.map(([k])=>[k,inputs[k].valueAsNumber]));
 const validBuild=b=>b&&specs.every(([k,,step,lo,hi])=>Number.isFinite(b[k])&&b[k]>=lo&&b[k]<=hi)&&b.hp<=b.max;
 let lastBuild=null,priorMax;
-const noBonuses=()=>({clan:-1,ranks:[0,0,0,0]});
-const profileCopy=p=>p?{clan:p.clan,ranks:p.ranks.slice()}:noBonuses();
+const noBonuses=()=>({clan:-1,level:1,friend:0,weapon:0,armorId:0,trait:0,training:0,rune:0,unlocked:1});
+const profileCopy=p=>{const v=noBonuses();if(p)for(const k in v)v[k]=p[k]??v[k];return v};
 let draft=noBonuses(),testSeed={...defaults},runProfile=noBonuses(),runSeed={...defaults},lastProfile=noBonuses();
 function profileText(p){
  const who=p.clan<0?'종족 없음':clans[p.clan][0]+' '+clans[p.clan][1];
- return who+' · '+(p.ranks.every(n=>n===p.ranks[0])?'전체 '+p.ranks[0]+'단계':'칼날 '+p.ranks[0]+' · 파동 '+p.ranks[1]+' · 수호 '+p.ranks[2]+' · 생명 '+p.ranks[3])
+ return who+' · Lv.'+p.level+' · '+friends[p.friend][0]+' · '+weapons[p.weapon].name+' · '+armors[p.armorId].name+(p.unlocked?' · 파동 '+p.training:' · 클릭 잠금')
 }
 function selectProfile(profile,reapply=true){
  draft=profileCopy(profile);testSeed=origin(draft);
  averages.clear();
  $('profileSummary').textContent=profileText(draft);
  $('testClan').value=draft.clan;
- $('allRanks').value=draft.ranks.every(n=>n===draft.ranks[0])?draft.ranks[0]:'';
- draft.ranks.forEach((v,i)=>$('rank'+i).value=v);
+ for(const k in testOptions)$('rank'+k).value=draft[k];
  const lim=limits(Number($('level').value),testSeed);
  $('limitInfo').textContent='테스트 한도 · HP '+prec(lim.max)+' / 방어 '+prec(lim.armor)+' / 스윕 '+prec(lim.sweep)+' / 클릭 '+prec(lim.pulse)+' / 반경 '+prec(lim.radius);
  if(!reapply)return;
@@ -246,20 +256,17 @@ function setupProfiles(){
  $('testClan').onchange=e=>selectProfile({...draft,clan:Number(e.target.value)});
  $('useHero').onclick=()=>selectProfile(hero);
  $('neutral').onclick=()=>selectProfile(noBonuses());
- const all=$('allRanks');all.add(new Option('개별 설정',''));all.options[0].disabled=true;
- for(let n=0;n<=10;n++)all.add(new Option('전체 '+n+'단계',n));
- all.onchange=()=>selectProfile({...draft,ranks:Array(4).fill(Number(all.value))});
- arts.forEach(([name],i)=>{
+ for(const [k,[name,options]] of Object.entries(testOptions)){
    const label=document.createElement('label'),sel=document.createElement('select');
-   label.textContent=name;sel.id='rank'+i;sel.setAttribute('aria-label',name+' 영구 강화');
-   for(let n=0;n<=10;n++)sel.add(new Option(n+'단계',n));
-   sel.onchange=()=>{const p=profileCopy(draft);p.ranks[i]=Number(sel.value);selectProfile(p)};
+   label.textContent=name;sel.id='rank'+k;
+   options.forEach((s,i)=>sel.add(new Option(s,i+(k==='level'?1:0))));
+   sel.onchange=()=>selectProfile({...draft,[k]:Number(sel.value)});
    label.append(sel);$('ranks').append(label)
- });
+ }
  try{
    const saved=JSON.parse(localStorage.getItem(storageKey));
    const p=saved?.profile;
-   if(validBuild(saved?.stats)&&Number.isInteger(p?.clan)&&p.clan>=-1&&p.clan<8&&Array.isArray(p.ranks)&&p.ranks.length===4&&p.ranks.every(v=>Number.isInteger(v)&&v>=0&&v<=10)){
+   if(validBuild(saved?.stats)&&Number.isInteger(p?.clan)&&p.clan>=-1&&p.clan<8&&Object.keys(testOptions).every(k=>Number.isInteger(p[k])&&testOptions[k][1][p[k]-(k==='level'?1:0)])){
      lastProfile=profileCopy(p);lastBuild=saved.stats
    }
  }catch{}
@@ -302,7 +309,7 @@ function routeAverage(rows){
      while(uses<perFloor&&draw>=data[uses+2]){draw-=data[uses+2];uses++}
      for(let u=0;u<uses;u++){
        let len=0;
-       for(let j=0;j<4;j++)if(paths[k+j]<limit&&(j!==1||paths[k+j]<radiusLevels))choices[len++]=j;
+       for(let j=0;j<4;j++)if(paths[k+j]<limit&&(j!==1||draft.unlocked&&paths[k+j]<radiusLevels))choices[len++]=j;
        if(!len)break;
        const chosen=choices[Math.floor(random()*len)];paths[k+chosen]++
      }
@@ -372,7 +379,7 @@ function avgNotice(state){
  $('bossAvgBtn').setAttribute('aria-pressed',String(boss));
  $('avgBox').classList.toggle('applied',!!activeAverage);
  if(!activeAverage){
-   $('avgStats').textContent=f===1?'1층은 선택한 종족과 영구 강화만 적용됩니다.':'이전 층에서 얻은 평균 강화 횟수 · 전체 탐험 '+fullExplore(f).upgrades.toFixed(1)+'회 / 보스 직행 '+fullExplore(f,true).upgrades.toFixed(1)+'회';
+   $('avgStats').textContent=f===1?'1층은 선택한 종족과 마을 성장만 적용됩니다.':'이전 층에서 얻은 평균 강화 횟수 · 전체 탐험 '+fullExplore(f).upgrades.toFixed(1)+'회 / 보스 직행 '+fullExplore(f,true).upgrades.toFixed(1)+'회';
    $('avgHint').textContent='보스 직행은 BOSS 문을 발견하면 바로 들어가 처치 후 다음 층으로 이동합니다.';
    return
  }
@@ -436,7 +443,7 @@ const safe=i=>zones.has(i),protectedRoom=i=>safe(i)||i===goal;
 let hover,fleeTime,preview,escaped;
 function fresh(){startRun(1,origin(),true)}
 function startRun(first,stats=defaults,real=false){
- testing=!real;runProfile=profileCopy(real?hero:draft);runSeed=origin(runProfile);loot=0;found=0;collapsed=false;
+ mission=false;runXp=oreLoot=healTime=logLeft=boost=0;testing=!real;runProfile=profileCopy(real?hero:draft);runSeed=origin(runProfile);loot=0;found=0;collapsed=false;
  base={...stats};
  floor=first;totalSteps=wins=0;skills=[0,0,0,0,0];newFloor();hp=base.hp
 }
@@ -483,8 +490,8 @@ function newFloor(carry=0){
 }
 $('reset').onclick=()=>{
  if(mode!=='walk'||paused||practice||preview)return;
- if(!testing&&loot&&!confirm('마을로 돌아가면 이번 탐험의 조각 '+loot+'개를 잃습니다. 돌아가시겠습니까?'))return;
- showHome('던전 탐험을 중단했습니다.')
+ if(!testing&&!confirm('전리품을 가지고 마을로 돌아갈까요? 이번 던전의 임시 강화는 사라집니다.'))return;
+ returnTown('retire')
 };
 function spawn(){
  const d=distances(room);
@@ -570,16 +577,53 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.23</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.24</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+}
+function startMission(){
+ if(!hero||hero.level<2||hero.unlocked)return;
+ home.close();startRun(1,origin(),true);mission=practice=true;missionTime=20;isBoss=false;beginFight()
+}
+function finishMission(ok){
+ if(ok){hero.unlocked=1;storeHero()}
+ showHome(ok?'파동 개방 완료 · 이제 전투 중 좌클릭으로 주변을 공격합니다.':'미션 실패 · 장비와 성장은 유지됩니다. 다시 도전하세요.')
+}
+function announce(s){logLine=s;logLeft=1.4}
+function applyTrait(e,id,source){
+ if(!id)return;
+ if(id===1){if(!e.bleed)e.tick=1;e.bleed=3}
+ if(id===2)e.paralyzed=e.kind==='gate'?.5:1;
+ if(id===3)boost=3;
+ announce(source+' · '+traits[id][1])
+}
+function passive(dt){
+ boost=Math.max(0,boost-dt);
+ const id=runProfile.friend;
+ if(!mission&&id>=2&&enemies.length&&(allyTime+=dt)>=[0,0,2,4,3][id]){
+   allyTime=0;const e=pick(enemies),name=friends[id][0];
+   if(id===2){hit(e,1.2*sweep());announce(name+' · 추가 공격')}
+   else applyTrait(e,id===3?2:1,name)
+ }
+ for(const e of enemies)if(e.bleed){
+   e.tick-=dt;
+   if(e.tick<=0){hit(e,.45*sweep());e.tick+=1;e.bleed--}
+ }
+}
+function support(dt){
+ logLeft-=dt;
+ if(!mission&&!preview&&runProfile.friend===1&&['walk','fight'].includes(mode)&&(healTime+=dt)>=5){
+   healTime-=5;
+   if(hp>0&&hp<maxHP()){hp=Math.min(maxHP(),hp+.02*maxHP());announce('은비 · 생명력 회복')}
+ }
 }
 function beginFight(){
+ allyTime=boost=0;barrier=!mission&&runProfile.armorId===2;
  mode='fight';charge=cd=0;hover=null;p=target?{x:clamp(target.x),y:clamp(target.y)}:{x:360,y:360};nextWave()
 }
 let resumeMaze;
 function trial(){
  if(!practice){
-   const state=[hp,skills,p,escaped,hover];
-   resumeMaze=()=>{[hp,skills,p,escaped,hover]=state;practice=isBoss=false;mode='walk';targetsReset();inv=0}
+   const state=[hp,skills,p,escaped,hover,healTime];
+   resumeMaze=()=>{[hp,skills,p,escaped,hover,healTime]=state;practice=isBoss=false;mode='walk';targetsReset();inv=0}
  }
  practice=true;mode='ready';hp=maxHP();isBoss=false;targetsReset();
  modal('전투 연습','붉은 사수의 탄환, 주황색 추격자의 근접 공격, 보라색 술사의 폭발 지대를 피하세요. 현재 능력치와 최대 HP로 연습하며, 종료하면 원래 HP로 돌아갑니다.',[
@@ -616,6 +660,7 @@ function nextWave(){
  }beep(260,.22,660)
 }
 function end(outcome){
+ if(mission)return finishMission(false);
  if(mode==='return'||mode==='town')return;
  const win=outcome==='exit';
  mode='end';beep(win?420:180,.8,win?1100:35);
@@ -626,9 +671,11 @@ function end(outcome){
 }
 
 function reward(){
+ if(mission)return finishMission(true);
  mode='reward';beep(540,.4,980);
  if(practice)return modal('전투 연습 완료','남은 생명 '+percent()+'　·　실전에서는 승리 후 강화를 선택합니다.',[['미로로 돌아가기',resumeMaze],['다시 연습',trial]]);
  wins++;
+ if(!testing){loot+=isBoss?3:1;if(isBoss||Math.random()<.35)oreLoot++;gainExperience(isBoss?3:1)}
  if(isBoss){
    cleared=true;isBoss=false;mode='walk';targetsReset();p={x:360,y:360};inv=0;
    return
@@ -639,10 +686,10 @@ function reward(){
    [1,'파동','클릭 공격 범위 확대','radius',radius()],
    [3,'방어력','받는 피해 감소','armor',armor()],
    [4,'최대 생명력','최대 체력 증가','max',maxHP()]
- ].map(([idx,name,effect,key,value])=>({idx,name,effect,disabled:value>=caps[key]-1e-9||(testing&&prec(value)>=prec(caps[key]))}));
+ ].map(([idx,name,effect,key,value])=>({idx,name,effect,disabled:(idx===1&&!runProfile.unlocked)||value>=caps[key]-1e-9||(testing&&prec(value)>=prec(caps[key]))}));
  if(used>=perFloor||options.every(o=>o.disabled)){leave();return}
  modal('문이 열렸다','강화를 선택하세요.',options.map(o=>[
-   o.name+'<small>'+(o.disabled?'강화 한도 도달':o.effect)+'</small>',()=>{
+   o.name+'<small>'+(o.idx===1&&!runProfile.unlocked?'수련장 해금 필요':o.disabled?'강화 한도 도달':o.effect)+'</small>',()=>{
      if(o.disabled)return;
      skills[o.idx]++;used++;leave()
    }
@@ -672,19 +719,20 @@ function move(q){
  let u=clamp(q.x),v=clamp(q.y),x=u-p.x,y=v-p.y,L=x*x+y*y;
  if(L>1){
  fx.push({...p,u,v,time:.16});
- for(let e of enemies){let a=Math.max(0,Math.min(1,((e.x-p.x)*x+(e.y-p.y)*y)/L));if(e.hp>0&&e.hit<=0&&Math.hypot(e.x-p.x-a*x,e.y-p.y-a*y)<e.r+13){hit(e,sweep());e.hit=.26}}
+ for(let e of enemies){let a=Math.max(0,Math.min(1,((e.x-p.x)*x+(e.y-p.y)*y)/L));if(e.hp>0&&e.hit<=0&&Math.hypot(e.x-p.x-a*x,e.y-p.y-a*y)<e.r+13){hit(e,sweep()*(boost>0?1.25:1));if(!mission&&runProfile.weapon===2&&Math.random()<.25)applyTrait(e,runProfile.trait,'월식검');e.hit=.26}}
  }
  p={x:u,y:v}
 }
 function clickAttack(){
- if(cd>0)return;cd=.38;let r=radius();fx.push({...p,r,time:.21,color:blue});beep(450,.14,90);
- for(let e of enemies)if(Math.hypot(e.x-p.x,e.y-p.y)<r+e.r)hit(e,pulse())
+ if(mission||!runProfile.unlocked||cd>0)return;cd=.38;let r=radius();fx.push({...p,r,time:.21,color:blue});beep(450,.14,90);
+ for(let e of enemies)if(Math.hypot(e.x-p.x,e.y-p.y)<r+e.r&&e.hp>0){hit(e,pulse());if(Math.random()<.3)applyTrait(e,runProfile.rune,"파동")}
 }
 function fire(){
- if(charge<3||!enemies.length)return;charge=0;let d=e=>Math.hypot(e.x-p.x,e.y-p.y),e=enemies.reduce((a,b)=>d(a)<d(b)?a:b);fx.push({...p,u:e.x,v:e.y,time:.22});hit(e,base.shot);beep(1250,.22,170)
+ const live=enemies.filter(e=>e.hp>0);if(mission||charge<3||!live.length)return;charge=0;let d=e=>Math.hypot(e.x-p.x,e.y-p.y),e=live.reduce((a,b)=>d(a)<d(b)?a:b);fx.push({...p,u:e.x,v:e.y,time:.22});hit(e,base.shot);beep(1250,.22,170)
 }
 function hurt(attack){
  if(inv>0)return;
+ if(barrier){inv=1.15;barrier=false;announce('흑철 갑옷 · 피해 차단');return}
  hp=Math.max(0,hp-attack*100/(100+armor()));if(hp<1e-8)hp=0;inv=1.15;beep(130,.36,35)
 }
 function bullet(e,a,speed){
@@ -694,7 +742,7 @@ function markZone(e,x,y,r,duration){
  e.zone={x,y,r,left:duration,duration};beep(180,.10,290)
 }
 function updateEnemy(e,dt){
- e.hit-=dt;e.time-=dt;
+ e.hit-=dt;if(e.paralyzed>0){e.paralyzed-=dt;return}e.time-=dt;
  const a=Math.atan2(p.y-e.y,p.x-e.x),d=Math.hypot(p.y-e.y,p.x-e.x);
  if(e.zone){
    let z=e.zone;z.left-=dt;
@@ -756,12 +804,14 @@ function updateGate(e,dt){
  beep(460,.2,130);prepareGate(e)
 }
 function gateCue(e){
- if(e.phase==='stun')return ['스턴 · 피해 4배','수문장이 멈췄습니다. 스윕과 클릭으로 집중 공격하세요.',blue];
+ if(e.phase==='stun')return ['스턴 · 피해 4배','수문장이 멈췄습니다. 집중 공격하세요.',blue];
  return ['공격 준비','붉은 고리가 차면 공격합니다. 파란 스턴 게이지를 모두 깎으면 공격을 끊을 수 있습니다.',gold]
 }
 function fight(dt){
  cd-=dt;inv-=dt;charge=Math.min(3,charge+dt);fx=fx.filter(f=>(f.time-=dt)>0);enemies=enemies.filter(e=>e.hp>0);
  if(!enemies.length)return reward();
+ if(mission&&(missionTime-=dt)<=0)return finishMission(false);
+ passive(dt);enemies=enemies.filter(e=>e.hp>0);if(!enemies.length)return reward();
  for(let e of enemies)updateEnemy(e,dt);
  shots=shots.filter(b=>{b.x+=b.dx*dt;b.y+=b.dy*dt;if(inv<=0&&Math.hypot(b.x-p.x,b.y-p.y)<21){hurt(b.attack);return false}return b.x>28&&b.x<692&&b.y>28&&b.y<692});
  if(hp<=0)end('combat')
@@ -831,15 +881,16 @@ function paintEnemy(e){
    line(x-32,y,x,y+18,color,3);line(x,y+18,x+32,y,color,3)
  }
  circle(x+Math.cos(angle)*6,y+Math.sin(angle)*6,kind==='gate'?14:8,color,15);circle(x+Math.cos(angle)*6,y+Math.sin(angle)*6,4,'white');
+ if(e.paralyzed>0||e.bleed)label((e.paralyzed>0?'마비 ':'')+(e.bleed?'출혈':''),x,y+r+26,e.paralyzed>0?blue:red,16);
  if(kind!=='gate'){rect(x-r,y-r-20,r*2,4,'#503042');rect(x-r,y-r-20,r*2*Math.max(0,e.hp/e.max),4,color)}
 }
 function draw(){
- const sec=Math.ceil(remaining);
- $('timeLeft').textContent=realTime(remaining);
- $('gameTime').textContent=gameTime(remaining);
+ const sec=Math.ceil(mission?missionTime:remaining);
+ $('timeLeft').textContent=realTime(mission?missionTime:remaining);
+ $('gameTime').textContent=mission?'파동 미션':gameTime(remaining);
  $('timeLeft').classList.toggle('urgent',sec<=30);
  $('who').textContent=testing?'테스트'+(runProfile.clan<0?'':' · '+clans[runProfile.clan][0]):hero?clans[hero.clan][0]+' · '+floor+'층':'';
- $('bag').textContent=testing?'저장 제외':'조각 '+loot+(found>0?' (+1)':'');
+ $('bag').textContent=mission?'파동 미션':testing?'저장 제외':'조각 '+loot+' · 광석 '+oreLoot;
  $('runInfo').classList.toggle('found',found>0);
  $('jump').disabled=$('reset').disabled=mode!=='walk'||practice||preview||paused;
  if(mode==='return'){$('freeze').disabled=$('demo').disabled=$('test').disabled=true;paintReturn();return}
@@ -903,8 +954,8 @@ function draw(){
      circle(e.x+90*Math.cos(angle),e.y+90*Math.sin(angle),5,'#fff4db',10);
      c.restore()
    }
- }else label((practice?'전투 연습':'일반 전투')+'   /   '+enemies.length+' 마리',360,74,'#ff9aab',19);
- label(charge===3?'우클릭  준비 완료':'우클릭  '+Math.ceil(3-charge)+'s',360,652,blue);
+ }else label((mission?'파동 미션':practice?'전투 연습':'일반 전투')+'   /   '+enemies.length+' 마리',360,74,'#ff9aab',19);
+ label(mission?'스윕 전용  /  '+Math.ceil(missionTime)+'초':(runProfile.unlocked?'좌클릭 · 파동':'좌클릭 잠금')+'    /    우클릭 · '+(charge===3?'사격 준비 완료':Math.ceil(3-charge)+'초'),360,652,blue);
  ring(p.x,p.y,23,blue,Math.min(1,1-cd/.38))
  }else if(mode==='flee')paintFlight();
  else if(mode==='walk'&&!a){
@@ -943,9 +994,9 @@ function draw(){
  });
  $('dimensions').textContent='MAP  '+n+' × '+n;
  $('zcount').textContent=preview?'도주 예시':'SAFE  '+[...zones].filter(i=>seen.has(i)).length+' / '+zones.size;
- $('pack').textContent=preview?'두 칸 앞':practice?'연습 중':'일반전 '+packSize+'마리';
+ $('pack').textContent=preview?'두 칸 앞':mission?'스윕 전용':practice?'연습 중':'일반전 '+packSize+'마리';
  $('floor').textContent='F '+String(floor).padStart(2,'0')+' / 10';
- $('progress').textContent=practice?'연습 중':cleared?'출구 개방':isBoss?'보스 전투':'수문장 탐색';
+ $('progress').textContent=mission?'미션 '+Math.ceil(missionTime)+'초':practice?'연습 중':cleared?'출구 개방':isBoss?'보스 전투':'수문장 탐색';
  const zoneHtml=[...zones].map(z=>{
    const moves=zoneMoves.get(z),ready=moves===10;
    return '<span class="'+(ready?'ready ':'')+(!preview&&room===z?'here':'')+'">'+zoneName(z)+' '+(ready?'준비':moves+'/10')+'</span>'
@@ -962,13 +1013,14 @@ function draw(){
  $('count').textContent=preview?'ㄱ자 통로 예시':seen.size+' / '+N;$('step').textContent=steps+' 이동';
  const choosing=mode==='reward'&&!practice;
  $('armor').hidden=$('vital').hidden=$('life').hidden=choosing;
- $('loadout').textContent=choosing?'강화 효과는 다음 층에도 유지됩니다.':'강화 '+used+'/'+perFloor+' · 스윕 '+prec(sweep())+' · 반경 '+prec(radius())+' · 클릭 '+prec(pulse())+' · 사격 '+prec(base.shot);
+ $('perks').textContent=mission?'수련장 · 스윕으로 적 3마리 처치':'Lv.'+runProfile.level+' · '+friends[runProfile.friend][0]+' · '+weapons[runProfile.weapon].name+' · '+armors[runProfile.armorId].name+(logLeft>0?' / '+logLine:'');
+ $('loadout').textContent=choosing?'강화 효과는 다음 층에도 유지됩니다.':'강화 '+used+'/'+perFloor+' · 스윕 '+prec(sweep())+ (runProfile.unlocked?' · 반경 '+prec(radius())+' · 클릭 '+prec(pulse()):' · 파동 잠금')+' · 사격 '+prec(base.shot);
  $('freeze').disabled=!['fight','flee','walk'].includes(mode);
  $('demo').disabled=$('test').disabled=mode!=='walk'||paused;$('test').style.opacity=$('test').disabled?.4:1;
  let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','강화를 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'처음부터에서 다시 도전할 수 있습니다.',blue]:combat?isBoss?gateCue(enemies[0]):[practice?'전투 연습':'일반 전투','붉은 사수는 탄환, 주황 추격자는 근접 공격, 보라 술사는 지연 폭발을 사용합니다.',red]:a?['수문장 처치',floor===lastFloor?'EXIT를 클릭하면 10층에서 탈출합니다.':'남은 시간에 '+grantDays(floor+1)+'일을 더하고 다음 층에서 체력을 회복합니다.',gold]:relocated?['재배치 완료','체력을 모두 회복하고 검은 방을 통로 세 칸 이상 떨어진 곳으로 옮겼습니다.',green]:dim?['바로 옆에 있습니다','몬스터조차 이곳을 피합니다. 검은 방에 들어가면 생명이 남아 있어도 즉시 패배합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:safe(room)?['세이프 존',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'')+'SAFE에 들어오면 체력이 모두 회복됩니다. 검은 방 재배치는 각 SAFE에서 따로 충전됩니다.',green]:['미로 탐색','어두운 BOSS 문을 찾으세요. 준비된 녹색 문으로 들어가면 검은 방이 재배치됩니다.',blue];
  $('status').textContent=title;$('status').style.color=col;$('help').textContent=desc;
 }
-let last=performance.now();function loop(now){let elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.04,elapsed);last=now;if(!paused&&!setup.open&&!home.open){if(mode==='return'&&(returnDelay-=elapsed)<=0)showHome(summaryText);tickLimit(elapsed);t+=dt;if(mode==='walk')walk(dt);else if(mode==='fight')fight(dt);else if(mode==='flee')runAway(dt)}draw();requestAnimationFrame(loop)}
+let last=performance.now();function loop(now){let elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.04,elapsed);last=now;if(!paused&&!setup.open&&!home.open){if(mode==='return'&&(returnDelay-=elapsed)<=0)showHome(summaryText);tickLimit(elapsed);support(dt);t+=dt;if(mode==='walk')walk(dt);else if(mode==='fight')fight(dt);else if(mode==='flee')runAway(dt)}draw();requestAnimationFrame(loop)}
 const home=$('home'),saveKey='blackroom.character.v1';
 const clans=[
  ['건','乾','하늘','111','스윕 +12%','sweep',1.12,'#ffcf8a'],
@@ -980,59 +1032,185 @@ const clans=[
  ['간','艮','산','100','HP·방어 +7%','max armor',1.07,'#a9c4cf'],
  ['태','兌','못','011','스윕·클릭 +7%','sweep pulse',1.07,'#82eaf7']
 ];
-const arts=[['칼날','스윕·클릭','sweep pulse'],['파동','클릭 반경','radius'],['수호','방어력','armor'],['생명','최대 HP','max']];
+const weapons=[
+ {name:'맨손',power:1},
+ {name:'순찰검',power:1.2,cost:3,ore:0,life:6,desc:'스윕·클릭 +20%'},
+ {name:'월식검',power:1.45,cost:8,ore:4,life:12,desc:'스윕·클릭 +45% · 특성 각인 가능'}
+];
+const armors=[
+ {name:'천옷',power:1},
+ {name:'가죽 갑옷',power:1.6,cost:3,ore:0,life:6,desc:'방어력 +60%'},
+ {name:'흑철 갑옷',power:2.5,cost:8,ore:4,life:12,desc:'방어력 +150% · 전투마다 첫 피격 무효'}
+];
+const friends=[
+ ['동행 없음','혼자 탐험합니다.'],
+ ['은비','탐험과 전투 중 5초마다 최대 HP의 2% 회복'],
+ ['매화','전투 중 2초마다 적 하나에게 스윕 위력의 120%로 공격'],
+ ['뇌운','전투 중 4초마다 적 하나를 1초간 마비'],
+ ['홍련','전투 중 3초마다 적 하나에게 3초간 출혈']
+];
+const traits=[['특성 없음','기본 효과만 적용'],['핏빛','출혈 부여'],['뇌전','마비 부여'],['격려','3초간 스윕 위력 +25%']];
+const testOptions={
+ level:['레벨',Array.from({length:30},(_,i)=>(i+1)+'레벨')],
+ friend:['동료',friends.map(v=>v[0])],
+ weapon:['무기',weapons.map(v=>v.name)],
+ armorId:['방어구',armors.map(v=>v.name)],
+ trait:['무기 특성',traits.map(v=>v[0])],
+ unlocked:['클릭',['잠금','해금']],
+ training:['반경 수련',Array.from({length:11},(_,i)=>i+'단계')],
+ rune:['클릭 특성',traits.map(v=>v[0])]
+};
+function newHero(clan,coins=0){
+ return {clan,coins,version:2,ore:0,level:1,xp:0,friend:0,weapon:0,armorId:0,trait:0,training:0,rune:0,unlocked:0,stock:{}}
+}
+let migration='',shopTab='장비',oreLoot=0,runXp=0,mission=false,missionTime=0,logLine='',logLeft=0,allyTime=0,healTime=0,boost=0,barrier=false;
+function gearKey(slot,id){return slot+id}
+function wearGear(){
+ for(const slot of ['weapon','armorId']){
+  const id=hero[slot];if(!id)continue;
+  const key=gearKey(slot,id);
+  if(--hero.stock[key]<=0){hero.stock[key]=0;hero[slot]=0}
+ }
+ storeHero()
+}
+function loadProgress(v){
+ if(!v||!Number.isInteger(v.clan)||!clans[v.clan]||!Number.isInteger(v.coins)||v.coins<0)return null;
+ if(v.version===2)return v;
+ if(!Array.isArray(v.ranks)||v.ranks.length!==4||!v.ranks.every(n=>Number.isInteger(n)&&n>=0&&n<=10))return null;
+ const refund=v.ranks.reduce((sum,n)=>sum+n*(n+1)/2,0);
+ migration='기존 종족과 조각을 유지하고 이전 마을 강화 비용 '+refund+'조각을 환급했습니다. 클릭은 수련장에서 새로 해금하세요.';
+ return newHero(v.clan,v.coins+refund)
+}
+function previewCharacter(p){
+ const v={...defaults},clan=clans[p.clan];
+ if(clan)for(const key of clan[5].split(' '))v[key]*=clan[6];
+ v.max*=1+.05*(p.level-1);v.hp=v.max;
+ v.sweep*=weapons[p.weapon].power;v.pulse*=weapons[p.weapon].power;
+ v.armor*=armors[p.armorId].power;
+ v.radius=Math.min(absoluteRadius,v.radius*1.05**p.training);
+ return v
+}
+function origin(profile=hero??newHero(chosen)){return previewCharacter(profile)}
+function need(level){return 3+Math.floor((level-1)/2)}
+function gainExperience(amount){
+ if(testing||practice)return;
+ runXp+=amount;
+ if(hero.level>=30){runXp-=amount;return}
+ hero.xp+=amount;
+ while(hero.level<30&&hero.xp>=need(hero.level)){
+   hero.xp-=need(hero.level);hero.level++;runProfile.level=hero.level;
+   const next=origin(runProfile).max;
+   base.max*=next/runSeed.max;runSeed.max=next;caps=limits(floor,runSeed);
+   announce('레벨 '+hero.level+' · 최대 생명력 상승')
+ }
+ if(hero.level===30)hero.xp=0;
+ storeHero()
+}
+function pay(cost,ore,change,msg){
+ if(!hero||hero.coins<cost||hero.ore<ore)return;
+ hero.coins-=cost;hero.ore-=ore;change();storeHero();$('notice').textContent=msg;renderHome()
+}
+function chooseTab(name){shopTab=name;$('notice').textContent='';renderHome()}
+function townCard(title,desc,action,callback,blocked=false,tone=''){
+ const div=document.createElement('div');div.className='townCard '+tone;
+ const name=document.createElement('strong'),p=document.createElement('p'),btn=document.createElement('button');
+ name.textContent=title;p.textContent=desc;btn.textContent=action;btn.disabled=blocked;btn.onclick=callback;
+ div.append(name,p,btn);$('stock').append(div)
+}
+function equipmentCard(slot,id,buy){
+ const item=(slot==='weapon'?weapons:armors)[id],key=gearKey(slot,id);
+ const left=hero.stock[key],owned=left>0,active=hero[slot]===id;
+ const title=item.name+(active?' · 장착 중':left===0?' · 파손':'');
+ const kind=slot==='weapon'?'무기':'방어구';
+ const info=kind+'  /  '+item.desc+' · 내구도 '+(owned?left+'/':left===0&&!buy?'0/':'')+item.life;
+ if(buy){
+  const price='조각 '+item.cost+(item.ore?' · 광석 '+item.ore:'');
+  townCard(title,info+'　'+price,owned?'보유 중':item.ore?'제작 · 장착':'구매 · 장착',()=>{
+   pay(item.cost,item.ore,()=>{hero.stock[key]=item.life;hero[slot]=id;if(id===2&&slot==='weapon')hero.trait=0},item.name+' 장착 완료')
+  },owned||hero.coins<item.cost||hero.ore<item.ore,id===2?'rare':'')
+ }else townCard(title,info,left===0?'사용 불가':active?'장착 해제':'장착',()=>{
+   if(owned)pay(0,0,()=>hero[slot]=active?0:id,active?'장착을 해제했습니다.':item.name+' 장착 완료')
+ },!owned,active?'selected':'')
+}
+function renderMarket(){
+ $('market').hidden=!hero;
+ if(!hero)return;
+ const tabs=['장비','동료','상점','대장간','수련장'];
+ $('townTabs').replaceChildren();$('stock').replaceChildren();
+ for(const title of tabs){
+   const b=document.createElement('button');b.textContent=title;b.setAttribute('aria-pressed',shopTab===title);b.onclick=()=>chooseTab(title);$('townTabs').append(b)
+ }
+ const level=hero.level;
+ $('townLevel').textContent='Lv.'+level+(level===30?' · MAX':'  ·  경험치 '+hero.xp+'/'+need(level))+'　/　'+friends[hero.friend][0]+'　/　'+weapons[hero.weapon].name+' · '+armors[hero.armorId].name;
+ const hint=$('shopHint');
+ if(shopTab==='장비'){
+   hint.textContent='장착 장비는 던전 입장마다 내구도 1을 씁니다. 마지막 1회도 이번 탐험 내내 유효하며 이후 파손됩니다.';
+   for(const slot of ['weapon','armorId']){
+    const owned=[1,2].filter(id=>gearKey(slot,id) in hero.stock);
+    if(!owned.length)townCard(slot==='weapon'?'무기 · 맨손':'방어구 · 천옷',slot==='weapon'?'무기는 스윕과 해금한 클릭의 공격력을 높입니다.':'방어구는 받는 피해를 줄입니다.','상점 보기',()=>chooseTab('상점'));
+    for(const id of owned)equipmentCard(slot,id,false)
+   }
+ }else if(shopTab==='동료'){
+   hint.textContent='한 명만 무료로 동행합니다. 수련장 미션에서는 혼자 싸웁니다.';
+   friends.forEach(([name,desc],i)=>{if(i)townCard(name,desc,hero.friend===i?'동행 해제':'동행 선택',()=>pay(0,0,()=>hero.friend=hero.friend===i?0:i,'동료 설정을 변경했습니다.'),false,hero.friend===i?'selected':'')})
+ }else if(shopTab==='상점'||shopTab==='대장간'){
+   const forge=shopTab==='대장간';
+   hint.textContent=forge?'전투로 얻은 광석과 조각을 사용합니다. 월식검 제작 후 스윕 특성을 한 가지 선택하세요.':'조각만으로 구매하고 바로 장착합니다. 파손된 장비는 같은 종류로 다시 구매할 수 있습니다.';
+   for(const slot of ['weapon','armorId'])equipmentCard(slot,forge?2:1,true);
+   if(forge&&hero.stock.weapon2>0)for(let i=1;i<=3;i++)townCard('각인 · '+traits[i][0],'스윕 적중 시 25% 확률로 '+traits[i][1],hero.trait===i?'각인 중':'무료 변경',()=>pay(0,0,()=>hero.trait=i,'월식검 특성을 변경했습니다.'),hero.trait===i,hero.trait===i?'selected':'')
+ }else{
+   hint.textContent='2레벨에 파동 미션이 열립니다. 이후 레벨에 따라 수련 한도와 클릭 특성이 열립니다.';
+   if(!hero.unlocked){
+    townCard('파동 개방 · Lv.2','20초 안에 스윕만으로 1층 적 3마리를 처치하세요. 실패해도 캐릭터와 장비가 유지됩니다.',level<2?'레벨 부족':'미션 시작',startMission,level<2);
+   }else{
+    const cost=hero.training+1,cap=Math.min(10,level-1);
+    townCard('파동 반경 · '+hero.training+'/'+cap+'단계','단계마다 클릭 반경 +5% · 최대 10단계',hero.training>=cap?'수련 한도':'조각 '+cost+'개로 수련',()=>pay(cost,0,()=>hero.training++,'파동 반경을 수련했습니다.'),hero.training>=cap||hero.coins<cost);
+    for(let i=1;i<=3;i++)townCard('Lv.'+(i+1)+' · '+traits[i][0],'클릭 적중 시 30% 확률로 '+traits[i][1],level<=i?'레벨 부족':hero.rune===i?'해제':'선택',()=>pay(0,0,()=>hero.rune=hero.rune===i?0:i,'클릭 특성을 변경했습니다.'),level<=i,hero.rune===i?'selected':'')
+   }
+ }
+}
 let hero=null,chosen=0,canSave=true,testing=false,loot=0,remaining=0,found=0,collapsed=false,returnDelay=0,summaryText='',fromHome=false;
 function readHero(){
  try{
   const v=JSON.parse(localStorage.getItem(saveKey));
-  return v&&Number.isInteger(v.clan)&&clans[v.clan]&&Number.isInteger(v.coins)&&v.coins>=0&&Array.isArray(v.ranks)&&v.ranks.length===4&&v.ranks.every(n=>Number.isInteger(n)&&n>=0&&n<=10)?v:null
+  return loadProgress(v)
  }catch{canSave=false;return null}
 }
-hero=readHero();
+hero=readHero();if(migration)storeHero();
 function storeHero(){
  try{
   if(hero)localStorage.setItem(saveKey,JSON.stringify(hero));else localStorage.removeItem(saveKey)
  }catch{canSave=false}
 }
-function origin(profile=hero??{clan:chosen,ranks:[0,0,0,0]}){
- const v={...defaults},clan=clans[profile.clan];
- if(clan)for(const key of clan[5].split(' '))v[key]*=clan[6];
- arts.forEach((item,i)=>{for(const key of item[2].split(' '))v[key]*=1.05**profile.ranks[i]});
- v.hp=v.max;return v
-}
 function showHome(msg=''){
- mode='town';paused=false;practice=preview=testing=false;loot=0;panel.innerHTML='';targetsReset();
+ mission=false;mode='town';paused=false;practice=preview=testing=false;loot=0;panel.innerHTML='';targetsReset();
  $('notice').textContent=msg;
  renderHome();if(!home.open)home.showModal();home.scrollTop=0
 }
 function renderHome(){
  const clan=clans[hero?.clan??chosen],v=origin();
  $('saveState').textContent=canSave?'이 브라우저에 자동 저장':'저장 불가 · 이번 창만 유지';
- $('wallet').textContent=hero?'잔광 조각  '+hero.coins+'개':'';
+ $('wallet').textContent=hero?'잔광 조각  '+hero.coins+' · 광석 '+hero.ore:'';
  $('homeTitle').textContent=hero?'귀환 마을  /  '+clan[0]+' '+clan[1]:'팔괘의 종족을 선택하세요';
- $('subtitle').textContent=hero?clan[2]+' · '+clan[4]+'　/　조각으로 시작 능력치를 5%씩 영구 강화합니다. 항목당 최대 10회입니다.':'종족을 선택하면 아래에서 시작 능력치를 비교할 수 있습니다. 전투로 사망할 때까지 종족이 유지됩니다.';
+ $('subtitle').textContent=hero?clan[2]+' · '+clan[4]+'　/　일반전 승리 시 조각 1개 · 광석 발견 확률 35%':'종족을 선택하면 아래에서 시작 능력치를 비교할 수 있습니다. 전투로 사망할 때까지 종족이 유지됩니다.';
  $('cards').replaceChildren();
- (hero?arts:clans).forEach((item,i)=>{
+ $('cards').style.display=hero?'none':'grid';renderMarket();
+ if(!hero)clans.forEach((item,i)=>{
    const btn=document.createElement('button');
-   if(hero){
-     const n=hero.ranks[i],cost=n+1;
-     btn.innerHTML='<strong>'+item[0]+'</strong><small>'+item[1]+' · '+n+'/10</small><em>'+(n>=10?'강화 완료':'조각 '+cost+'개')+'</em>';
-     btn.disabled=n>=10||hero.coins<cost;
-     btn.onclick=()=>{if(n!==hero.ranks[i]||hero.coins<cost)return;hero.coins-=cost;hero.ranks[i]++;storeHero();renderHome()}
-   }else{
+   {
      btn.setAttribute('aria-pressed',String(chosen===i));
      btn.innerHTML='<span class=sigil aria-hidden=true style="--ink:'+item[7]+'">'+[...item[3]].map(b=>b==='1'?'<i></i>':'<i class=split></i>').join('')+'</span><strong>'+item[0]+' '+item[1]+'</strong><small>'+item[2]+'</small><em>'+item[4]+'</em>';
      btn.onclick=()=>{chosen=i;renderHome();$('cards').children[i].focus({preventScroll:true})}
    }
    $('cards').append(btn)
  });
- $('attributes').innerHTML=[['HP','max'],['방어','armor'],['스윕','sweep'],['클릭','pulse'],['반경','radius'],['사격','shot']].map(([name,k])=>'<span>'+name+'<b>'+prec(v[k])+'</b></span>').join('');
+ $('attributes').innerHTML=[['HP','max'],['방어','armor'],['스윕','sweep'],['클릭','pulse'],['반경','radius'],['사격','shot']].map(([name,k])=>'<span>'+name+'<b>'+(!hero?.unlocked&&['pulse','radius'].includes(k)?'잠금':prec(v[k]))+'</b></span>').join('');
  $('depart').textContent=hero?'던전 입장 · 1층':'종족 확정 · '+clan[0]+' / 마을로'
 }
 home.oncancel=e=>e.preventDefault();
 $('depart').onclick=()=>{
- if(!hero){hero={clan:chosen,coins:0,ranks:[0,0,0,0]};storeHero();showHome('일반 방에 처음 들어갈 때마다 15% 확률로 잔광 조각을 발견합니다. 귀환 시 가져옵니다.');return}
- home.close();fresh()
+ if(!hero){hero=newHero(chosen);storeHero();showHome('일반 방에 처음 들어갈 때마다 15% 확률로 잔광 조각을 발견합니다. 귀환 시 가져옵니다.');return}
+ home.close();fresh();wearGear()
 };
 $('homeFloor').innerHTML=$('level').innerHTML;
 $('sandbox').onclick=()=>{home.close();fromHome=true;$('level').value=$('homeFloor').value;$('jump').onclick()};
@@ -1055,15 +1233,15 @@ function tickLimit(dt){
 }
 function returnTown(outcome){
  const lost=outcome==='combat',timeout=outcome==='timeout';
- const why=lost?'전투 사망':timeout?'시간 초과 · 현재 층 침식':outcome==='black'?'검은 방 진입':'10층 탈출 성공';
+ const why=lost?'전투 사망':timeout?'시간 초과 · 현재 층 침식':outcome==='black'?'검은 방 진입':outcome==='retire'?'자진 귀환':'10층 탈출 성공';
  collapsed=timeout;
  if(timeout){shadows=cells.slice();seen=new Set(cells)}
  summaryText=why+'  /  '+floor+'층 · '+totalSteps+'회 이동 · '+wins+'승. ';
  if(testing)summaryText+='테스트 종료. 실제 캐릭터는 그대로입니다.';
  else if(lost){
-   hero=null;storeHero();chosen=0;summaryText+='캐릭터와 영구 강화, 조각을 모두 잃었습니다. 새 종족을 선택하세요.'
+   hero=null;storeHero();chosen=0;summaryText+='캐릭터와 장비, 수련, 재화를 모두 잃었습니다. 새 종족을 선택하세요.'
  }else{
-   hero.coins+=loot;storeHero();summaryText+='잔광 조각 '+loot+'개를 가져왔습니다. 영구 강화는 유지됩니다.'
+   hero.coins+=loot;hero.ore+=oreLoot;storeHero();summaryText+='조각 +'+loot+' · 광석 +'+oreLoot+' · 경험치 +'+runXp
  }
  targetsReset();isBoss=false;mode='return';panel.innerHTML='';returnDelay=timeout?2:1.3
 }
@@ -1084,5 +1262,5 @@ function paintReturn(){
 }
 
 window.addEventListener('storage',ev=>{if(ev.key===saveKey||ev.key===null){hero=readHero();route.close();setup.close();fromHome=false;showHome('다른 창에서 캐릭터 정보가 바뀌어 마을로 돌아왔습니다.')}});
-setupProfiles();startRun(1);showHome();requestAnimationFrame(loop)
+setupProfiles();startRun(1);showHome(migration);requestAnimationFrame(loop)
 </script></html>
