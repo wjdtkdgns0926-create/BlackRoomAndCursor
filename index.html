@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.35</title>
+<title>THE BLACK ROOM · 잔광 0.36</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -244,8 +244,35 @@ body.peakFight #map,body.peakFight #dimensions,body.peakFight #zonesUI,body.peak
  #home.settled #attributes b{font-size:14px;margin:0}
 }
 @media(max-width:820px){#sendCrew{grid-column:2;grid-row:5}#construct{grid-row:3/5}#lotInfo #passive{grid-row:3}#lotInfo #benefit{grid-row:4/6}}
+
+#memorial{width:min(94vw,790px);padding:22px;background:linear-gradient(135deg,#172638,#081321 80%);border:1px solid #576376;word-break:keep-all}
+#memTitle{font-size:26px;margin:5px 0 10px;color:#ffe4b5}
+#memScene{height:108px;overflow:hidden;border-radius:7px;border:1px solid #394d65;background:#121f38}
+#memScene svg{height:100%;width:100%;display:block}
+#memLayout{display:grid;grid-template-columns:minmax(148px,32%) 1fr;gap:18px;margin-top:16px}
+#memList{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+#memList button{text-align:left;font-size:14px;padding:12px;overflow-wrap:anywhere}
+#memList button small{display:block;letter-spacing:0;font:12px sans-serif;margin-bottom:5px;color:#abb9ce}
+#memList button:hover small,#memList [aria-pressed=true] small{color:inherit}
+#memList [aria-pressed=true]{border-color:#e3b477;background:#392f2b;color:#ffdb9c}
+#memDetails{min-height:180px;line-height:1.65;font-size:14px;color:#d2dfeb;overflow-wrap:anywhere}
+#memDetails h3{margin:0 0 3px;font-size:22px;color:#f3d597}
+#memDetails p{margin:6px 0}
+#memDetails .memStat{padding:8px 12px;background:#1b3240;border-radius:4px;color:#a4f6ee}
+#memDetails .memEvent{margin:4px 0;border-left:2px solid #9a774e;padding-left:10px}
+#memFoot{font-size:12px;line-height:1.55;color:#b1bdc9;margin:14px 0 0}
+#memOpen{padding:5px 10px;font-size:13px;background:#241f2a;color:#ffdfa3;border-color:#906c59;white-space:nowrap}
+#memOpen:hover{background:#4a3842}
+#founderLine{display:flex;align-items:center;gap:10px;font-size:13px;color:#bdd3dd;margin:12px 0}
+#founderLine[hidden]{display:none}
+#founderName{min-width:0;flex:1;color:#effdff;padding:9px;background:#091624;border:1px solid #48616e;border-radius:5px}
+#gravePin{position:absolute;top:27%;left:33%;transform:translate(-50%,-50%);background:#111a2eee;color:#f6d4a3;border:1px solid #ab8974;padding:5px 8px;border-radius:5px;font-size:12px;white-space:nowrap}
+#gravePin:hover{background:#483747}
+#home .mast{gap:8px;flex-wrap:wrap}
+#saveState{margin-left:auto}
+@media(max-width:560px){#memorial{padding:14px}#memLayout{display:block}#memList{flex-direction:row;max-height:none;padding-bottom:8px;margin-bottom:8px}#memList button{min-width:142px}#gravePin{padding:3px 5px;font-size:10px;top:23%}#home #saveState{font-size:10px;letter-spacing:0}#memScene{height:82px}#home .mast>span:first-child{display:none}}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.35</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.36</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -267,8 +294,14 @@ body.peakFight #map,body.peakFight #dimensions,body.peakFight #zonesUI,body.peak
 <p>이어서 시작하면 이 기록을 사용합니다. 다음에 종료할 때도 세이프 존에서 저장해 주세요.</p>
 <p id=campError role=alert></p>
 <button class=primary id=continueRun>이어서 하기</button></dialog>
+<dialog id=memorial aria-labelledby=memTitle>
+<div class="row"><div><small>새벽터　 /　 개척자 명부</small><h2 id=memTitle>공동묘지</h2></div><button id=memClose>돌아가기</button></div>
+<div id=memScene aria-hidden=true></div>
+<div id=memLayout><nav id=memList aria-label="개척자 선택"></nav><div id=memDetails aria-live=polite></div></div>
+<p id=memFoot></p>
+</dialog>
 <dialog id=home aria-labelledby=homeTitle>
-<div class="row mast"><span>THE BLACK ROOM　/　잔광</span><span id=saveState></span></div>
+<div class="row mast"><span>THE BLACK ROOM　/　잔광</span><button id=memOpen>공동묘지</button><span id=saveState></span></div>
 <div id=notice role=status></div>
 <div class=row><h2 id=homeTitle></h2><strong id=wallet></strong></div>
 <p id=subtitle></p>
@@ -280,7 +313,7 @@ body.peakFight #map,body.peakFight #dimensions,body.peakFight #zonesUI,body.peak
 <p id=passive></p><p id=benefit></p><button id=construct class=primary></button><button id=sendCrew hidden></button></div></div>
 <div id=townNote><span id=history></span><span>1승 이상 귀환 시 자재 획득 · 승리마다 1개 + 올라간 층마다 1개</span></div>
 </section>
-<div id=cards></div>
+<label id=founderLine>개척자 이름<input id=founderName maxlength=14 placeholder="선택 사항 · 비워 두면 번호로 기록" autocomplete=off></label><div id=cards></div>
 <div id=attributes></div><div id=market hidden><button id=backToTown>← 마을 전경</button><div id=townLevel></div><nav id=townTabs></nav><p id=shopHint></p><div id=stock></div></div>
 <details><summary>탐험과 귀환 규칙</summary><div class=rules>모든 종족은 전투 중 3초마다 우클릭으로 가장 가까운 적을 사격합니다. 좌클릭은 수련장에서 해금하세요.<br>게임 1일은 현실 1분입니다. 3일로 시작하며 남은 시간은 다음 층으로 이월됩니다.<br><strong>세이프 존</strong>　마을로 귀환하거나 저장 후 종료할 수 있습니다.<br><strong>검은 방 · 시간 초과</strong>　마을로 귀환하고 전리품과 성장을 지킵니다.<br><strong>전투 사망</strong>　캐릭터와 전리품을 잃어도 지은 시설과 공동 자재, 주점에 등록한 수집품은 남습니다.</div></details>
 <div class=row><select id=homeFloor aria-label="마을 테스트 층"></select><button id=sandbox>층별 테스트</button><button id=peakOpen>100층 보스 연습</button><button class=primary id=depart></button></div>
@@ -729,7 +762,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.35</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.36</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -1745,11 +1778,12 @@ const lots=[
 ];
 const stages=['천막','건물','확장'];
 function readTown(){
- const empty={crew:[],levels:lots.map(()=>0),wood:3,fallen:0,trips:0};
+ const empty={active:null,graves:[],crew:[],levels:lots.map(()=>0),wood:3,fallen:0,trips:0};
  try{
    const data=JSON.parse(localStorage.getItem(settlementKey));
    if(!data)return empty;
    if(data.levels?.length===6&&data.levels.every(x=>[0,1,2].includes(x))&&[data.wood,data.fallen,data.trips].every(x=>Number.isSafeInteger(x)&&x>=0)){
+     if(!Array.isArray(data.graves))data.graves=[];
      data.crew=[...new Set(Array.isArray(data.crew)?data.crew:[])].filter(i=>Number.isInteger(i)&&data.levels[i]>0).slice(0,Math.floor(data.levels.reduce((a,b)=>a+b,0)/3));
      return data
    }
@@ -1757,6 +1791,79 @@ function readTown(){
  return empty
 }
 let village=readTown(),lot=0,artKey='',art='',townSaved=true;
+function newRecord(name='',partial=false){
+ return {id:village.fallen+1,name,partial,clan:hero.clan,level:hero.level,deepest:1,wood:0,returns:0,victories:0,escapes:0,projects:[],items:[]}
+}
+function activeRecord(){
+ if(!village.active||village.active.id!==village.fallen+1)village.active=newRecord('',true);
+ return village.active
+}
+function addReturn(wood,outcome){
+ const r=activeRecord();
+ r.returns++;r.wood+=wood;r.victories+=wins;r.deepest=Math.max(floor,r.deepest);
+ if(outcome==='exit')r.escapes++;
+ r.items=[...new Set([...r.items,...carried])];
+ r.level=hero.level;saveTown()
+}
+function remember(){
+ const r=activeRecord();
+ r.level=hero.level;r.deepest=Math.max(floor,r.deepest);
+ r.lastFloor=floor;r.boss=isBoss;r.stage=townName();
+ village.graves.push(r);village.active=null;village.fallen++;saveTown()
+}
+function memorialSky(){
+ const stones=Array.from({length:Math.min(10,village.fallen)},(_,i)=>{
+   const x=360+i*39,y=89+i%3*5;
+   return '<g transform="translate('+x+' '+y+')"><path d="M-10 0V-21Q0 -32 10 -21V0Z" fill="#3c4d69" stroke="#8493a8"/><path d="M-5 -14h10M-4 -10h8" stroke="#142039"/><path d="M-13 0h26" stroke="#8291a0" stroke-width="4"/><circle cx="9" cy="-6" r="11" fill="url(#ember)"/><circle cx="9" cy="-6" r="2" fill="#ffd485"/></g>'
+ }).join('');
+ return `<svg viewBox="0 0 750 108" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#122044"/><stop offset="1" stop-color="#847294"/></linearGradient><radialGradient id="ember"><stop stop-color="#ffaf4e" stop-opacity=".8"/><stop offset="1" stop-color="#ef8739" stop-opacity="0"/></radialGradient></defs>
+ <path fill="url(#dusk)" d="M0 0H750V108H0Z"/><circle cx="265" cy="36" r="23" fill="#e2f5fb"/>
+ <path d="M0 70L130 16L232 62L300 42L355 65L500 14L598 51L710 19L750 44V108H0Z" fill="#293958"/>
+ <path d="M0 80Q100 32 309 80Q580 53 750 67V108H0Z" fill="#101f33"/>
+ <path d="M0 90Q240 54 380 89T750 71V108H0Z" fill="#213448"/>
+ <g fill="#0c182a">${Array.from({length:23},(_,i)=>'<path transform="translate('+(i*37-20)+' 73) scale('+(0.36+(i%5)*.09)+')" d="M-24 0L-9 -25H-17L0 -68L16 -25H9L24 0Z"/>').join('')}</g>
+ <path fill="#445a74" stroke="#99b8ce" stroke-width="2" d="M290 95H346L343 87H336L330 28L318 15L306 28L300 87H293Z"/>
+ <path fill="#9df4ed" d="M318 30L325 45L318 60L311 45Z"/>
+ ${stones}<g fill="#ffdf97">${Array.from({length:44},(_,i)=>'<circle cx="'+(i*113%750)+'" cy="'+(i*31%53)+'" r=".9"/>').join('')}</g></svg>`
+}
+function showMemorial(){
+ const list=$('memList'),details=$('memDetails'),box=$('memorial');
+ $('memScene').innerHTML=memorialSky();
+ const people=[...village.graves].reverse();
+ if(hero)people.push(activeRecord());
+ const unknown=village.fallen-village.graves.length;
+ list.replaceChildren();details.replaceChildren();
+ function line(tag,s,cls=''){
+   const node=document.createElement(tag);node.className=cls;node.textContent=s;details.append(node)
+ }
+ function select(r,b){
+   for(const el of list.children)el.setAttribute('aria-pressed',String(el===b));
+   details.replaceChildren();
+   line('h3',r.name||'개척자 '+r.id+'호');
+   line('p',clans[r.clan][0]+' '+clans[r.clan][1]+' · Lv.'+(r.lastFloor?r.level:hero.level)+' · 최고 '+r.deepest+'층');
+   if(r.lastFloor)line('p',r.stage+' 시절, '+r.lastFloor+'층에서 '+(r.boss?'수문장':'몬스터')+' 전투 중 사망');
+   else line('p','현재 새벽터에서 활동 중인 개척자입니다.');
+   if(r.partial)line('p','v0.36으로 업데이트한 이후의 활동만 기록했습니다.');
+   line('p','공동 자재 '+r.wood+'개 · 공사 '+r.projects.length+'회 · 이주민 '+(2*r.projects.length)+'명 합류','memStat');
+   for(const a of r.projects)line('div',lots[a.lot][0]+(a.level===1?' 건설':' 확장')+(a.stage?'  ·  '+a.stage+' 달성':''),'memEvent');
+   line('p','귀환 '+r.returns+'회 · 귀환한 탐험에서 '+r.victories+'승 · 10층 탈출 '+r.escapes+'회');
+   if(r.items.length)line('p','주점에 남긴 수집품　'+r.items.map(i=>catalog[i][0]).join(', '));
+   if(!r.projects.length&&!r.wood&&!r.items.length)line('p','아직 기록된 마을 기여가 없습니다.')
+ }
+ for(const r of people){
+   const b=document.createElement('button'),stamp=document.createElement('small');
+   stamp.textContent='제'+r.id+'대 · '+(r.lastFloor?r.lastFloor+'층에서 잠듦':'활동 중');
+   b.append(stamp,r.name||clans[r.clan][0]+' 종족 개척자');b.onclick=()=>select(r,b);list.append(b)
+ }
+ if(people.length)list.firstChild.click();
+ else {line('h3','새벽터의 추모비');line('p',unknown?'초기 개척자들의 이름과 공적은 남아 있지 않습니다.':'첫 이주민이 도착하면 이곳에서 개척 기록을 볼 수 있습니다.')}
+ $('memFoot').textContent=(unknown>0?'이전 버전에서 사망한 '+unknown+'명은 개별 기록이 없어 인원만 남겼습니다. ':'')+'자재는 귀환 시 마을에 들여온 양이며, 공사는 직접 완료한 사람에게 기록됩니다.';
+ if(!box.open)box.showModal();box.scrollTop=0;list.scrollTop=list.scrollLeft=0
+}
+$('memOpen').onclick=showMemorial;
+$('memClose').onclick=()=>$('memorial').close();
+
 function saveTown(){
  try{localStorage.setItem(settlementKey,JSON.stringify(village));townSaved=true}
  catch{townSaved=false}
@@ -1776,7 +1883,7 @@ function settleRun(){
  if(!wins)return '';
  const extra=lots.map((v,i)=> (village.levels[i]+Number(assigned(i)))*([3,5].includes(i)?Number(wins>=v[4]):Math.floor(wins/v[4])));
  const wood=wins+floor-1+extra[4];
- village.wood+=wood;village.trips++;saveTown();
+ village.wood+=wood;village.trips++;
  loot+=extra[0];oreLoot+=extra[1];if(extra[2])gainExperience(extra[2]);
  for(let i=0;i<extra[3];i++)collect(floor-1);
  for(let i=0;i<extra[5];i++)collect(mint(floor));
@@ -1790,7 +1897,8 @@ function buildLot(){
  if(!hero||!home.open||hero.suspended)return;
  const lvl=village.levels[lot],cost=[3,9][lvl];
  if(!cost||village.wood<cost)return;
- const old=townName();village.wood-=cost;village.levels[lot]++;saveTown();
+ const old=townName();village.wood-=cost;village.levels[lot]++;
+ activeRecord().projects.push({lot,level:lvl+1,stage:old!==townName()?townName():''});saveTown();
  $('notice').textContent=lots[lot][0]+(lvl?' 확장':' 건설')+' 완료 · 이주민 2명이 합류했습니다.'+(old===townName()?'':'  '+townName()+' 단계에 도달했습니다.');
  renderVillage();$('townSite').classList.remove('built');void $('townSite').offsetWidth;$('townSite').classList.add('built')
 }
@@ -1802,6 +1910,8 @@ function renderVillage(){
  if(key!==artKey){art=villageArt(village.levels);artKey=key}
  $('home').classList.toggle('settled',!!hero);
  $('townSite').hidden=!hero;
+ $('founderLine').hidden=!!hero;
+ $('memOpen').textContent='공동묘지 · '+village.fallen;
  $('arrival').hidden=!!hero;
  if(!hero)$('arrival').innerHTML=art;
  $('saveState').textContent=!townSaved||!canSave?'저장 불가 · 이번 창만 유지':'마을 자동 저장 · 탐험은 SAFE에서 저장';
@@ -1813,9 +1923,10 @@ function renderVillage(){
  $('wood').textContent='공동 자재 '+village.wood;
  $('townMeter').value=count;
  $('nextStage').textContent=count===12?'모든 시설 확장 완료':(3-count%3)+'회 더 지으면 '+['정착촌','귀환 마을','번영의 거리','던전 도시'][Math.floor(count/3)];
- $('history').textContent='개척자 '+(village.fallen+1)+'호 · 마을에 기여한 탐험 '+village.trips+'회';
+ $('history').textContent=(activeRecord().name||'개척자 '+(village.fallen+1)+'호')+' · 마을에 기여한 탐험 '+village.trips+'회';
  const map=$('villageMap');
  map.innerHTML=art;
+ const grave=document.createElement('button');grave.id='gravePin';grave.textContent='✦ 공동묘지';grave.onclick=showMemorial;map.append(grave);
  lots.forEach(([name],i)=>{
    const btn=document.createElement('button');btn.className='sitePin';btn.style.left=[18.125,50,81.875][i%3]+'%';btn.style.top=(i<3?49:85)+'%';
    btn.setAttribute('aria-pressed',String(i===lot));btn.innerHTML=(assigned(i)?'<span title="작업반 배치" style="color:#e88e3b">◆</span> ':'')+name+' <small>'+stages[village.levels[i]]+'</small>';
@@ -1873,7 +1984,8 @@ function renderHome(){
 }
 home.oncancel=e=>e.preventDefault();
 $('depart').onclick=()=>{
- if(!hero){shopTab='장비';hero=newHero(chosen);storeHero();showHome('시설을 선택해 마을을 키우세요. 공동 자재와 건물은 전투 사망 후에도 남습니다.');return}
+ if(!hero){shopTab='장비';hero=newHero(chosen);
+ village.active=newRecord($('founderName').value.trim().slice(0,14));$('founderName').value='';saveTown();storeHero();showHome('시설을 선택해 마을을 키우세요. 공동 자재와 건물은 전투 사망 후에도 남습니다.');return}
  home.close();fresh();wearGear()
 };
 $('homeFloor').innerHTML=$('level').innerHTML;
@@ -1905,9 +2017,10 @@ function returnTown(outcome){
  summaryText=why+'  /  '+floor+'층 · '+totalSteps+'회 이동 · '+wins+'승. ';
  if(testing)summaryText+='테스트 종료. 실제 캐릭터는 그대로입니다.';
  else if(lost){
-   village.fallen++;saveTown();hero=null;storeHero();chosen=0;summaryText+='캐릭터와 장비, 수련, 재화를 모두 잃었습니다. 새 종족을 선택하세요.'
+   remember();hero=null;storeHero();chosen=0;summaryText+='캐릭터와 장비, 수련, 재화를 모두 잃었습니다. 새 종족을 선택하세요.'
  }else{
-   summaryText+=settleRun();
+   const before=village.wood;
+   summaryText+=settleRun();addReturn(village.wood-before,outcome);
    for(const [k,n] of Object.entries(haul))hero.goods[k]=(hero.goods[k]??0)+n;
    hero.coins+=loot;hero.ore+=oreLoot;storeHero();summaryText+='조각 +'+loot+' · 광석 +'+oreLoot+' · 경험치 +'+runXp;
    if(extras(haul))summaryText+=" · "+extras(haul);
@@ -1931,6 +2044,6 @@ function paintReturn(){
  }
 }
 
-window.addEventListener('storage',ev=>{if(ev.key===settlementKey||ev.key===null){village=readTown();if(home.open)renderVillage()}if(ev.key===archiveKey||ev.key===null){library=readCollection();if(home.open)renderHome()}if(ev.key===saveKey||ev.key===null){hero=readHero();peak.close();route.close();setup.close();fromHome=false;showHome('다른 창에서 캐릭터 정보가 바뀌어 마을로 돌아왔습니다.')}});
+window.addEventListener('storage',ev=>{if(ev.key===settlementKey||ev.key===null){village=readTown();if(home.open)renderVillage();if($('memorial').open)$('memorial').close()}if(ev.key===archiveKey||ev.key===null){library=readCollection();if(home.open)renderHome()}if(ev.key===saveKey||ev.key===null){hero=readHero();peak.close();route.close();setup.close();fromHome=false;showHome('다른 창에서 캐릭터 정보가 바뀌어 마을로 돌아왔습니다.')}});
 setupProfiles();startRun(1);showHome(migration);requestAnimationFrame(loop)
 </script></html>
