@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>검은 방과 커서 · 잔광 0.46</title>
+<title>검은 방과 커서 · 잔광 0.47</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -622,8 +622,16 @@ body:has(#home.settled[open]){overflow:hidden}
 @keyframes hop{to{transform:translateY(-2px)}}
 @keyframes stride{to{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.stride,.walker{animation:none}}
+.resident.onDuty{pointer-events:none}
+.onDuty .jobTool,.onDuty .bowl,.onDuty.resting{display:none}
+.onDuty .jobText{fill:#fff1ac;stroke:#152629;stroke-width:2.1px;paint-order:stroke;font:bold 6px sans-serif}
+.onDuty.working .jobTool,.onDuty.eating .bowl{display:block;animation:workSwing .75s ease-in-out infinite alternate;transform-origin:3px -6px}
+.onDuty.working .stride,.onDuty.eating .stride{animation:none}
+@keyframes workSwing{to{transform:rotate(-38deg)}}
+#lotInfo #crewStatus{color:#164a3e;font-weight:bold}
+#followCrew{margin-top:6px}
 </style>
-<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.46</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.47</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=eclipseRules hidden>일식 · 검은 방 진입과 안전 지대 밖 시간 초과는 사망입니다. 보스를 쓰러뜨린 출구에서 귀환하거나 안전 지대에서 시간이 끝날 때까지 기다리세요.</div><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>미로 지도</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -670,7 +678,7 @@ body:has(#home.settled[open]){overflow:hidden}
 <div id=townBar><strong id=townStage></strong><span id=people></span><span id=wood></span><span id=crewInfo></span><progress id=townMeter max=12 aria-label="마을 발전"></progress><span id=nextStage></span><button id=townReport>공사 현황</button></div>
 <div id=townGrid><div id=villageMap role=group aria-label="시설 선택"></div>
 <dialog id=lotInfo aria-labelledby=selectedSite><button id=closeLot aria-label="시설 닫기">×</button><small>시설 관리</small><h3 id=selectedSite></h3><div id=siteService></div><div id=serviceButtons></div><hr>
-<p id=passive></p><p id=benefit></p><p id=supplyHint></p><button id=relocate>부지 옮기기</button><button id=construct class=primary></button><button id=sendCrew hidden></button></dialog></div>
+<p id=passive></p><p id=benefit></p><p id=supplyHint></p><button id=relocate>부지 옮기기</button><button id=construct class=primary></button><p id=crewStatus hidden></p><button id=followCrew hidden>작업반 위치 보기</button><button id=sendCrew hidden></button></dialog></div>
 <nav id=sideActions aria-label="마을 활동">
 <button id=tasks><i>令</i>건설 임무</button>
 <button id=guide><i>冊</i>재료 도감</button>
@@ -1181,7 +1189,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.46</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.47</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -1752,6 +1760,7 @@ function loop(now){
  // Both clocks advance through the same small steps, even at low refresh rates.
  const elapsed=Math.min(.25,Math.max(0,(now-last)/1000));
  last=Math.max(last,now);
+ tickWorkers(elapsed);
  const stepsInFrame=Math.max(1,Math.ceil(elapsed*60-1e-9)),dt=elapsed/stepsInFrame;
  for(let i=0;i<stepsInFrame&&!paused&&!setup.open&&!home.open;i++){
    if(mode==='return'){if((returnDelay-=dt)<=0)showHome(summaryText);continue}
@@ -2516,6 +2525,141 @@ function townTotal(town=village){return town.levels.reduce((a,b)=>a+b,0)}
 function townName(town=village){return ['개척 야영지','정착촌','귀환 마을','번영의 거리','던전 도시'][Math.floor(townTotal(town)/3)]}
 function crewCount(){return Math.floor(townTotal()/3)}
 function assigned(i){return village.crew.includes(i)}
+
+// Coordinates are in the same 800 × 480 space as the roads in villageArt.
+const workNames=['장사','단조','수련 지도','짐 정리','출정 준비','상차림'];
+const crewLife=new Map();
+const crewRoads=[222,324,426];
+const nearest=(values,n)=>values.reduce((a,b)=>Math.abs(a-n)<Math.abs(b-n)?a:b);
+function crewHome(site){
+ const i=site%3;
+ return {x:86+Math.floor(i/2)*51+(i%2?376:0),y:470-i%3*4}
+}
+function workplace(site,member){
+ const {x,y}=plotPoint(village.plots[site]);
+ return {x:x+(member?36:-38),y:y+4}
+}
+function walkTo(worker,goal,action,after){
+ const {x,y}=worker;
+ const streets=[62.5,197.5,332.5,467.5,602.5,737.5];
+ const from=nearest(crewRoads,y),to=nearest(crewRoads,goal.y);
+ const lane=nearest(streets,x);
+ const path=[];
+ if(Math.abs(x-lane)<1&&Math.abs(from-y)>2){
+   path.push([lane,to])
+ }else{
+   path.push([x,from]);
+   if(from!==to){
+     const cross=nearest(streets,(x+goal.x)/2);
+     path.push([cross,from],[cross,to])
+   }
+ }
+ path.push([goal.x,to],[goal.x,goal.y]);
+ Object.assign(worker,{path,action,after,wait:0})
+}
+function shift(worker,action){
+ const {site,member}=worker;
+ const homePoint=crewHome(site);
+ switch(action){
+ case '출근':
+   worker.shiftPlot=village.plots[site];
+   walkTo(worker,workplace(site,member),action,'근무');break;
+ case '주점으로':
+   worker.pubPlot=village.plots[5];
+   walkTo(worker,workplace(5,member),action,'식사');break;
+ case '귀가':
+   walkTo(worker,homePoint,action,'취침');break;
+ case '근무':
+   worker.wait=16+member*4;worker.action=action;
+   worker.after=(worker.day+member)%2?'귀가':site===5?'식사':'주점으로';break;
+ case '식사':
+   worker.action=action;worker.wait=8;worker.after='귀가';break;
+ case '취침':
+   worker.action=action;worker.wait=12;worker.day++;worker.after='출근';break
+ }
+}
+function syncResidents(){
+ const svg=townMap.querySelector('svg');
+ if(!svg)return;
+ const people=svg.querySelectorAll('.resident');
+ for(const site of village.crew){
+   for(let member=0;member<2;member++){
+     const id=site*2+member,node=people[id];
+     let w=crewLife.get(id);
+     if(!w){
+       const matrix=home.open?node.getCTM():null;
+       const pos=matrix&&svg.getCTM()?.a?svg.getCTM().inverse().multiply(matrix):null;
+       const house=crewHome(site);
+       w={site,member,day:0,x:pos?.e??house.x,y:pos?.f??house.y};
+       crewLife.set(id,w);shift(w,'출근')
+     }
+     if(w.node!==node){
+       w.node=node;
+       node.dataset.site=site;
+       const motion=node.querySelector('animateMotion');
+       if(motion){w.motion=motion;motion.remove()}
+       node.classList.add('onDuty');
+       node.insertAdjacentHTML('beforeend','<g class="jobTool">'+jobTools[site]+'</g><g class="bowl"><path d="M3 -7h7q-3 7-7 0" fill="#ffe8aa"/></g><text class="jobText" y="-19" text-anchor="middle"></text>');
+       w.caption=node.querySelector('.jobText')
+     }
+     if(w.shiftPlot!==village.plots[site]&&['출근','근무'].includes(w.action))shift(w,'출근');
+     if(w.pubPlot!==village.plots[5]&&site!==5&&['주점으로','식사'].includes(w.action))shift(w,'주점으로')
+   }
+ }
+ for(const [id,w] of crewLife){
+   if(assigned(w.site))continue;
+   w.node.classList.remove('onDuty','working','eating','resting');
+   w.node.querySelectorAll('.jobTool,.jobText,.bowl').forEach(n=>n.remove());
+   w.node.removeAttribute('transform');w.node.append(w.motion);
+   crewLife.delete(id)
+ }
+ showCrewState()
+}
+const jobTools=[
+ '<path d="M4 -8h6v6H4z" fill="#e1a358"/>',
+ '<path d="M4 -6l6 -9" stroke="#ffda8b" stroke-width="2"/><path d="M7 -17l7 5" stroke="#d6dde1" stroke-width="4"/>',
+ '<path d="M4 -6l8 -14" stroke="#dce7df" stroke-width="2"/>',
+ '<rect x="2" y="-9" width="9" height="8" fill="#a66c38" stroke="#ffdb85"/>',
+ '<path d="M5 -3V-18h8l-3 4 3 3H5" stroke="#e2ae58" fill="#ba4431"/>',
+ '<path d="M2 -7h10M4 -8h6" stroke="#ffe3a5" stroke-width="2"/>'
+];
+function showCrewState(){
+ const panel=$('crewStatus');
+ panel.hidden=!assigned(lot);
+ if(panel.hidden)return;
+ const states=[0,1].map(m=>crewLife.get(lot*2+m)?.action||'출근');
+ const label='작업반 · '+workNames[lot]+'　/　'+states.join(' · ');
+ if(panel.textContent!==label)panel.textContent=label
+}
+function tickWorkers(dt){
+ if(!home.open||!hero||!crewLife.size)return;
+ for(const w of crewLife.values()){
+   if(w.path.length){
+     const [x,y]=w.path[0],d=Math.hypot(x-w.x,y-w.y),step=(32+w.member*3)*dt;
+     if(d<=step){w.x=x;w.y=y;w.path.shift()}
+     else{w.x+=(x-w.x)*step/d;w.y+=(y-w.y)*step/d}
+   }else if((w.wait-=dt)<=0)shift(w,w.after);
+   if(!w.wait||w.drawn!==w.action||w.node!==w.drawnOn)w.node.setAttribute('transform','translate('+w.x+' '+w.y+')');
+   if(w.drawn!==w.action||w.node!==w.drawnOn){
+     w.drawn=w.action;w.drawnOn=w.node;
+     w.node.classList.toggle('working',w.action==='근무');
+     w.node.classList.toggle('eating',w.action==='식사');
+     w.node.classList.toggle('resting',w.action==='취침');
+     w.caption.textContent=w.action==='근무'?workNames[w.site]:w.action
+   }
+ }
+ if($('lotInfo').open)showCrewState()
+}
+
+$('followCrew').onclick=()=>{
+ const w=crewLife.get(lot*2);
+ if(!w)return;
+ $('lotInfo').close();
+ camera.zoom=1.6;
+ camera.x=townView.clientWidth/2-camera.width*camera.zoom*w.x/800;
+ camera.y=townView.clientHeight/2-camera.height*camera.zoom*w.y/480;
+ placeMap()
+};
 function deployCrew(){
  if(!hero||!home.open||hero.suspended||!village.levels[lot])return;
  if(assigned(lot))village.crew=village.crew.filter(i=>i!==lot);
@@ -2854,6 +2998,8 @@ function renderVillage(){
  $('sendCrew').disabled=!staffed&&!free;
  $('sendCrew').textContent=staffed?'◆ 작업반 철수':free?'작업반 배치 · 혜택 +1':'다른 시설에서 먼저 철수';
  $('sendCrew').onclick=deployCrew;
+ $('followCrew').hidden=!staffed;
+ syncResidents();
  $('passive').textContent=lvl?'귀환 혜택　'+effect+' +'+(lvl+staffed):'가설 점포에서도 기본 업무를 봅니다.';
  $('benefit').textContent=lvl===2?'최대 단계에 도달했습니다.':(lvl?'확장 후　':'건설 후　')+effect+' +'+(lvl+1+staffed);
  const rows=requirements(village,lot),done=rows.length&&rows.every(r=>!r.left);
