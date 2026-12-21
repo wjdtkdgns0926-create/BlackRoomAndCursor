@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>THE BLACK ROOM · 잔광 0.31</title>
+<title>THE BLACK ROOM · 잔광 0.32</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -160,7 +160,7 @@ body.peakFight #map,body.peakFight #dimensions,body.peakFight #zonesUI,body.peak
 #stock .townCard .portrait{grid-row:1/3}
 #stock .townCard:has(.portrait) button{grid-column:1/-1}
 </style>
-<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.31</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>THE BLACK ROOM <b> / 잔광</b></h1><small>PROTOTYPE &nbsp; 0.32</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>SECTOR MAP</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -636,7 +636,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.31</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>THE BLACK ROOM　 /　 0.32</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -648,7 +648,7 @@ function finishMission(ok){
 }
 function announce(s){logLine=s;logLeft=1.4}
 function applyTrait(e,id,source){
- if(!id)return;
+ if(!id||(e.phase==='stun'&&id!==3))return;
  if(id===1){if(!e.bleed)e.tick=1;e.bleed=3}
  if(id===2)e.paralyzed=e.kind==='gate'?.5:1;
  if(id===3)boost=3;
@@ -664,7 +664,7 @@ function passive(dt){
  }
  for(const e of enemies)if(e.bleed){
    e.tick-=dt;
-   if(e.tick<=0){hit(e,.45*sweep());e.tick+=1;e.bleed--}
+   if(e.tick<=0){e.tick+=1;e.bleed--;hit(e,.45*sweep())}
  }
 }
 function support(dt){
@@ -785,7 +785,7 @@ function hit(e,d){
  if(boss&&!stunned&&e.hp>0){
    e.guard=Math.max(0,e.guard-d);if(e.guard<1e-8)e.guard=0;
    if(!e.guard){
-     e.phase='stun';e.time=stunSeconds;e.zone=null;shots=[];
+     e.phase='stun';e.paralyzed=e.bleed=e.tick=0;e.time=stunSeconds;e.zone=null;shots=[];
      fx.push({x:e.x,y:e.y,r:115,time:.21,color:blue});
      beep(980,.32,180);return
    }
@@ -819,7 +819,7 @@ function markZone(e,x,y,r,duration){
  e.zone={x,y,r,left:duration,duration};beep(180,.10,290)
 }
 function updateEnemy(e,dt){
- e.hit-=dt;if(e.paralyzed>0){e.paralyzed-=dt;return}e.time-=dt;
+ e.hit-=dt;if(e.phase!=='stun'&&e.paralyzed>0){e.paralyzed-=dt;return}e.time-=dt;
  const a=Math.atan2(p.y-e.y,p.x-e.x),d=Math.hypot(p.y-e.y,p.x-e.x);
  if(e.zone){
    let z=e.zone;z.left-=dt;
@@ -860,7 +860,7 @@ function prepareGate(e){
 }
 function updateGate(e,dt){
  if(e.phase==='stun'){
-   if(e.time<=0){e.guard=e.guardMax;prepareGate(e)}
+   e.guard=e.guardMax*(1-Math.max(0,e.time)/stunSeconds);if(e.time<=1e-9){e.guard=e.guardMax;prepareGate(e)}
    return
  }
  e.travel+=dt;
@@ -1025,7 +1025,7 @@ function draw(){
    const e=enemies[0];label('수문장  ·  '+e.stage+'페이즈   /   '+fmt(Math.max(0,e.hp))+' · '+e.max,360,66,gold,18);
    rect(185,80,350,6,'#53332b');rect(185,80,350*Math.max(0,e.hp/e.max),6,gold);
    rect(185,93,350,6,'#173442');rect(185,93,350*e.guard/e.guardMax,6,blue);
-   label(e.phase==='stun'?'스턴  ·  피해 4배':'스턴  '+fmt(e.guard)+' / '+e.guardMax,360,119,blue,15);
+   label(e.phase==='stun'?'스턴  ·  피해 4배  ·  회복 '+Math.floor(100*e.guard/e.guardMax)+'%':'스턴  '+fmt(e.guard)+' / '+e.guardMax,360,119,blue,15);
    if(e.phase==='stun'){
      rect(e.x-46,e.y-107,92,27,'#072639');label('스 턴',e.x,e.y-87,blue,18)
    }
