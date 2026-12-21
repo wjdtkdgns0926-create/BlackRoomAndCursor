@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>검은 방과 커서 · 잔광 0.41</title>
+<title>검은 방과 커서 · 잔광 0.42</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -413,7 +413,7 @@ body.eclipseRun #game{filter:brightness(.69) contrast(1.13)}
 body.eclipseRun header{background:#38191c}
 #eclipseRules{color:#ffc697;font-size:13px;line-height:1.5}
 </style>
-<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.41</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.42</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=eclipseRules hidden>일식 · 검은 방 진입과 안전 지대 밖 시간 초과는 사망입니다. 보스를 쓰러뜨린 출구에서 귀환하거나 안전 지대에서 시간이 끝날 때까지 기다리세요.</div><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>미로 지도</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -474,6 +474,9 @@ body.eclipseRun header{background:#38191c}
 </dialog>
 <dialog id=setup aria-labelledby=setupTitle><form id=build>
 <div class=row><h2 id=setupTitle>시작 능력치</h2><button type=button id=cancel>취소</button></div>
+<div class=row><label for=testDungeon>테스트 던전</label>
+<select id=testDungeon><option value=normal>일반 던전</option><option value=eclipse>일식 던전</option></select>
+<span id=testWarning hidden style="color:#eebb86">적 체력·공격력 2배 · 검은 방 진입 시 사망</span></div>
 <p id=floorInfo></p><details id=ancestry>
 <summary>종족 · 장비 · 수련 <span id=profileSummary></span></summary>
 <div class=row><select id=testClan aria-label="테스트 종족"></select><button type=button id=useHero>내 캐릭터</button><button type=button id=neutral>보너스 없음</button></div>
@@ -737,7 +740,7 @@ function refreshBuild(changed){
  const over=Object.keys(increments).find(k=>b[k]>Number(inputs[k].max));
  const valid=validBuild(b)&&Object.values(inputs).every(el=>el.validity.valid);
  $('launch').disabled=!valid;
- estimate.textContent=valid?'피격당 피해 '+fmt(balance(f).attack*100/(100+b.armor))+' HP · 시작 체력 '+(b.hp/b.max*100).toFixed(1)+'%':over?specs.find(x=>x[0]===over)[1]+' 한도는 '+inputs[over].max+'입니다.':b.hp>b.max?'시작 HP를 최대 HP 이하로 입력하세요.':'범위 안에서 소수 둘째 자리까지 입력하세요.'
+ estimate.textContent=valid?'피격당 피해 '+fmt(balance(f).attack*enemyMultiplier(eclipseTestSelected())*100/(100+b.armor))+' HP · 시작 체력 '+(b.hp/b.max*100).toFixed(1)+'%':over?specs.find(x=>x[0]===over)[1]+' 한도는 '+inputs[over].max+'입니다.':b.hp>b.max?'시작 HP를 최대 HP 이하로 입력하세요.':'범위 안에서 소수 둘째 자리까지 입력하세요.'
 }
 function fillBuild(b){
  avgNotice();
@@ -752,15 +755,28 @@ function fillBuild(b){
 $('defaults').onclick=()=>fillBuild(testSeed);
 $('lastStats').onclick=()=>{selectProfile(lastProfile,false);fillBuild(lastBuild)};
 $('copyStats').onclick=()=>{selectProfile(runProfile,false);fillBuild({...base,hp:Math.max(.1,prec(hp)),max:prec(maxHP()),armor:prec(armor()),sweep:sweep(),pulse:pulse(),radius:prec(radius())})};
-$('jump').onclick=()=>{
- if(eclipse||(!fromHome&&!canLeave()))return;
+function eclipseTestSelected(){return $('testDungeon').value==='eclipse'}
+function refreshDungeonPreview(){
  const f=Number($('level').value),b=balance(f);
+ const special=eclipseTestSelected();
+ const multiplier=enemyMultiplier(special);
+ $('testWarning').hidden=!special;
+ $('launch').textContent=(special?'일식':'일반')+' 던전 · '+f+'층 시작';
  $('setupTitle').textContent=f+'층 테스트 · 영구 저장과 분리';
- $('floorInfo').textContent=b.size+'×'+b.size+' 미로　·　조우 '+prec(100*encounterRate(f))+'% · 일반전 '+b.count+'마리　·　적 공격 '+b.attack+' / 방어 '+b.defense+'% · HP ×'+fmt(b.hpScale)+' · 이월 없이 '+grantDays(f)+'일 시작';
+ $('floorInfo').textContent=b.size+'×'+b.size+' 미로　·　조우 '+prec(100*encounterRate(f))+'% · 일반전 '+b.count+'마리　·　적 공격 '+b.attack*multiplier+' / 방어 '+b.defense+'% · HP ×'+fmt(b.hpScale*multiplier)+' · 이월 없이 '+grantDays(f)+'일 시작';
+ }
+$('testDungeon').onchange=()=>{
+ refreshDungeonPreview();
+ refreshBuild()
+};
+function canOpenTest(){return fromHome||((testing||!eclipse)&&canLeave())}
+$('jump').onclick=()=>{
+ if(!canOpenTest())return;
+ $('testDungeon').value=testing&&eclipse?'eclipse':'normal';
+ refreshDungeonPreview();
  $('ancestry').open=false;
  $('useHero').disabled=!hero;
  selectProfile(testing?runProfile:hero,false);
- $('launch').textContent=f+'층 시작';
  $('lastStats').disabled=!lastBuild;
  $('copyStats').disabled=fromHome||hp<=0||maxHP()>10000||sweep()>1000||radius()>2000||armor()>10000;
  fillBuild(testSeed);setup.showModal();setup.scrollTop=0
@@ -768,9 +784,9 @@ $('jump').onclick=()=>{
 $('cancel').onclick=()=>setup.close();
 setup.onclose=()=>{if(fromHome){fromHome=false;showHome()}};
 build.onsubmit=e=>{
- e.preventDefault();if(eclipse||(!fromHome&&!canLeave()))return;const b=readBuild();if(!validBuild(b))return;
+ e.preventDefault();if(!canOpenTest())return;const b=readBuild();if(!validBuild(b))return;
  lastBuild=b;lastProfile=profileCopy(draft);try{localStorage.setItem(storageKey,JSON.stringify({stats:b,profile:lastProfile}))}catch{}
- fromHome=false;setup.close();startRun(Number($('level').value),b)
+ fromHome=false;setup.close();startRun(Number($('level').value),b,false,eclipseTestSelected())
 };
 const safe=i=>zones.has(i),protectedRoom=i=>safe(i)||i===goal;
 let hover,fleeTime,preview,escaped,apex=false,blockedTime=0;
@@ -796,7 +812,7 @@ function canLeave(){return exploring()&&(testing||(eclipse?atExit():safe(room)))
 let gateStart=1,crystals=0;
 function fresh(eventRun){startRun(eventRun?1:Number($('destination').value)||1,origin(),true,eventRun)}
 function startRun(first,stats=defaults,real=false,eventRun=false){
- eclipse=real&&eventRun;
+ eclipse=eventRun;
  mission=false;runXp=oreLoot=healTime=logLeft=boost=0;testing=!real;runProfile=profileCopy(real?hero:draft);runSeed=origin(runProfile);loot=0;found=0;collapsed=false;
  base={...stats};entryMax=runSeed.max;carried=[];haul={};stopAlbum();
  gateStart=first;crystals=0;floor=first;totalSteps=wins=0;skills=[0,0,0,0,0];newFloor();hp=base.hp
@@ -844,6 +860,7 @@ function newFloor(carry=0){
 }
 $('reset').onclick=()=>{
  if(!canLeave())return;
+ if(testing&&eclipse&&!atExit())return showHome('일식 테스트를 종료했습니다.');
  if(!testing&&!confirm('전리품을 가지고 마을로 돌아갈까요? 이번 던전의 임시 강화는 사라집니다.'))return;
  returnTown('retire')
 };
@@ -935,7 +952,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.41</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.42</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -1018,12 +1035,13 @@ const types={
  shooter:{hp:4,r:24,color:red},hunter:{hp:5,r:25,color:'#ffa55a'},
  caster:{hp:4,r:24,color:purple},gate:{hp:38,r:51,color:gold}
 };
+function enemyMultiplier(special){return special?2:1}
 function nextWave(){
  shots=[];fx=[];inv=1.2;
  const lineup=isBoss?['gate']:practice?['shooter','hunter','caster']:rollPack(floor);
  enemies=lineup.map((kind,i)=>{
    const {hp:raw,r,color}=types[kind],a=i*tau/lineup.length+.4;
-   const stats=apex?peakStats:balance(floor),power=eclipse&&!practice?2:1;
+   const stats=apex?peakStats:balance(floor),power=enemyMultiplier(eclipse&&!practice);
    const max=fmt(raw*stats.hpScale*power);
    return {kind,color,x:isBoss?360:360+222*Math.cos(a),y:isBoss?280:360+222*Math.sin(a),
    hp:max,max,attack:stats.attack*power,defense:stats.defense,r,time:1.15+i*.3,a,hit:0,pattern:0,zone:null}
@@ -1328,14 +1346,14 @@ function draw(){
  $('timeLeft').textContent=realTime(mission?missionTime:remaining);
  $('gameTime').textContent=mission?'파동 미션':gameTime(remaining);
  $('timeLeft').classList.toggle('urgent',sec<=30);
- $('who').textContent=testing?'테스트'+(runProfile.clan<0?'':' · '+clans[runProfile.clan][0]):hero?clans[hero.clan][0]+' · '+floor+'층':'';
+ $('who').textContent=testing?(eclipse?'일식 테스트':'테스트')+(runProfile.clan<0?'':' · '+clans[runProfile.clan][0]):hero?clans[hero.clan][0]+' · '+floor+'층':'';
  $('bag').textContent=mission?'파동 미션':testing?'저장 제외':'조각 '+loot+' · 광석 '+oreLoot+(carried.length?' · 수집 '+carried.length:'');
  $('bag').title=[extras(haul),...carried.map(i=>catalog[i][0])].filter(Boolean).join(' · ');
  $('localLoot').hidden=testing||mission||preview||practice||apex;
  if(!$('localLoot').hidden)$('localLoot').textContent=goods[floor-1]+' ×'+(haul[floor-1]||0)+' · '+goods[mint(floor)]+' ×'+(haul[mint(floor)]||0)+'　/　'+oddsText();
  $('runInfo').classList.toggle('found',found>0);
  $('reset').disabled=!canLeave();
- $('jump').disabled=eclipse||!canLeave();
+ $('jump').disabled=!canOpenTest();
  $('suspend').disabled=!maySave();
  const gate=$('placeGate');
  gate.hidden=testing||practice||preview||!hero;
@@ -1345,9 +1363,9 @@ function draw(){
  gate.textContent=(placed?'설치 완료':'이동석 설치 ×'+village.stones)+' · 결정 '+crystals;
  gate.title='실전 세이프 존에서 설치 · '+village.gates.length+'/10'
  }
- $('reset').textContent=eclipse?'출구 귀환':testing?'테스트 종료':'마을';
- $('reset').title=eclipse?'보스 처치 후 출구에서 귀환':testing?'테스트 종료':safe(room)?'전리품을 가지고 귀환':'세이프 존에서만 귀환 가능';
- $('jump').title=eclipse?'일식 진행 중':testing||safe(room)?'층별 테스트 설정':'실전 중에는 세이프 존에서만 테스트로 전환할 수 있습니다.';
+ $('reset').textContent=testing&&!(eclipse&&atExit())?'테스트 종료':eclipse?'출구 귀환':'마을';
+ $('reset').title=testing&&!atExit()?'테스트 종료':eclipse?'보스 처치 후 출구에서 귀환':testing?'테스트 종료':safe(room)?'전리품을 가지고 귀환':'세이프 존에서만 귀환 가능';
+ $('jump').title=eclipse&&!testing?'일식 진행 중':testing||safe(room)?'층별 테스트 설정':'실전 중에는 세이프 존에서만 테스트로 전환할 수 있습니다.';
  if(mode==='return'){$('freeze').disabled=$('demo').disabled=$('test').disabled=true;paintReturn();return}
  if(mode==='town')return;
  let combat=mode==='fight',close=near(),dim=close===1&&mode==='walk'&&room!==goal,a=room===goal&&cleared&&mode==='walk';
@@ -1471,7 +1489,7 @@ function draw(){
  if($('zonesUI').innerHTML!==zoneHtml)$('zonesUI').innerHTML=zoneHtml;
  const stats=apex?peakStats:balance(floor);
  $('armor').textContent='방어 '+fmt(armor());
- $('enemyStats').textContent='적 공격 '+stats.attack*(eclipse&&!practice?2:1)+' · 방어 '+stats.defense+'%';
+ $('enemyStats').textContent='적 공격 '+stats.attack*(enemyMultiplier(eclipse&&!practice))+' · 방어 '+stats.defense+'%';
  $('health').value=hpPercent();
  const tint=hpPercent()<=25?red:hpPercent()<=50?gold:blue;
  $('health').style.setProperty('--hp',tint);
