@@ -8033,3 +8033,18 @@
 > 
 > 다음 작업은 [기획서](https://github.com/wjdtkdgns0926-create/BlackRoomAndCursor/blob/HEAD/GAME_DESIGN.md)와 [대화록](https://github.com/wjdtkdgns0926-create/BlackRoomAndCursor/blob/HEAD/CONVERSATION.md)에 남겼습니다. 편히 쉬세요.
 
+### 449 · 사용자 · 23:53:24
+
+> 그럼 나중에 봐..
+> 
+> 다시 작업에 들어가기 전에 당근을 입력할게 그때 좀전에 못한 프롬프트를 작업해 줘
+> 
+
+### 450 · Codex · 진행 안내 · 23:53:26
+
+> ‘당근’을 받으면 이어갈 작업을 기록해 두겠습니다.
+
+### 451 · Codex · 답변 · 23:53:45
+
+> 나중에 뵙겠습니다. **당근**이라고 입력하시면 홍련의 출혈이 수문장에게 체력 피해만 주도록 변경하고, 같은 조건에서 검증한 뒤 웹에 배포하겠습니다. 편히 쉬세요.
+
