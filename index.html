@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>검은 방과 커서 · 잔광 0.55</title>
+<title>검은 방과 커서 · 잔광 0.56</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -773,7 +773,7 @@ body:has(#home.settled[open]){overflow:hidden}
  #panel .lessonControls{gap:4px}
 }
 </style>
-<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.55</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.56</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=eclipseRules hidden>일식 · 검은 방 진입과 안전 지대 밖 시간 초과는 사망입니다. 보스를 쓰러뜨린 출구에서 귀환하거나 안전 지대에서 시간이 끝날 때까지 기다리세요.</div><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>미로 지도</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=lessonMenu hidden>무기·상대 선택</button><button id=lessonFire hidden>스킬</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -1340,7 +1340,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.55</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.56</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -1353,7 +1353,7 @@ function finishMission(ok){
 function announce(s){logLine=s;logLeft=1.4}
 function applyTrait(e,id,source){
  if(!id||(e.phase==='stun'&&id!==3))return;
- if(id===1){if(!e.bleed)e.tick=1;e.bleed=3}
+ if(id===1){if(!e.bleed)e.tick=1;e.bleed=3;e.bleedSource=source}
  if(id===2)e.paralyzed=e.kind==='gate'?.5:1;
  if(id===3)boost=3;
  announce(source+' · '+traits[id][1])
@@ -1368,7 +1368,12 @@ function passive(dt){
  }
  for(const e of enemies)if(e.bleed){
    e.tick-=dt;
-   if(e.tick<=0){e.tick+=1;e.bleed--;hit(e,.45*sweep())}
+   if(e.tick<=0){
+     e.tick+=1;e.bleed--;
+     const hpOnly=e.kind==='gate'&&e.bleedSource===friends[4][0];
+     hit(e,.45*sweep(),hpOnly?0:1);
+     if(!e.bleed)e.bleedSource=null
+   }
  }
 }
 function support(dt){
@@ -1744,7 +1749,7 @@ function hit(e,d,guardMultiplier=1,hpMultiplier=1){
  if(boss&&!stunned&&e.hp>0){
    e.guard=Math.max(0,e.guard-d*guardMultiplier);if(e.guard<1e-8)e.guard=0;
    if(!e.guard){
-     e.phase='stun';e.paralyzed=e.bleed=e.tick=0;e.time=stunSeconds;e.zone=null;shots=[];
+     e.phase='stun';e.paralyzed=e.bleed=e.tick=0;e.bleedSource=null;e.time=stunSeconds;e.zone=null;shots=[];
      fx.push({x:e.x,y:e.y,r:115,time:.21,color:blue});
      beep(980,.32,180);return
    }
@@ -2212,7 +2217,7 @@ const friends=[
  ['은비','탐험과 전투 중 5초마다 최대 HP의 2% 회복'],
  ['매화','전투 중 2초마다 적 하나에게 스윕 위력의 120%로 공격'],
  ['뇌운','전투 중 4초마다 적 하나를 1초간 마비'],
- ['홍련','전투 중 3초마다 적 하나에게 3초간 출혈']
+ ['홍련','전투 중 3초마다 적 하나에게 3초간 출혈 · 수문장에게는 체력 피해만']
 ];
 const traits=[['특성 없음','기본 효과만 적용'],['핏빛','출혈 부여'],['뇌전','마비 부여'],['격려','3초간 스윕 위력 +25%']];
 const gearSlots=['weapon','armorId'],maxPlus=5;
