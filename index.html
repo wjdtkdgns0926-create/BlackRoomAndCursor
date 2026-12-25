@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>검은 방과 커서 · 잔광 0.57</title>
+<title>검은 방과 커서 · 잔광 0.58</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -782,7 +782,7 @@ body:has(#home.settled[open]){overflow:hidden}
  #panel .lessonControls{gap:4px}
 }
 </style>
-<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.57</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.58</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=eclipseRules hidden>일식 · 검은 방 진입과 안전 지대 밖 시간 초과는 사망입니다. 보스를 쓰러뜨린 출구에서 귀환하거나 안전 지대에서 시간이 끝날 때까지 기다리세요.</div><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>미로 지도</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=lessonMenu hidden>무기·상대 선택</button><button id=lessonFire hidden>스킬</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -1352,7 +1352,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.57</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.58</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -1410,8 +1410,8 @@ function trial(){
    resumeMaze=()=>{[hp,skills,p,escaped,hover,healTime]=state;practice=isBoss=false;mode='walk';targetsReset();inv=0}
  }
  practice=true;mode='ready';hp=maxHP();isBoss=false;targetsReset();
- modal('전투 연습','붉은 사수의 탄환, 주황색 추격자의 근접 공격, 보라색 술사의 폭발 지대를 피하세요. 현재 능력치와 최대 HP로 연습하며, 종료하면 원래 HP로 돌아갑니다.',[
- ['일반 몬스터 3종',beginFight],['보스 · 수문장',()=>{isBoss=true;beginFight()}],['미로로 돌아가기',resumeMaze]])
+ modal('전투 연습',inBazaar()?'등불 망령의 돌진과 재 사수의 잿불을 피하세요. 현재 장비와 능력치로 연습합니다.':'붉은 사수의 탄환, 주황색 추격자의 근접 공격, 보라색 술사의 폭발 지대를 피하세요. 현재 능력치와 최대 HP로 연습하며, 종료하면 원래 HP로 돌아갑니다.',[
+ [inBazaar()?'등불 망령과 재 사수':'일반 몬스터 3종',beginFight],[inBazaar()?'장돌뱅이 도깨비':'보스 · 수문장',()=>{isBoss=true;beginFight()}],['미로로 돌아가기',resumeMaze]])
 }
 function targetsReset(){shots=[];enemies=[];fx=[];target=null}
 
@@ -1490,7 +1490,7 @@ function showWeaponChoices(){
  paused=false;practice=true;mode='ready';isBoss=false;targetsReset();
  $('lessonMenu').hidden=$('lessonFire').hidden=true;
  const w=lessonWeapon();
- modal('무기 전투 연습','고정 2층 난이도 · 능력치 동일 · 우클릭 스킬 충전 3초',[]);
+ modal('무기 전투 연습','장터 1층 · 비교 연습 2층　/　우클릭 기술 3초 충전',[]);
  const choices=document.createElement('div');
  choices.className='lessonChoices';choices.setAttribute('role','group');choices.setAttribute('aria-label','연습 무기');
  weaponLessons.forEach((item,index)=>{
@@ -1507,8 +1507,10 @@ function showWeaponChoices(){
  panel.append(descriptions,lessonFriendPicker());
  const controls=document.createElement('div');controls.className='lessonControls';
  for(const [name,action] of [
-  ['일반 전투 · 사수, 추격자, 술사',()=>startWeaponLesson(false)],
-  ['보스 · 수문장',()=>startWeaponLesson(true)],
+  ['1층 장터 · 등불 망령과 재 사수',()=>startWeaponLesson(false,true)],
+  ['1층 수문장 · 장돌뱅이 도깨비',()=>startWeaponLesson(true,true)],
+  ['2층 · 사수, 추격자, 술사',()=>startWeaponLesson(false)],
+  ['2층 · 수문장',()=>startWeaponLesson(true)],
   ...(!weaponLesson.fromTown?[['현재 능력치로 연습',()=>{leaveWeaponLesson();trial()}]]:[]),
   [weaponLesson.fromTown?'마을로':'미로로 돌아가기',leaveWeaponLesson]
  ]){
@@ -1518,10 +1520,11 @@ function showWeaponChoices(){
  }
  panel.append(controls)
 }
-function startWeaponLesson(boss){
+function startWeaponLesson(boss,market=false){
+ weaponLesson.market=market;
  lessonBoss=boss;
  practice=true;paused=false;isBoss=boss;t=0;
- base={...defaults};runSeed={...base};entryMax=base.max;caps=limits(lessonRank,runSeed);
+ base={...defaults};runSeed={...base};entryMax=base.max;caps=limits(market?1:lessonRank,runSeed);
  runProfile={...noBonuses(),friend:lessonFriend};skills=[0,0,0,0,0];hp=maxHP();logLeft=0;healTime=0;
 
  targetsReset();panel.innerHTML='';
@@ -1531,9 +1534,9 @@ function startWeaponLesson(boss){
 }
 function finishWeaponLesson(won){
  mode='end';
- const encounter=lessonBoss?'수문장':'일반 전투';
+ const encounter=inBazaar()?(lessonBoss?'장돌뱅이 도깨비':'장터'):(lessonBoss?'수문장':'일반 전투');
  modal(won?encounter+' 승리':encounter+' 연습 종료',lessonWeapon().name+' · '+friends[runProfile.friend][0]+'<br>'+weaponLesson.elapsed.toFixed(1)+'초 · 남은 생명 '+percent(),[
-  ['같은 전투 다시 하기',()=>startWeaponLesson(lessonBoss)],
+  ['같은 전투 다시 하기',()=>startWeaponLesson(lessonBoss,weaponLesson.market)],
   ['무기·상대 선택',showWeaponChoices],
   [weaponLesson.fromTown?'마을로':'미로로 돌아가기',leaveWeaponLesson]
  ]);
@@ -1708,12 +1711,12 @@ function enemyStats(f,special,boss=false){
 }
 function nextWave(){
  shots=[];fx=[];inv=1.2;
- const lineup=isBoss?['gate']:practice?['shooter','hunter','caster']:rollPack(floor);
+ const lineup=isBoss?['gate']:practice?(inBazaar()?['hunter','shooter','hunter']:['shooter','hunter','caster']):rollPack(floor);
  enemies=lineup.map((kind,i)=>{
    const {hp:raw,r,color}=types[kind],a=i*tau/lineup.length+.4;
-   const stats=apex?peakStats:enemyStats(weaponLesson?lessonRank:floor,eclipse&&!practice,isBoss);
+   const stats=apex?peakStats:enemyStats(weaponLesson?(inBazaar()?1:lessonRank):floor,eclipse&&!practice,isBoss);
    const max=fmt(raw*stats.hpScale);
-   return {kind,color,x:isBoss?360:360+222*Math.cos(a),y:isBoss?280:360+222*Math.sin(a),
+   return {kind,color:inBazaar()&&kind==='hunter'?'#91eee1':color,bazaar:inBazaar(),x:isBoss?360:360+222*Math.cos(a),y:isBoss?280:360+222*Math.sin(a),
    hp:max,max,attack:stats.attack,defense:stats.defense,r,time:1.15+i*.3,a,hit:0,pattern:0,zone:null}
  });if(isBoss){
    const e=enemies[0];e.guard=e.guardMax=fmt(e.max*.55);e.travel=0;
@@ -1778,7 +1781,7 @@ function hit(e,d,guardMultiplier=1,hpMultiplier=1){
  if(boss&&!stunned&&e.hp>0){
    e.guard=Math.max(0,e.guard-d*guardMultiplier);if(e.guard<1e-8)e.guard=0;
    if(!e.guard){
-     e.phase='stun';e.paralyzed=e.bleed=e.tick=0;e.bleedSource=null;e.time=stunSeconds;e.zone=null;shots=[];
+     e.phase='stun';e.paralyzed=e.bleed=e.tick=0;e.bleedSource=null;e.time=stunSeconds;e.zone=null;e.landing=null;shots=[];
      fx.push({x:e.x,y:e.y,r:115,time:.21,color:blue});
      beep(980,.32,180);return
    }
@@ -1813,9 +1816,102 @@ function bullet(e,a,speed){
 function markZone(e,x,y,r,duration){
  e.zone={x,y,r,left:duration,duration};beep(180,.10,290)
 }
+// Market enemies keep the original hunter, shooter and gate combat roles.
+function inBazaar(){
+ return weaponLesson?weaponLesson.market:floor===1&&!mission&&!apex
+}
+function lockMarketRush(e){
+ const angle=Math.atan2(p.y-e.y,p.x-e.x);
+ const reach=e.kind==='gate'?460:320;
+ const length=Math.min(reach,Math.hypot(p.x-e.x,p.y-e.y)+45);
+ const edge=e.kind==='gate'?94:48;
+ const limit=v=>Math.max(edge,Math.min(720-edge,v));
+ e.landing={x:limit(e.x+length*Math.cos(angle)),y:limit(e.y+length*Math.sin(angle))}
+}
+function startMarketRush(e){
+ e.phase='rush';
+ e.origin={x:e.x,y:e.y};
+ e.time=e.duration=Math.max(.16,Math.hypot(e.landing.x-e.x,e.landing.y-e.y)/1050);
+ beep(145,.12,75)
+}
+function moveMarketRush(e){
+ const progress=Math.min(1,1-e.time/e.duration);
+ const x=e.origin.x+(e.landing.x-e.origin.x)*progress;
+ const y=e.origin.y+(e.landing.y-e.origin.y)*progress;
+ if(segmentDistance(p,e,{x,y})<=e.r+6)hurt(e.attack);
+ e.x=x;e.y=y;
+ if(e.time>0)return;
+ e.landing=null;
+ if(e.skill==='tremor'){
+   e.phase='wave';e.time=e.duration=1.25;
+   beep(85,.32,38)
+ }else{
+   e.phase='rest';e.time=e.kind==='gate'?.42:1.35
+ }
+}
+function driftMarket(e,angle,speed,side,dt){
+ const edge=e.kind==='gate'?108:54;
+ const limit=v=>Math.max(edge,Math.min(720-edge,v));
+ e.x=limit(e.x+dt*(speed*Math.cos(angle)-side*Math.sin(angle)));
+ e.y=limit(e.y+dt*(speed*Math.sin(angle)+side*Math.cos(angle)))
+}
+function updateMarket(e,dt,a,d){
+ if(e.kind==='shooter'){
+   driftMarket(e,a,d<180?-48:d>300?52:0,32*Math.sin(t+e.a),dt);
+   if(e.time<=0){
+     bullet(e,a,142);
+     shots.at(-1).ember=true;
+     e.time=2.1
+   }
+   return
+ }
+ if(e.phase==='rush')return moveMarketRush(e);
+ if(e.kind==='hunter'){
+   if(e.phase==='warn'){
+     if(e.time<=0)startMarketRush(e)
+   }else{
+     driftMarket(e,a,d>150?65:0,20,dt);
+     if(e.time<=0){
+       e.phase='warn';e.time=e.duration=.78;lockMarketRush(e)
+     }
+   }
+   return
+ }
+ if(e.phase==='warn'){
+   if(e.time>.72){
+     driftMarket(e,a,d>118?96:0,40,dt);
+     return
+   }
+   if(e.skill!=='sash'&&!e.landing)lockMarketRush(e);
+   if(e.time>0)return;
+   if(e.skill==='sash'){
+     e.phase='swing';e.time=e.duration=.64;
+     beep(180,.22,70)
+   }else startMarketRush(e);
+   return
+ }
+ if(e.phase==='swing'){
+   if(d<=178)hurt(e.attack)
+ }else if(e.phase==='wave'){
+   if(Math.abs(d-waveRadius(e))<=13)hurt(e.attack)
+ }
+ if(e.time<=0)prepareGate(e)
+}
+function waveRadius(e){return 42+265*(1-e.time/e.duration)}
+function bazaarCue(e){
+ if(e.phase==='wave')return ['착지 충격파','금빛 고리가 퍼집니다. 지나간 안쪽이나 먼 바깥으로 피하세요.',gold];
+ if(e.phase==='swing')return ['샅바 휘두르기','샅바가 회전하는 동안 원 바깥으로 피하세요.',red];
+ if(e.phase==='rush')return ['돌진','돌진하는 도깨비의 옆으로 비켜나세요.',red];
+ if(e.phase==='rest')return ['돌진 종료','도깨비가 자세를 고쳐 잡습니다.',gold];
+ if(e.skill==='sash')return ['샅바 휘두르기 준비','붉은 고리가 차기 전에 샅바의 원 밖으로 피하세요.',gold];
+ return [e.skill==='tremor'?'돌진과 충격파 준비':'짚신 돌진 준비',e.skill==='tremor'?'옆으로 피한 뒤 착지점에서 퍼지는 금빛 고리를 피하세요.':'바닥의 과녁이 멈추면 돌진 방향에서 벗어나세요.',gold]
+}
+
+
 function updateEnemy(e,dt){
  e.hit-=dt;if(e.phase!=='stun'&&e.paralyzed>0){e.paralyzed-=dt;return}e.time-=dt;
  const a=Math.atan2(p.y-e.y,p.x-e.x),d=Math.hypot(p.y-e.y,p.x-e.x);
+ if(e.bazaar&&e.phase!=='stun')return updateMarket(e,dt,a,d);
  if(e.zone){
    let z=e.zone;z.left-=dt;
    if(z.left<=1e-9){
@@ -1847,6 +1943,12 @@ const gatePatterns=[['ring','blast'],['fan','ring','blast'],['combo','ring','fan
 function prepareGate(e){
  const stage=e.hp<=e.max*.35+1e-8?3:e.hp<=e.max*.7+1e-8?2:1;
  if(stage!==e.stage){e.stage=stage;e.pattern=0}
+ if(e.bazaar){
+   e.skill=['rush','sash','tremor'][stage-1];
+   e.landing=null;e.phase='warn';e.time=e.duration=1.6;
+   beep(270,.16,480);
+   return
+ }
  const cycle=gatePatterns[stage-1];
  e.skill=cycle[e.pattern++%cycle.length];
  e.phase='warn';e.time=e.duration=1.6;
@@ -1877,6 +1979,7 @@ function updateGate(e,dt){
 }
 function gateCue(e){
  if(e.phase==='stun')return ['스턴 · 피해 4배','수문장이 멈췄습니다. 집중 공격하세요.',blue];
+ if(e.bazaar)return bazaarCue(e);
  return ['공격 준비','붉은 고리가 차면 공격합니다. 파란 스턴 게이지를 모두 깎으면 공격을 끊을 수 있습니다.',gold]
 }
 function fight(dt){
@@ -1978,6 +2081,146 @@ function floorInlay(){
 }
 const inlay=floorInlay();
 function label(s,x,y,col,size=16){c.fillStyle=col;c.textAlign='center';c.font='bold '+size+'px "Noto Serif KR", Batang, serif';c.fillText(s,x,y)}
+function bazaarShape(path,fill,edge='#150f1b',width=2){
+ const shape=new Path2D(path);
+ c.fillStyle=fill;c.fill(shape);
+ if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke(shape)}
+}
+function marketStalls(){
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=720;
+ const ctx=canvas.getContext('2d');
+ for(const x of [124,596])for(const y of [90,630]){
+   ctx.save();ctx.translate(x,y);
+   const glow=ctx.createRadialGradient(0,0,8,0,0,137);
+   glow.addColorStop(0,'#f59a4d45');glow.addColorStop(1,'#f59a4d00');
+   ctx.fillStyle=glow;ctx.fillRect(-140,-140,280,280);
+   ctx.fillStyle='#130e15';ctx.fillRect(-65,-24,130,68);
+   for(const side of [-1,1]){
+     ctx.fillStyle='#804738';ctx.fillRect(side*58-3,-22,6,66);
+     ctx.fillStyle='#db8a56';ctx.fillRect(side*58-1,-18,1,59)
+   }
+   for(let i=-5;i<=5;i++){
+     const h=22+(i*i%13);
+     ctx.fillStyle=i%2?'#22615a':'#853833';ctx.fillRect(i*11-5,-15,10,h);
+     ctx.fillStyle='#d9b071';ctx.fillRect(i*11-5,h-19,10,2)
+   }
+   for(let i=-7;i<=7;i++){
+     const lift=i*i*.25;
+     ctx.fillStyle='#15272c';ctx.fillRect(i*10-5,-33-lift,10,19);
+     ctx.fillStyle='#547272';ctx.fillRect(i*10-5,-30-lift,2,15);
+     ctx.fillStyle='#bb8657';ctx.fillRect(i*10-5,-15-lift,10,2)
+   }
+   for(let i=-2;i<=2;i++){
+     ctx.fillStyle=i%2?'#935634':'#545148';ctx.beginPath();ctx.ellipse(i*21,30,9,8+(i%2)*2,0,0,tau);ctx.fill();
+     ctx.fillStyle='#c19462';ctx.fillRect(i*21-6,21,12,3)
+   }
+   ctx.fillStyle='#834f33';ctx.fillRect(-64,36,128,5);
+   ctx.restore()
+ }
+ return canvas
+}
+const bazaarArt=marketStalls();
+function paintBazaar(){
+ c.save();
+ c.globalAlpha=.67;c.drawImage(bazaarArt,0,0);
+ for(const x of [68,180,540,652])for(const y of [95,635]){
+   const sway=Math.sin(t*1.7+x)*2;
+   line(x,y-21,x+sway,y-6,'#f5bc77',1);
+   circle(x+sway,y,8,'#ff6129',17);
+   rect(x-5+sway,y-8,10,14,'#ffb54c');
+   rect(x-2+sway,y-6,4,10,'#fff3b2');
+   line(x+sway,y+8,x+sway,y+15,'#cf5633',2)
+ }
+ c.restore()
+}
+function paintBazaarDanger(e){
+ if(e.phase==='stun')return;
+ if(e.landing){
+   const {x,y}=e.landing;
+   const boss=e.kind==='gate';
+   const col=boss?'#ff9661':'#91eee1';
+   c.save();c.lineCap='round';
+   line(e.x,e.y,x,y,col+'19',e.r*2);
+   c.setLineDash([7,8]);line(e.x,e.y,x,y,col,2);c.restore();
+   ring(x,y,16,col);
+   line(x-22,y,x+22,y,col,2);line(x,y-22,x,y+22,col,2)
+ }
+ if(e.skill==='sash'){
+   const swinging=e.phase==='swing';
+   circle(e.x,e.y,178,swinging?'#ff593a50':'#ff8c3920');
+   ring(e.x,e.y,178,swinging?'#ffec9b':'#ff875f');
+   if(swinging){
+     c.save();c.translate(e.x,e.y);c.rotate((1-e.time/e.duration)*tau);
+     bazaarShape('M25 -10 Q105 -43 175 0 Q130 6 170 33 Q96 -10 25 12Z','#b93032','#ffcc7f');
+     c.restore()
+   }
+ }
+ if(e.phase==='wave'){
+   const r=waveRadius(e);
+   ring(e.x,e.y,r-10,'#ef854a');ring(e.x,e.y,r,'#fff4a3');ring(e.x,e.y,r+10,'#ffbe58')
+ }
+}
+function paintBazaarEnemy(e){
+ const boss=e.kind==='gate',stunned=e.phase==='stun';
+ c.save();c.translate(e.x,e.y);c.lineJoin='round';c.lineCap='round';
+ circle(0,5,e.r+1,'#100d1ce0',8);
+ if(e.kind==='hunter'){
+   const bright=e.phase==='warn';
+   c.translate(0,Math.sin(t*4+e.a)*2);
+   bazaarShape('M-17 1Q-33 16 -10 26L-12 17Q-2 35 16 25L9 20Q29 18 16 -4Z','#329c9c','#91ebcf');
+   circle(0,-4,18,bright?'#fcffd4':'#6de2c9',bright?28:10);
+   for(const x of [-10,10])line(x,-18,x,-1,'#27877e',2);
+   rect(-12,-23,24,6,'#215054');rect(-11,9,22,5,'#20363c');
+   line(-6,-7,-5,-3,'#151029',3);line(6,-7,5,-3,'#151029',3);
+   if(bright)ring(0,0,30,'#caffeb',1-e.time/e.duration)
+ }else if(e.kind==='shooter'){
+   bazaarShape('M-21 20L-11 0H10L19 19L-1 24Z','#973d35');
+   circle(-2,-2,14,'#211a23');
+   bazaarShape('M-29 -6L-4 -25L26 -8Q0 -2 -29 -6Z','#b57c44','#edb873');
+   for(let x=-18;x<=16;x+=8)line(-4,-21,x,-8,'#734430',1);
+   line(-9,-1,-6,0,'#ffba67',3);line(2,0,5,-1,'#ffba67',3);
+   c.strokeStyle='#ffba67';c.lineWidth=3;
+   c.stroke(new Path2D('M13 -16Q35 0 13 20'));
+   line(13,-16,7,3,'#d5b897');line(7,3,13,20,'#d5b897');
+   circle(14,3,e.time<.5?8:4,'#ff7038',14);
+   if(e.time<.5)ring(0,0,30,'#ff9965',1-e.time*2)
+ }else{
+   c.rotate(stunned?-.26:e.phase==='rush'?.18:.04*Math.sin(t*5));
+   for(const side of [-1,1]){
+     c.save();c.scale(side,1);
+     bazaarShape('M8 34L27 30L40 48Q20 58 9 45Z','#c18c49');
+     for(let k=0;k<3;k++)line(17+k*4,41,21+k*4,46,'#ffe3a3',2);
+     bazaarShape('M26 0Q54 -10 53 21L34 37L22 27Z','#25716e','#161827',3);
+     circle(45,15,10,'#c45030');
+     c.restore()
+   }
+   bazaarShape('M-28 5L-36 36Q-2 49 35 36L26 4Z','#28616c');
+   bazaarShape('M-24 12L19 38L28 34L-14 8Z','#ffdfa1');
+   bazaarShape('M-34 25Q-4 37 33 22L36 31L22 34Q42 43 54 35Q47 58 14 36L-33 34Z','#c52636','#ff9767');
+   bazaarShape('M-41 -8Q-57 -41 -19 -46Q0 -57 32 -40Q48 -36 40 -3L30 21L0 27L-35 17Z','#211828');
+   if(stunned){
+     for(let i=-2;i<=2;i++)line(i*8,-40,i*17,-62+Math.abs(i)*7,'#472642',8)
+   }else{
+     circle(0,-56,11,'#241829');rect(-10,-51,20,5,'#f1bd52')
+   }
+   bazaarShape('M-35 -24Q0 -49 35 -24L39 2L21 20L0 25L-24 18L-39 -2Z',stunned?'#49899c':'#c14a36','#f39352',3);
+   for(const side of [-1,1]){
+     c.save();c.scale(side,1);
+     bazaarShape('M6 -12Q25 -26 36 -12L24 -15L8 -5Z','#2a1820');
+     bazaarShape('M8 -2Q20 -12 29 -7Q20 5 8 -2Z','#ffe69a');
+     if(!stunned)circle(18,-4,3,'#200f20');
+     c.restore()
+   }
+   bazaarShape('M-24 6Q0 14 24 6Q2 34 -24 6Z','#2c1420');
+   for(const x of [-16,10])bazaarShape('M'+x+' 9l4 -9l3 11Z','#fff1ca',null);
+   circle(0,1,7,'#f98549');line(-3,-2,2,-3,'#ffd682',2)
+ }
+ if(e.hit>.16)ring(0,0,e.r+2,'#fff0c2');
+ c.restore()
+}
+
+
 function paintEnemy(e){
  const {x,y,r,kind}=e,color=e.phase==='stun'?blue:e.color;
  if(e.zone){
@@ -1986,6 +2229,8 @@ function paintEnemy(e){
    if(kind!=='gate')ring(z.x,z.y,z.r*(1-z.left/z.duration),color);
    if(kind==='caster')line(x,y,z.x,z.y,color+'66',2)
  }
+ if(e.bazaar)paintBazaarEnemy(e);
+ else{
  if(kind==='shooter'&&e.time<.5){ring(x,y,r+8,color,1-e.time*2);line(x,y,p.x,p.y,'#ff59724a')}
  c.save();c.translate(x,y);
  const angle=Math.atan2(p.y-y,p.x-x);
@@ -2013,6 +2258,7 @@ function paintEnemy(e){
    line(x-32,y,x,y+18,color,3);line(x,y+18,x+32,y,color,3)
  }
  circle(x+Math.cos(angle)*6,y+Math.sin(angle)*6,kind==='gate'?14:8,color,15);circle(x+Math.cos(angle)*6,y+Math.sin(angle)*6,4,'white');
+ }
  if(e.paralyzed>0||e.bleed)label((e.paralyzed>0?'마비 ':'')+(e.bleed?'출혈':''),x,y+r+26,e.paralyzed>0?blue:red,16);
  if(kind!=='gate'){rect(x-r,y-r-20,r*2,4,'#503042');rect(x-r,y-r-20,r*2*Math.max(0,e.hp/e.max),4,color)}
 }
@@ -2053,6 +2299,7 @@ function draw(){
  for(let i=30;i<=690;i+=44){line(i,30,i,690,'#adcfe00c');line(30,i,690,i,'#adcfe00c')}
  for(let i=52;i<680;i+=44)for(let j=52;j<680;j+=44)rect(i,j,2,2,'#b9dde520');
  c.globalAlpha=dim?.045:combat?.06:.14;c.drawImage(inlay,0,0);c.globalAlpha=1;
+ if(inBazaar()&&!dim&&!preview)paintBazaar();
  for(let i=0;i<4;i++){
  c.save();c.translate(360,360);c.rotate(i*Math.PI/2);c.translate(-360,-360);
  let j=room+D[i],open=!weaponLesson&&rooms[room].includes(j),warn=open&&danger(j);
@@ -2087,20 +2334,28 @@ function draw(){
  }
  if(a){
    ring(360,360,55+3*Math.sin(t*4),gold);ring(360,360,65,gold+'55');
-   label('출구',360,367,gold,24);label(floor===lastFloor?'마지막 출구 · 클릭하여 탈출':(floor+1)+'층으로 이동  ·  +'+grantDays(floor+1)+'일',360,458,gold,20)
+   if(inBazaar())label('“장부는 두고 가. 사람부터 세어야지.”',360,253,'#f1d7ad',19);
+   label(inBazaar()?'첫 종':'출구',360,367,gold,24);label(inBazaar()?'범종을 울려 2층으로 이동':floor===lastFloor?'마지막 출구 · 클릭하여 탈출':(floor+1)+'층으로 이동  ·  +'+grantDays(floor+1)+'일',360,458,gold,20)
 
  }
  if(combat){
+ for(const e of enemies)if(e.bazaar)paintBazaarDanger(e);
  for(let e of enemies)paintEnemy(e);
- for(let b of shots){circle(b.x,b.y,9,red,16);circle(b.x,b.y,5,'#ffe1ba')}
+ for(let b of shots){if(b.ember)line(b.x-b.dx*.105,b.y-b.dy*.105,b.x,b.y,'#ff723766',7);circle(b.x,b.y,9,b.ember?'#ff7328':red,16);circle(b.x,b.y,5,'#ffe1ba')}
  for(let f of fx){c.globalAlpha=Math.min(1,5*f.time);if(f.r)ring(f.x,f.y,f.r*(1-f.time*4),f.color);else line(f.x,f.y,f.u,f.v,f.color||blue,6)}c.globalAlpha=1;
  if(isBoss){
-   const e=enemies[0];label('수문장  ·  '+e.stage+'페이즈   /   '+fmt(Math.max(0,e.hp))+' · '+e.max,360,66,gold,18);
+   c.save();
+   if(inBazaar()){
+     if(enemies[0].y<215)c.translate(0,475);
+     rect(174,42,372,84,'#100e17bf')
+   }
+   const e=enemies[0];label((e.bazaar?'장돌뱅이 도깨비':'수문장')+'  ·  '+e.stage+'페이즈   /   '+fmt(Math.max(0,e.hp))+' · '+e.max,360,66,gold,18);
    rect(185,80,350,6,'#53332b');rect(185,80,350*Math.max(0,e.hp/e.max),6,gold);
    rect(185,93,350,6,'#173442');rect(185,93,350*e.guard/e.guardMax,6,blue);
    label(e.phase==='stun'?'스턴  ·  피해 4배  ·  회복 '+Math.floor(100*e.guard/e.guardMax)+'%':'스턴  '+fmt(e.guard)+' / '+e.guardMax,360,119,blue,15);
+   c.restore();
    if(e.phase==='stun'){
-     rect(e.x-46,e.y-107,92,27,'#072639');label('스 턴',e.x,e.y-87,blue,18)
+     const tagY=e.y<224?e.y+92:e.y-87;rect(e.x-46,tagY-20,92,27,'#072639');label('스 턴',e.x,tagY,blue,18)
    }
    if(e.phase==='warn'){
      const start=-Math.PI/2,angle=start+tau*(1-e.time/e.duration);
@@ -2113,8 +2368,9 @@ function draw(){
      circle(e.x+90*Math.cos(angle),e.y+90*Math.sin(angle),5,'#fff4db',10);
      c.restore()
    }
- }else label((mission?'파동 미션':practice?'전투 연습':'일반 전투')+'   /   '+enemies.length+' 마리',360,74,'#ff9aab',19);
+ }else label((mission?'파동 미션':inBazaar()?'파장 뒤의 장터':practice?'전투 연습':'일반 전투')+'   /   '+enemies.length+' 마리',360,74,'#ff9aab',19);
  if(activeWeapon()){
+   if(inBazaar())rect(121,631,478,31,'#130f1cce');
    const w=activeWeapon(),state=techniqueState(),a=state.aim;
    label(w.name+(runProfile.unlocked?'    /    좌클릭 · 파동':'    /    파동 잠금')+'    /    우클릭 · '+w.skill+(charge===3?' 준비':' '+Math.ceil(3-charge)+'초'),360,652,w.color,16);
    if(a&&a.hp>0&&w.kind==='bow')ring(a.x,a.y,a.r+12,w.color,state.aimTime/.34);
@@ -2164,14 +2420,14 @@ function draw(){
  $('dimensions').textContent='미로  '+n+' × '+n;
  $('zcount').textContent=preview?'도주 예시':'안전  '+[...zones].filter(i=>seen.has(i)).length+' / '+zones.size;
  $('pack').textContent=preview?'두 칸 앞':mission?'스윕 전용':practice?'연습 중':'일반전 '+(combat&&!isBoss?enemies.length:balance(floor).count)+'마리';
- $('floor').textContent=weaponLesson?'무기 연습 · 2층 기준':apex?'100층':floor+'층 / 10층';
+ $('floor').textContent=inBazaar()?'1층 · 장터':weaponLesson?'무기 연습 · 2층 기준':apex?'100층':floor+'층 / 10층';
  $('progress').textContent=mission?'미션 '+Math.ceil(missionTime)+'초':practice?'연습 중':cleared?'출구 개방':isBoss?'보스 전투':'수문장 탐색';
  const zoneHtml=[...zones].map(z=>{
    const moves=zoneMoves.get(z),ready=moves===10;
    return '<span class="'+(ready?'ready ':'')+(!preview&&room===z?'here':'')+'">'+zoneName(z)+' '+(ready?'준비':moves+'/10')+'</span>'
  }).join('');
  if($('zonesUI').innerHTML!==zoneHtml)$('zonesUI').innerHTML=zoneHtml;
- const stats=apex?peakStats:enemyStats(weaponLesson?lessonRank:floor,eclipse&&!practice,isBoss);
+ const stats=apex?peakStats:enemyStats(weaponLesson?(inBazaar()?1:lessonRank):floor,eclipse&&!practice,isBoss);
  $('armor').textContent='방어 '+fmt(armor());
  $('enemyStats').textContent='적 공격 '+stats.attack+' · 방어 '+stats.defense+'%';
  $('health').value=hpPercent();
@@ -2202,7 +2458,7 @@ function draw(){
  }
  $('demo').hidden=$('test').hidden=!!weaponLesson;
  $('demo').disabled=$('test').disabled=eclipse||mode!=='walk'||paused;$('test').style.opacity=$('test').disabled?.4:1;
- let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','보상을 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'처음부터에서 다시 도전할 수 있습니다.',blue]:combat?isBoss?gateCue(enemies[0]):[practice?'전투 연습':'일반 전투','붉은 사수는 탄환, 주황 추격자는 근접 공격, 보라 술사는 지연 폭발을 사용합니다.',red]:a?['수문장 처치',floor===lastFloor?'출구를 클릭하면 10층에서 탈출합니다.':'남은 시간에 '+grantDays(floor+1)+'일을 더하고 다음 층에서 체력을 회복합니다.',gold]:relocated?['재배치 완료','체력을 모두 회복하고 검은 방을 통로 세 칸 이상 떨어진 곳으로 옮겼습니다.',green]:dim&&safe(room)&&rooms[room].length===1?['퇴로 차단','이곳에서 기다리면 검은 방이 물러납니다.',green]:dim?['바로 옆에 있습니다',eclipse?'검은 방에 들어가면 전투 사망합니다.':'검은 방에 들어가면 전리품과 함께 마을로 귀환합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:safe(room)?['세이프 존',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'')+(eclipse?'시간이 만료되면 안전하게 귀환합니다.':'마을로 귀환하거나 현재 위치에서 저장 후 종료할 수 있습니다.'),green]:['미로 탐색',eclipse?'보스를 쓰러뜨린 뒤 출구에서 귀환할 수 있습니다.':'어두운 보스 문을 찾으세요. 녹색 문 안의 세이프 존에서 마을로 돌아갈 수 있습니다.',blue];
+ let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','보상을 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'처음부터에서 다시 도전할 수 있습니다.',blue]:combat?isBoss?gateCue(enemies[0]):inBazaar()?['장터 전투','등불 망령은 민트색 과녁으로 돌진합니다. 재 사수의 주황색 잿불도 피하세요.',gold]:[practice?'전투 연습':'일반 전투','붉은 사수는 탄환, 주황 추격자는 근접 공격, 보라 술사는 지연 폭발을 사용합니다.',red]:a?['수문장 처치',floor===lastFloor?'출구를 클릭하면 10층에서 탈출합니다.':'남은 시간에 '+grantDays(floor+1)+'일을 더하고 다음 층에서 체력을 회복합니다.',gold]:relocated?['재배치 완료','체력을 모두 회복하고 검은 방을 통로 세 칸 이상 떨어진 곳으로 옮겼습니다.',green]:dim&&safe(room)&&rooms[room].length===1?['퇴로 차단','이곳에서 기다리면 검은 방이 물러납니다.',green]:dim?['바로 옆에 있습니다',eclipse?'검은 방에 들어가면 전투 사망합니다.':'검은 방에 들어가면 전리품과 함께 마을로 귀환합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:safe(room)?['세이프 존',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'')+(eclipse?'시간이 만료되면 안전하게 귀환합니다.':'마을로 귀환하거나 현재 위치에서 저장 후 종료할 수 있습니다.'),green]:['미로 탐색',eclipse?'보스를 쓰러뜨린 뒤 출구에서 귀환할 수 있습니다.':'어두운 보스 문을 찾으세요. 녹색 문 안의 세이프 존에서 마을로 돌아갈 수 있습니다.',blue];
  $('status').textContent=title;$('status').style.color=col;$('help').textContent=desc;
 }
 let last=performance.now();
