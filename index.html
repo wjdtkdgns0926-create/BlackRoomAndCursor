@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>검은 방과 커서 · 잔광 0.59</title>
+<title>검은 방과 커서 · 잔광 0.60</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -782,7 +782,7 @@ body:has(#home.settled[open]){overflow:hidden}
  #panel .lessonControls{gap:4px}
 }
 </style>
-<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.59</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.60</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=eclipseRules hidden>일식 · 검은 방 진입과 안전 지대 밖 시간 초과는 사망입니다. 보스를 쓰러뜨린 출구에서 귀환하거나 안전 지대에서 시간이 끝날 때까지 기다리세요.</div><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>미로 지도</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=lessonMenu hidden>무기·상대 선택</button><button id=lessonFire hidden>스킬</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -1352,7 +1352,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.59</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.60</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -1424,13 +1424,28 @@ const weaponLessons=[
  {kind:'blade',family:'도',name:'순찰검',skill:'되베기',color:'#ffad80',basic:'커서로 적을 짧고 빠르게 가로질러 벱니다.',special:'마지막으로 벤 적을 다시 베고 출혈을 겁니다.'},
  {kind:'spear',family:'창',name:'대나무창',skill:'관통 찌르기',color:'#a0ecc1',basic:'커서를 직선으로 밀면 끝에서 찌릅니다. 창끝에 맞히면 더 강합니다.',special:'마지막으로 커서를 움직인 방향으로 길게 찔러 여러 적을 맞힙니다.'},
  {kind:'bow',family:'활',name:'버들활',skill:'매화살',color:'#ffe288',basic:'적 주변의 조준 범위에 커서를 잠깐 두면 자동으로 화살을 쏩니다.',special:'조준 중인 적을 향해 화살 세 발을 부채꼴로 쏩니다.'},
- {kind:'staff',family:'봉',name:'물푸레봉',skill:'돌려치기',color:'#d5baff',basic:'넓게 휘둘러 여러 적을 때립니다. 수문장에게는 기본 공격의 체력 피해가 25% 증가합니다.',special:'주변의 일반 적을 밀어냅니다. 수문장에게는 스턴 게이지 피해가 50% 증가합니다.'},
+ {kind:'staff',reach:40,family:'봉',name:'물푸레봉',skill:'돌려치기',color:'#d5baff',basic:'넓게 휘둘러 여러 적을 때립니다. 수문장에게는 기본 공격의 체력 피해가 25% 증가합니다.',special:'주변의 일반 적을 밀어냅니다. 수문장에게는 스턴 게이지 피해가 50% 증가합니다.'},
  {kind:'mace',family:'철퇴',name:'돌머리 철퇴',skill:'울림 내려치기',color:'#9ddcff',basic:'커서로 적을 무겁게 내리칩니다. 타격 간격이 길고 스턴 피해가 큽니다.',special:'커서 가까이에 충격을 일으켜 수문장의 스턴 게이지를 크게 깎습니다.'}
 ];
-const lessonWeapon=()=>weaponLessons[lessonWeaponIndex];
+
 // Existing crafted swords use save IDs 2 and 3.
 const starterIds=[1,4,5,6,7];
 const marketStaff={...weaponLessons[3],name:'장터 장봉',color:'#f8c36e',reach:54};
+// Keep crafted weapons out of character creation and the starter shop.
+const practiceStyles=[...weaponLessons,marketStaff];
+const lessonWeapon=()=>practiceStyles[lessonWeaponIndex];
+function lessonDescription(w){
+ if(w.kind!=='staff')return w.basic;
+ return (w===marketStaff?'물푸레봉보다 스윕·클릭 약 8.3% 증가':'기준 공격력')+' · 좌우 판정 '+w.reach+' · 수문장 기본 타격 체력 피해 +25%';
+}
+function staffRematch(){
+ if(lessonWeapon().kind!=='staff')return [];
+ const other=lessonWeapon()===marketStaff?weaponLessons[3]:marketStaff;
+ return [[other.name+'으로 같은 전투',()=>{
+   lessonWeaponIndex=practiceStyles.indexOf(other);
+   startWeaponLesson(lessonBoss,weaponLesson.market)
+ }]]
+}
 let firstChoice=0;
 const dungeonTechnique={};
 function activeWeapon(){
@@ -1494,7 +1509,7 @@ function showWeaponChoices(){
  modal('무기 전투 연습','장터 1층 · 비교 연습 2층　/　우클릭 기술 3초 충전',[]);
  const choices=document.createElement('div');
  choices.className='lessonChoices';choices.setAttribute('role','group');choices.setAttribute('aria-label','연습 무기');
- weaponLessons.forEach((item,index)=>{
+ practiceStyles.forEach((item,index)=>{
    const b=document.createElement('button');
    b.textContent=item.family+' · '+item.name;
    b.setAttribute('aria-pressed',String(index===lessonWeaponIndex));
@@ -1504,7 +1519,7 @@ function showWeaponChoices(){
  panel.append(choices);
  const descriptions=document.createElement('p');
  descriptions.className='lessonDescription';
- descriptions.textContent=w.basic+' 우클릭 '+w.skill+' · '+w.special;
+ descriptions.textContent=lessonDescription(w)+' · 우클릭 '+w.skill+' · '+w.special;
  panel.append(descriptions,lessonFriendPicker());
  const controls=document.createElement('div');controls.className='lessonControls';
  for(const [name,action] of [
@@ -1525,11 +1540,14 @@ function startWeaponLesson(boss,market=false){
  weaponLesson.market=market;
  lessonBoss=boss;
  practice=true;paused=false;isBoss=boss;t=0;
- base={...defaults};runSeed={...base};entryMax=base.max;caps=limits(market?1:lessonRank,runSeed);
+ // Normalize to the starter staff so the five original drills stay unchanged.
+ const ratio=lessonWeapon()===marketStaff?gearPower('weapon',marketStaffId,0)/gearPower('weapon',starterIds[3],0):1;
+ base={...defaults,sweep:defaults.sweep*ratio,pulse:defaults.pulse*ratio};
+ runSeed={...base};entryMax=base.max;caps=limits(market?1:lessonRank,runSeed);
  runProfile={...noBonuses(),friend:lessonFriend};skills=[0,0,0,0,0];hp=maxHP();logLeft=0;healTime=0;
 
  targetsReset();panel.innerHTML='';
- beginFight();reanchor=true;
+ target=null;beginFight();reanchor=true;
  last=performance.now();
  draw()
 }
@@ -1538,6 +1556,7 @@ function finishWeaponLesson(won){
  const encounter=inBazaar()?(lessonBoss?'장돌뱅이 도깨비':'장터'):(lessonBoss?'수문장':'일반 전투');
  modal(won?encounter+' 승리':encounter+' 연습 종료',lessonWeapon().name+' · '+friends[runProfile.friend][0]+'<br>'+weaponLesson.elapsed.toFixed(1)+'초 · 남은 생명 '+percent(),[
   ['같은 전투 다시 하기',()=>startWeaponLesson(lessonBoss,weaponLesson.market)],
+  ...staffRematch(),
   ['무기·상대 선택',showWeaponChoices],
   [weaponLesson.fromTown?'마을로':'미로로 돌아가기',leaveWeaponLesson]
  ]);
@@ -1563,7 +1582,7 @@ function aimedEnemy(range){
  return nearest
 }
 function lessonStrike(e,damage,guardMultiplier=1,hpMultiplier=1){
- const power=weaponLesson?1:sweep()*(boost>0?1.25:1);
+ const power=weaponLesson?base.sweep:sweep()*(boost>0?1.25:1);
  hit(e,damage*power,guardMultiplier,hpMultiplier);
  techniqueState().lastHit=e
 }
@@ -1593,7 +1612,7 @@ function moveLesson(q){
  }
  lessonTrail(from,to,.13,w===marketStaff);
  for(const e of enemies){
-   const reach=w.kind==='staff'?(w.reach??40):w.kind==='mace'?7:13;
+   const reach=w.kind==='staff'?w.reach:w.kind==='mace'?7:13;
    if(e.hp<=0||e.hit>0||segmentDistance(e,from,to)>e.r+reach)continue;
    if(w.kind==='mace'){
      lessonStrike(e,2.25,1.9);
@@ -2473,7 +2492,7 @@ function draw(){
    $('lessonFire').textContent=activeWeapon().skill;
  }
  if(weaponLesson){
-   $('loadout').textContent=lessonWeapon().basic+' '+(logLeft>0?logLine:'');
+   $('loadout').textContent=lessonWeapon().name+' · '+lessonDescription(lessonWeapon())+' '+(logLeft>0?logLine:'');
    $('perks').textContent=friends[runProfile.friend][0]+' · 우클릭 '+lessonWeapon().skill+' · '+lessonWeapon().special;
    $('bag').textContent='연습 · 보상 없음';
    $('suspend').disabled=$('jump').disabled=$('reset').disabled=true;
