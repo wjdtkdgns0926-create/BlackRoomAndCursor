@@ -1959,7 +1959,7 @@ function advanceShot(b,dt){
  if(inv<=0&&Math.hypot(b.x-p.x,b.y-p.y)<21){hurt(b.attack,true);return false}
  return b.x>28&&b.x<692&&b.y>28&&b.y<692
 }
-const mineHearth={x:360,y:148,r:62};
+const mineHearth={x:360,y:190,r:62};
 const mineOre=[{x:138,y:231},{x:573,y:262},{x:197,y:574},{x:576,y:552}];
 function inMine(){
  return weaponLesson?weaponLesson.lessonFloor===3:floor===3&&!mission&&!apex
