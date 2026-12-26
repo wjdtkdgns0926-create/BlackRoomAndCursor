@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>검은 방과 커서 · 잔광 0.62</title>
+<title>검은 방과 커서 · 잔광 0.63</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 40%,#142129,#080c10 65%);color:#ebf5f8;font:14px "Malgun Gothic",sans-serif;min-height:100vh;display:grid;place-items:center;--cyan:#78efff;--red:#ff6575}
 main{width:min(96vw,calc(100vh - 136px + 294px),990px);min-width:min(96vw,804px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:16px 0}h1{font:900 24px Arial;letter-spacing:2px;margin:0}small,label,footer{color:#90a5ad;font:12px monospace;letter-spacing:1px}b{color:var(--cyan)}button{background:#142128;color:#c5d8de;border:1px solid #32454d;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}button:hover,.primary{background:var(--cyan);color:#071318;border-color:var(--cyan)}article{display:grid;grid-template-columns:1fr 278px;gap:16px}section,aside{border:1px solid #32424b;position:relative;background:#0d141a}section{align-self:center}canvas{display:block;width:100%;touch-action:none}aside{display:flex;flex-direction:column;padding:18px;gap:13px}#map{width:min(100%,31vh);max-width:224px;margin:auto}#status{font-size:18px;font-weight:bold}hr{border:0;border-top:1px solid #26353e;width:100%;margin:0}p{line-height:1.75;color:#b3c3cb;margin:0;word-break:keep-all}#help{font-size:13px;min-height:68px}#life{letter-spacing:3px;font-size:18px}footer{margin:14px 0}#panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#040a10cd;padding:22px}#panel:empty{display:none}h2{font-size:30px;margin:12px 0}#panel button{margin-top:10px;font-size:15px;padding:13px}#panel p{margin:0 auto 12px;max-width:340px}#panel button small{display:block;margin-top:5px;letter-spacing:0;color:inherit}#test{margin-top:auto} 
@@ -782,7 +782,7 @@ body:has(#home.settled[open]){overflow:hidden}
  #panel .lessonControls{gap:4px}
 }
 </style>
-<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.62</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
+<main><header><h1>검은 방과 커서 <b>잔광</b></h1><small>시제품 &nbsp; 0.63</small><div class=controls><select id=level aria-label="시작 층 선택"></select><button id=jump title="선택한 층에서 시작할 능력치 지정">층별 테스트</button><button id=sound>소리 켜기</button> <button id=freeze>일시정지</button> <button id=placeGate hidden></button><button id=suspend title="세이프 존에서만 저장할 수 있습니다">저장 후 종료</button><button id=reset>마을</button></div></header>
 <article><section><canvas id=game width=720 height=720></canvas><div id=panel></div></section>
 <aside><div id=eclipseRules hidden>일식 · 검은 방 진입과 안전 지대 밖 시간 초과는 사망입니다. 보스를 쓰러뜨린 출구에서 귀환하거나 안전 지대에서 시간이 끝날 때까지 기다리세요.</div><div id=runInfo><span id=who></span><span id=bag></span><div id=clocks title="스윕은 커서 이동 · 우클릭은 3초마다 가장 가까운 적 사격 · 좌클릭은 수련장 해금 후 사용<br>게임 1일은 현실 1분입니다"><span id=gameTime></span><b id=timeLeft></b></div></div><div class=row><b id=floor></b><label id=progress></label></div><div class=row><label id=vital>HP</label><b id=life></b></div><progress id=health aria-label="현재 생명력" max=100 value=100></progress><div class="row census"><span id=armor></span><span id=enemyStats></span></div><hr><div class=row><label id=dimensions>미로 지도</label><b id=count></b></div><canvas id=map width=420 height=420></canvas><div class="row census"><span id=zcount></span><span id=pack></span></div>
 <div id=localLoot hidden style="font-size:12px;color:#eaca90;text-align:center"></div><div class=row><span id=status></span><label id=step></label></div><p id=help></p><div class=row id=zonesUI aria-label="세이프 존별 재배치 준비"></div><hr><div id=loadout></div><div id=partner><div id=face></div><div id=perks></div></div><div class=row style="margin-top:auto"><button id=test>전투 연습</button><button id=lessonMenu hidden>무기·상대 선택</button><button id=lessonFire hidden>스킬</button><button id=demo>도주 연출 보기</button></div></aside></article>
@@ -1352,7 +1352,7 @@ function walk(dt){
  if(rooms[room].some(danger)&&t>warning){beep(100,.45,50);warning=t+1}
 }
 function modal(title,desc,opts){
- panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.62</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
+ panel.classList.remove('rewards');panel.innerHTML='<label>검은 방과 커서　 /　 잔광 0.63</label><h2>'+title+'</h2><p>'+desc+'</p>';opts.forEach(([s,f],i)=>{let b=document.createElement('button');b.innerHTML=s;if(!i)b.className='primary';b.onclick=()=>{panel.classList.remove('rewards');panel.innerHTML='';f()};panel.append(b)})
 }
 function startMission(){
  if(!hero||hero.level<2||hero.unlocked)return;
@@ -1410,10 +1410,10 @@ function trial(){
    resumeMaze=()=>{[hp,skills,p,escaped,hover,healTime]=state;practice=isBoss=false;mode='walk';targetsReset();inv=0}
  }
  practice=true;mode='ready';hp=maxHP();isBoss=false;targetsReset();
- modal('전투 연습',inBazaar()?'등불 망령의 돌진과 재 사수의 잿불을 피하세요. 현재 장비와 능력치로 연습합니다.':inLoom()?'펼쳐지는 실과 되돌아오는 북을 피하세요. 현재 장비와 능력치로 연습합니다.':inMine()?'곡괭이 정면을 피하고 광석에서 흩날리는 철가루를 조심하세요.':'붉은 사수의 탄환, 주황색 추격자의 근접 공격, 보라색 술사의 폭발 지대를 피하세요. 현재 능력치와 최대 HP로 연습하며, 종료하면 원래 HP로 돌아갑니다.',[
- [inBazaar()?'등불 망령과 재 사수':inLoom()?'실 잣는 그림자와 북도깨비':inMine()?'갱도지기와 쇳밥벌레':'일반 몬스터 3종',beginFight],[inBazaar()?'장돌뱅이 도깨비':inLoom()?'흰실 길쌈귀':inMine()?'쇠먹는 불가사리':'보스 · 수문장',()=>{isBoss=true;beginFight()}],['미로로 돌아가기',resumeMaze]])
+ modal('전투 연습',inBazaar()?'등불 망령의 돌진과 재 사수의 잿불을 피하세요. 현재 장비와 능력치로 연습합니다.':inLoom()?'펼쳐지는 실과 되돌아오는 북을 피하세요. 현재 장비와 능력치로 연습합니다.':inMine()?'곡괭이 정면을 피하고 광석에서 흩날리는 철가루를 조심하세요.':inFoundry()?'주물 인형의 충격 고리와 풀무 도깨비의 불티를 피하세요.':'붉은 사수의 탄환, 주황색 추격자의 근접 공격, 보라색 술사의 폭발 지대를 피하세요. 현재 능력치와 최대 HP로 연습하며, 종료하면 원래 HP로 돌아갑니다.',[
+ [inBazaar()?'등불 망령과 재 사수':inLoom()?'실 잣는 그림자와 북도깨비':inMine()?'갱도지기와 쇳밥벌레':inFoundry()?'주물 인형과 풀무 도깨비':'일반 몬스터 3종',beginFight],[inBazaar()?'장돌뱅이 도깨비':inLoom()?'흰실 길쌈귀':inMine()?'쇠먹는 불가사리':inFoundry()?'귀먹은 종장이':'보스 · 수문장',()=>{isBoss=true;beginFight()}],['미로로 돌아가기',resumeMaze]])
 }
-function targetsReset(){shots=[];enemies=[];fx=[];target=null}
+function targetsReset(){foundryRings=[];shots=[];enemies=[];fx=[];target=null}
 
 let weaponLesson=null;
 let lessonWeaponIndex=0;
@@ -1433,6 +1433,8 @@ const starterIds=[1,4,5,6,7];
 const marketStaff={...weaponLessons[3],name:'장터 장봉',color:'#f8c36e',reach:54};
 const mineSpear={...weaponLessons[1],name:'갱도 장창',color:'#fa9e85',tipDefensePierce:.25,
  basic:'창끝으로 맞힌 기본 공격은 적 방어율의 25%를 무시합니다.'};
+const foundryMace={...weaponLessons[4],name:'청동종 철퇴',color:'#eab65f',basicGateGuardMultiplier:1.3,
+ basic:'기본 타격이 수문장의 스턴 게이지를 30% 더 깎습니다.'};
 // Keep crafted weapons out of character creation and the starter shop.
 const practiceStyles=[...weaponLessons,marketStaff];
 const lessonWeapon=()=>practiceStyles[lessonWeaponIndex];
@@ -1471,11 +1473,11 @@ function openWeaponLesson(){
 }
 function rememberLessonState(){
  const saved={hp,skills,p,escaped,hover,healTime,base,runSeed,entryMax,caps,runProfile,
-   practice,isBoss,mode,target,enemies,shots,fx,inv,cd,charge,paused,t,boost,allyTime,barrier,quiltHits,
+   practice,isBoss,mode,target,enemies,shots,foundryRings,fx,inv,cd,charge,paused,t,boost,allyTime,barrier,quiltHits,
    reanchor,resumeShield,logLine,logLeft};
  return ()=>{
    ({hp,skills,p,escaped,hover,healTime,base,runSeed,entryMax,caps,runProfile,
-     practice,isBoss,mode,target,enemies,shots,fx,inv,cd,charge,paused,t,boost,allyTime,barrier,quiltHits,
+     practice,isBoss,mode,target,enemies,shots,foundryRings,fx,inv,cd,charge,paused,t,boost,allyTime,barrier,quiltHits,
      reanchor,resumeShield,logLine,logLeft}=saved)
  }
 }
@@ -1508,7 +1510,7 @@ function showWeaponChoices(){
  paused=false;practice=true;mode='ready';isBoss=false;targetsReset();
  $('lessonMenu').hidden=$('lessonFire').hidden=true;
  const w=lessonWeapon();
- modal('무기 전투 연습','1~3층 전투 선택　/　우클릭 기술 3초 충전',[]);
+ modal('무기 전투 연습','1~4층 전투 선택　/　우클릭 기술 3초 충전',[]);
  const choices=document.createElement('div');
  choices.className='lessonChoices';choices.setAttribute('role','group');choices.setAttribute('aria-label','연습 무기');
  practiceStyles.forEach((item,index)=>{
@@ -1531,6 +1533,8 @@ function showWeaponChoices(){
   ['2층 수문장 · 흰실 길쌈귀',()=>startWeaponLesson(true)],
   ['3층 붉은 갱도 · 갱도지기와 쇳밥벌레',()=>startWeaponLesson(false,3)],
   ['3층 수문장 · 쇠먹는 불가사리',()=>startWeaponLesson(true,3)],
+  ['4층 주조장 · 주물 인형과 풀무 도깨비',()=>startWeaponLesson(false,4)],
+  ['4층 수문장 · 귀먹은 종장이',()=>startWeaponLesson(true,4)],
   ...(!weaponLesson.fromTown?[['현재 능력치로 연습',()=>{leaveWeaponLesson();trial()}]]:[]),
   [weaponLesson.fromTown?'마을로':'미로로 돌아가기',leaveWeaponLesson]
  ]){
@@ -1557,7 +1561,7 @@ function startWeaponLesson(boss,lessonFloor=2){
 }
 function finishWeaponLesson(won){
  mode='end';
- const encounter=inBazaar()?(lessonBoss?'장돌뱅이 도깨비':'장터'):inLoom()?(lessonBoss?'흰실 길쌈귀':'베틀 골목'):(lessonBoss?'쇠먹는 불가사리':'붉은 갱도');
+ const encounter=inBazaar()?(lessonBoss?'장돌뱅이 도깨비':'장터'):inLoom()?(lessonBoss?'흰실 길쌈귀':'베틀 골목'):inMine()?(lessonBoss?'쇠먹는 불가사리':'붉은 갱도'):(lessonBoss?'귀먹은 종장이':'금이 간 종 주조장');
  modal(won?encounter+' 승리':encounter+' 연습 종료',lessonWeapon().name+' · '+friends[runProfile.friend][0]+'<br>'+weaponLesson.elapsed.toFixed(1)+'초 · 남은 생명 '+percent(),[
   ['같은 전투 다시 하기',()=>startWeaponLesson(lessonBoss,weaponLesson.lessonFloor)],
   ...staffRematch(),
@@ -1621,7 +1625,8 @@ function moveLesson(q){
    const reach=w.kind==='staff'?w.reach:w.kind==='mace'?7:13;
    if(e.hp<=0||e.hit>0||segmentDistance(e,from,to)>e.r+reach)continue;
    if(w.kind==='mace'){
-     lessonStrike(e,2.25,1.9);
+     const guardMultiplier=1.9*(e.kind==='gate'?(w.basicGateGuardMultiplier??1):1);
+     lessonStrike(e,2.25,guardMultiplier);
      e.hit=.66;techniqueState().recovery=.66;
      fx.push({...p,r:64,time:.21,color:w.color});break
    }
@@ -1736,13 +1741,13 @@ function enemyStats(f,special,boss=false){
  return {...stats,attack:stats.attack*2,hpScale:stats.hpScale*2}
 }
 function nextWave(){
- shots=[];fx=[];inv=1.2;
- const lineup=isBoss?['gate']:(inLoom()||inMine())?['hunter','shooter','hunter']:practice?(inBazaar()?['hunter','shooter','hunter']:['shooter','hunter','caster']):rollPack(floor);
+ shots=[];foundryRings=[];fx=[];inv=1.2;
+ const lineup=isBoss?['gate']:(inLoom()||inMine()||inFoundry())?['hunter','shooter','hunter']:practice?(inBazaar()?['hunter','shooter','hunter']:['shooter','hunter','caster']):rollPack(floor);
  enemies=lineup.map((kind,i)=>{
    const {hp:raw,r,color}=types[kind],a=i*tau/lineup.length+.4;
    const stats=apex?peakStats:enemyStats(weaponLesson?.lessonFloor??floor,eclipse&&!practice,isBoss);
    const max=fmt(raw*stats.hpScale);
-   return {kind,color:inBazaar()&&kind==='hunter'?'#91eee1':color,bazaar:inBazaar(),loom:inLoom(),mine:inMine(),x:isBoss?360:360+222*Math.cos(a),y:isBoss?280:360+222*Math.sin(a),
+   return {kind,color:inBazaar()&&kind==='hunter'?'#91eee1':color,bazaar:inBazaar(),loom:inLoom(),mine:inMine(),foundry:inFoundry(),x:isBoss?360:360+222*Math.cos(a),y:isBoss?280:360+222*Math.sin(a),
    hp:max,max,attack:stats.attack,defense:stats.defense,r,time:1.15+i*.3,a,hit:0,pattern:0,zone:null}
  });if(isBoss){
    const e=enemies[0];e.guard=e.guardMax=fmt(e.max*.55);e.travel=0;
@@ -1771,7 +1776,7 @@ function reward(){
  wins++;
  if(!testing){if(isBoss)crystals++;localDrops(isBoss);loot+=isBoss?3:1;if(isBoss||Math.random()<.35)oreLoot++;gainExperience(isBoss?3:1)}
  if(isBoss){
-   const key=inBazaar()?'sashPattern':inLoom()?'warpPattern':inMine()?'minePattern':null;
+   const key=inBazaar()?'sashPattern':inLoom()?'warpPattern':inMine()?'minePattern':inFoundry()?'foundryPattern':null;
    if(!testing&&key&&!patternRegistered(key)&&!carryingPatterns.includes(key)){
      carryingPatterns.push(key);
      announce(equipmentPatterns[key].name+' 획득 · 귀환 시 마을 등록')
@@ -1820,6 +1825,7 @@ function hit(e,d,guardMultiplier=1,hpMultiplier=1,defensePierce=0){
    if(!e.guard){
      e.phase='stun';e.paralyzed=e.bleed=e.tick=0;e.bleedSource=null;e.time=stunSeconds;e.zone=null;e.landing=null;e.threads=null;
      if(e.mine){e.iron=null;e.origin=null;e.heat=0;e.crossedHearth=false}
+     if(e.foundry){foundryRings=[];e.foundryGap=null}
      shots=[];
      fx.push({x:e.x,y:e.y,r:115,time:.21,color:blue});
      beep(980,.32,180);return
@@ -1972,7 +1978,7 @@ function mineCue(e){
  if(e.skill==='splinters')return ['등껍질 파편','등이 달아오르면 파편을 부채꼴로 쏩니다. 옆으로 피하세요.',gold];
  return ['돌진 준비','빛나는 화구 너머에 커서를 두고, 돌진 경로가 고정되면 옆으로 피하세요.',gold]
 }
-function stepMineEnemy(e,a,speed,dt){
+function stepEnemyPosition(e,a,speed,dt){
  e.x=clamp(e.x+Math.cos(a)*speed*dt);
  e.y=clamp(e.y+Math.sin(a)*speed*dt)
 }
@@ -1988,7 +1994,7 @@ function workMineGuard(e,a,d,dt){
  }
  if(e.phase==='workRest'&&e.time>1e-9)return;
  e.phase='pursuit';e.face=a;
- if(d>118)stepMineEnemy(e,a,88,dt);
+ if(d>118)stepEnemyPosition(e,a,88,dt);
  if(e.time<=1e-9&&d<=148){
    e.phase='windup';e.time=e.duration=.92;
    e.strike={x:clamp(e.x+84*Math.cos(a)),y:clamp(e.y+84*Math.sin(a)),r:64};
@@ -2015,7 +2021,7 @@ function workIronBug(e,dt){
  const distance=Math.hypot(e.x-e.ore.x,e.y-e.ore.y);
  if(distance>19){
    const a=Math.atan2(e.ore.y-e.y,e.ore.x-e.x);
-   stepMineEnemy(e,a,124,dt);
+   stepEnemyPosition(e,a,124,dt);
    return
  }
  e.phase='grind';e.time=e.duration=.76;
@@ -2081,7 +2087,7 @@ function updateMine(e,dt,a,d){
    beep(188,.22,69);
    return
  }
- if(e.skill==='splinters')stepMineEnemy(e,a+Math.PI*.56,66,dt);
+ if(e.skill==='splinters')stepEnemyPosition(e,a+Math.PI*.56,66,dt);
  if(e.time>1e-9)return;
  if(e.skill==='pull')fireMinePull(e);
  else fireMineFan(e,a);
@@ -2098,6 +2104,103 @@ function advanceMinePull(b,dt){
  }
  b.travel-=distance;b.x=next.x;b.y=next.y;
  return b.travel>1e-9
+}
+const foundryGapHalf=.53,foundryRingHalf=12;
+const foundryInner=60,foundryOuter=350,foundryOutTime=1.25,foundryInTime=1.05;
+let foundryRings=[];
+function inFoundry(){
+ return weaponLesson?weaponLesson.lessonFloor===4:floor===4&&!mission&&!apex
+}
+function foundryCue(e){
+ if(e.phase==='rest')return ['망치를 고쳐 쥡니다','종장이가 자세를 고치는 동안 공격할 수 있습니다.',gold];
+ if(e.skill==='crack')return ['금이 간 이중 고리','바닥에 표시된 금 방향에는 두 고리 모두 빈틈이 있습니다.',gold];
+ if(e.phase==='echoWait'||e.phase==='inward')return ['되돌아오는 고리','바깥에서 안쪽으로 고리가 돌아옵니다.',gold];
+ if(e.skill==='echo')return ['메아리 망치','고리가 바깥으로 퍼진 뒤 같은 중심으로 돌아옵니다.',gold];
+ return ['망치 충격파','넘어뜨린 망치 자리에서 바깥쪽으로 고리가 퍼집니다.',gold]
+}
+function addFoundryRing(owner,from,to,duration,dir,gap=null){
+ foundryRings.push({owner,x:owner.x,y:owner.y,r:from,dir,gap,to,speed:Math.abs(to-from)/duration})
+}
+function advanceFoundryRings(dt){
+ foundryRings=foundryRings.filter(wave=>{
+   if(wave.owner.hp<=0||wave.owner.phase==='stun')return false;
+   const next=wave.dir>0?Math.min(wave.to,wave.r+wave.speed*dt):Math.max(wave.to,wave.r-wave.speed*dt);
+   const dx=p.x-wave.x,dy=p.y-wave.y,d=Math.hypot(dx,dy);
+   const outsideGap=wave.gap===null||Math.cos(Math.atan2(dy,dx)-wave.gap)<Math.cos(foundryGapHalf);
+   if(outsideGap&&d>=Math.min(next,wave.r)-foundryRingHalf&&d<=Math.max(next,wave.r)+foundryRingHalf)hurt(wave.owner.attack);
+   wave.r=next;
+   return wave.r!==wave.to
+ })
+}
+function prepareFoundry(e){
+ e.skill=['outward','echo','crack'][e.stage-1];
+ e.phase='warn';e.time=e.duration=1.6;
+ e.foundryGap=null;
+ if(e.skill==='crack'){
+   const center=Math.atan2(360-e.y,360-e.x);
+   const angles=[-.68,0,.68];
+   e.foundryGap=center+angles[e.pattern++%angles.length]
+ }
+ beep(205,.2,356)
+}
+function updateFoundryBoss(e,dt){
+ if(e.phase==='rest'){
+   if(e.time<=1e-9){prepareGate(e);return}
+   const angle=Math.atan2(p.y-e.y,p.x-e.x)+Math.PI*.34;
+   e.x=Math.max(174,Math.min(546,e.x+Math.cos(angle)*dt*78));
+   e.y=Math.max(166,Math.min(554,e.y+Math.sin(angle)*dt*78));
+   return
+ }
+ if(e.time>1e-9)return;
+ if(e.phase==='warn'){
+   addFoundryRing(e,foundryInner,foundryOuter,foundryOutTime,1,e.foundryGap);
+   if(e.skill==='crack'){
+     addFoundryRing(e,foundryOuter,foundryInner,foundryOutTime,-1,e.foundryGap);
+     e.phase='double'
+   }else e.phase='outward';
+   e.time=foundryOutTime;beep(140,.25,58)
+ }else if(e.phase==='outward'&&e.skill==='echo'){
+   e.phase='echoWait';e.time=.32;
+   beep(185,.18,231)
+ }else if(e.phase==='echoWait'){
+   addFoundryRing(e,foundryOuter,foundryInner,foundryInTime,-1);
+   e.phase='inward';e.time=foundryInTime;
+   beep(218,.23,126)
+ }else{
+   e.phase='rest';e.time=.72;
+   e.foundryGap=null
+ }
+}
+function updateFoundry(e,dt,a,d){
+ if(e.kind==='gate')return updateFoundryBoss(e,dt);
+ if(e.phase==='warn'){
+   if(e.time>1e-9)return;
+   if(e.kind==='hunter'){
+     addFoundryRing(e,35,178,.69,1);
+     e.time=1.55;beep(170,.18,76)
+   }else{
+     for(let i=-2;i<=2;i++){
+       bullet(e,e.face+i*.28,208);
+       shots.at(-1).foundrySpark=true
+     }
+     e.time=1.7;beep(318,.14,92)
+   }
+   e.phase='rest';
+   return
+ }
+ if(e.kind==='hunter'){
+   const speed=d>118?84:0;
+   stepEnemyPosition(e,a,speed,dt);
+   if(e.time>1e-9||d>165)return;
+   e.time=e.duration=.84
+ }else{
+   const speed=d<167?-52:d>309?48:0;
+   stepEnemyPosition(e,a,speed,dt);
+   if(e.time>1e-9)return;
+   e.time=e.duration=.72
+ }
+ e.face=a;e.phase='warn';
+ beep(255,.09,382)
 }
 function lockMarketRush(e){
  const angle=Math.atan2(p.y-e.y,p.x-e.x);
@@ -2193,6 +2296,7 @@ function updateEnemy(e,dt){
  if(e.bazaar&&e.phase!=='stun')return updateMarket(e,dt,a,d);
  if(e.loom&&e.phase!=='stun')return updateLoom(e,dt,a,d);
  if(e.mine&&e.phase!=='stun')return updateMine(e,dt,a,d);
+ if(e.foundry&&e.phase!=='stun')return updateFoundry(e,dt,a,d);
  if(e.zone){
    let z=e.zone;z.left-=dt;
    if(z.left<=1e-9){
@@ -2232,6 +2336,7 @@ function prepareGate(e){
  }
  if(e.loom)return prepareLoom(e);
  if(e.mine)return prepareMine(e);
+ if(e.foundry)return prepareFoundry(e);
  const cycle=gatePatterns[stage-1];
  e.skill=cycle[e.pattern++%cycle.length];
  e.phase='warn';e.time=e.duration=1.6;
@@ -2265,6 +2370,7 @@ function gateCue(e){
  if(e.bazaar)return bazaarCue(e);
  if(e.loom)return loomCue(e);
  if(e.mine)return mineCue(e);
+ if(e.foundry)return foundryCue(e);
  return ['공격 준비','붉은 고리가 차면 공격합니다. 파란 스턴 게이지를 모두 깎으면 공격을 끊을 수 있습니다.',gold]
 }
 function fight(dt){
@@ -2277,6 +2383,7 @@ function fight(dt){
  passive(dt);enemies=enemies.filter(e=>e.hp>0);if(!enemies.length)return reward();
  for(let e of enemies)updateEnemy(e,dt);
  shots=shots.filter(b=>advanceShot(b,dt));
+ if(foundryRings.length)advanceFoundryRings(dt);
  if(hp<=0)end('combat')
 }
 function pos(e){let b=game.getBoundingClientRect();return{x:(e.clientX-b.left)*720/b.width,y:(e.clientY-b.top)*720/b.height}}
@@ -2574,6 +2681,7 @@ function paintLoomEnemy(e){
  c.restore()
 }
 function paintProjectile(b){
+ if(b.foundrySpark)return paintFoundrySpark(b);
  if(b.iron)return paintMineShard(b);
  if(b.shuttle){
    const angle=Math.atan2(b.to.y-b.from.y,b.to.x-b.from.x)+(b.back?Math.PI:0);
@@ -2810,6 +2918,217 @@ function paintMineShard(b){
  line(b.x-b.dx*.08,b.y-b.dy*.08,b.x,b.y,'#ff9d6465',5);
  paintMineShardShape(b.x,b.y,angle)
 }
+function makeFoundryScenery(){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=720;
+ const ctx=canvas.getContext('2d');
+ const shade=ctx.createRadialGradient(360,348,70,360,348,432);
+ shade.addColorStop(0,'#20292865');shade.addColorStop(.65,'#1b2428c4');shade.addColorStop(1,'#111a21f3');
+ ctx.fillStyle=shade;ctx.fillRect(28,28,664,664);
+ const fill=(path,color,edge,width=1.4)=>{
+   const shape=new Path2D(path);ctx.fillStyle=color;ctx.fill(shape);
+   if(edge){ctx.strokeStyle=edge;ctx.lineWidth=width;ctx.stroke(shape)}
+ };
+ // Dark slate floor slabs and quiet traces of old casting runs.
+ for(let y=44;y<688;y+=52){
+   ctx.beginPath();ctx.moveTo(31,y);ctx.lineTo(689,y+((y/4)%6-3));ctx.strokeStyle='#8ca9a112';
+   ctx.lineWidth=1;ctx.stroke()
+ }
+ for(let i=0;i<44;i++){
+   const x=39+(137*i)%646,y=46+(247*i)%635;
+   fill('M'+x+' '+y+'l7 -1l4 2l-4 2l-5 -1Z',i%3===0?'#b28a6246':'#070e1771');
+ }
+ for(const [x,y,angle] of [[106,128,-.20],[613,127,.20],[100,591,.12],[624,594,-.15]]){
+   ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+   const glow=ctx.createRadialGradient(0,19,4,0,19,98);
+   glow.addColorStop(0,'#dd863555');glow.addColorStop(1,'#dd863500');
+   ctx.fillStyle=glow;ctx.fillRect(-98,-79,196,196);
+   fill('M-52 33L-45 -27L-29 -51L27 -51L46 -28L56 32L38 48H-39Z','#10171ebc','#486166',2.5);
+   fill('M-42 31L-38 -21L-23 -42L24 -42L38 -22L45 32L34 39H-35Z','#203037','#60716b',2);
+   fill('M-29 24Q-14 8 -14 -8Q-17 -24 -3 -32Q7 -39 16 -23L20 3Q23 15 33 24L24 31H-26Z','#3d4041','#96765c',1.7);
+   fill('M-29 24Q0 20 33 24L29 29Q1 34 -29 29Z','#ae754c','#d29655',1.3);
+   fill('M-13 -1L-3 0L-5 10L9 13L6 26L0 29L2 17L-10 14L-8 6Z','#141b23','#886957',.8);
+   ctx.restore()
+ }
+ // Wooden beams frame a large completed bronze bell.
+ ctx.save();ctx.translate(360,527);
+ fill('M-103 -21Q-63 -26 -55 -42H54Q66 -26 103 -21L101 -11Q1 -19 -101 -11Z','#213b3d','#5e7770',1.8);
+ fill('M-79 -12H-70L-67 75H-78ZM70 -12H79L79 75H67Z','#583b35','#806757',1.5);
+ fill('M-37 -27H37V-17H-37Z','#876a53','#a99474',1.1);
+ fill('M-11 -24Q-11 -40 -2 -38Q11 -40 12 -24Z','#4b5c53','#728377',1.2);
+ fill('M-29 -15Q-34 -4 -34 14Q-34 30 -44 45Q-43 54 0 55Q43 54 44 45Q34 30 34 14Q34 -5 29 -15Q0 -27 -29 -15Z','#435853','#7f7e64',2);
+ fill('M-44 45Q0 55 44 45L47 50Q39 58 0 59Q-39 58 -47 50Z','#69674e','#a18b66',1.8);
+ for(const x of [-21,21]){
+   ctx.save();ctx.translate(x,10);
+   fill('M0 -7Q7 -7 7 0Q7 6 0 6Q-7 6 -7 0Q-7 -7 0 -7Z','#5c695b','#87836b',1);
+   fill('M-2 0Q-1 -4 2 -1Q3 2 0 3Z','#a09069');
+   ctx.restore()
+ }
+ fill('M0 -19V5L-11 17L6 29L2 45L0 46L2 31L-15 17L-4 3L-4 -18Z','#263437','#89785c',.8);
+ ctx.restore();
+ return canvas
+}
+const foundryScenery=makeFoundryScenery();
+function paintFoundry(){
+ c.drawImage(foundryScenery,0,0);
+ for(const [x,y] of [[108,160],[613,160],[99,622],[622,624]]){
+   const drift=Math.sin(t*3+x)*2;
+   circle(x+drift,y,4,'#f08f45',15);
+   for(let i=0;i<3;i++){
+     const life=(t*(.53+i*.07)+i*.3)%1;
+     circle(x+(i-1)*8+life*drift,y-6-life*22,1.6-life*.8,'#ffc180'+Math.round((1-life)*175).toString(16).padStart(2,'0'))
+   }
+ }
+}
+function paintFoundryHammer(x,y,angle,bronze){
+ c.save();c.translate(x,y);c.rotate(angle);
+ line(0,18,0,-30,bronze?'#95664a':'#8a5f47',5.6);
+ line(-1,-15,-1,16,'#e2b38780',1.8);
+ const bolster=bronze?'#b07d4a':'#7e716f';
+ bazaarShape('M-19 -33L-15 -39H13L20 -33L19 -22L14 -17H-16L-21 -23Z',bolster,'#e0b283',1.8);
+ bazaarShape('M-18 -31L18 -31L18 -24L-18 -23Z','#4e4a52',null);
+ line(-14,-28,15,-28,'#e9b486',1.7);
+ c.restore()
+}
+function paintCastingDoll(e){
+ const lift=e.phase==='warn';
+ c.translate(0,lift?1+2*Math.sin(t*13):0);
+ for(const side of [-1,1]){
+   c.save();c.scale(side,1);
+   bazaarShape('M7 15L18 15L19 28L22 32H6Z','#5e5358','#b39782');
+   line(7,27,22,27,'#ddab75',1.2);
+   bazaarShape('M12 -13Q28 -17 29 -2L28 8L23 12L15 5Z','#7e695f','#c9a07f');
+   c.restore()
+ }
+ bazaarShape('M-17 -12L17 -12L20 7L13 18H-13L-20 7Z','#826c60','#d1a779');
+ bazaarShape('M-15 -10L15 -10L14 2L8 9L-8 9L-14 2Z','#4c6262','#9da698',1.4);
+ for(const x of [-9,0,9])line(x,-7,x*.8,5,'#849b92',1.3);
+ bazaarShape('M-14 -21L-8 -27H9L15 -20L13 -9L8 -5H-8L-13 -9Z','#ad8d75','#e2b992',1.5);
+ rect(-9,-18,18,4,'#222a34');
+ circle(-4,-16,1.9,lift?'#ffd88e':'#e7c69c',lift?9:1);
+ circle(5,-16,1.9,lift?'#ffd88e':'#e7c69c',lift?9:1);
+ paintFoundryHammer(lift?17:21,lift?-11:9,lift?-.65:.54,false)
+}
+function paintBellowsDokkaebi(e){
+ const progress=e.phase==='warn'?Math.max(0,Math.min(1,1-e.time/(e.duration||1))):0;
+ const flare=progress>0;
+ c.scale(1+progress*.19,1+progress*.10);
+ if(Number.isFinite(e.face))c.rotate(e.face);
+ for(const side of [-1,1]){
+   c.save();c.scale(1,side);
+   bazaarShape('M-22 9L-29 16L-37 13L-30 8Z','#8f7869','#d2aa7e',1.4);
+   bazaarShape('M3 11L0 22L15 24L24 15L17 8Z','#335057','#829a8c',1.5);
+   c.restore()
+ }
+ bazaarShape('M-29 -7L-23 -15L7 -16L21 -10V10L7 16L-23 15L-29 7Z','#625057','#b38d7b',1.7);
+ for(let i=0;i<4;i++){
+   const x=-18+i*7;line(x,-13,x+4,0,'#9c786a',1.9);line(x+4,0,x,13,'#b48d76',1.7)
+ }
+ bazaarShape('M-24 -16L19 -15L24 -11L-25 -10Z','#956b4e','#d1a678',1.6);
+ bazaarShape('M-26 11L24 11L19 16L-24 16Z','#8a664e','#c9a079',1.6);
+ bazaarShape('M13 -11Q21 -22 30 -13L27 -8L34 -4L35 4L27 8L30 13Q21 22 13 11Z','#4e746b','#c0aa82',1.8);
+ circle(24,-6,2.5,'#ffdeb0',5);circle(24,6,2.5,'#ffdeb0',5);
+ circle(33,0,flare?4+progress*4:2.4,flare?'#ffd594':'#1d1a23',flare?16:0)
+}
+function paintFoundryBoss(e){
+ const stunned=e.phase==='stun',lift=e.phase==='warn';
+ const edge=stunned?'#9adbe6':'#d1ad8a';
+ c.rotate(stunned?-.10:.022*Math.sin(t*3));
+ bazaarShape('M-9 29L-16 48L-34 48L-39 42L-33 29ZM9 29L16 48H35L39 42L34 29Z','#393845',edge,2);
+ for(const side of [-1,1]){
+   c.save();c.scale(side,1);
+   bazaarShape('M19 -15Q42 -16 49 6L41 26L29 23L21 6Z',stunned?'#407079':'#47645d',edge,2.3);
+   bazaarShape('M36 13L49 14L47 24L38 29L30 25L31 18Z','#c49274','#583a42',2);
+   c.restore()
+ }
+ bazaarShape('M-25 -19Q0 -24 25 -19L31 13L25 39L-24 39L-31 13Z',stunned?'#5b8286':'#35605c',edge,2.2);
+ bazaarShape('M-14 0Q0 5 14 0L24 34Q0 42 -24 34Z','#965e4a','#e2b181',1.8);
+ line(-18,20,18,20,'#d29c72',1.6);line(-11,8,-16,32,'#bb805e',1.3);line(11,8,16,32,'#bb805e',1.3);
+ bazaarShape('M-24 -24Q-28 -51 0 -52Q27 -50 24 -25L16 -10L0 -4L-16 -10Z','#b67e68','#493241',2.3);
+ bazaarShape('M-26 -34L-23 -45Q0 -62 23 -45L29 -34L19 -30L-20 -30Z','#556270',edge,2.2);
+ line(-21,-34,20,-34,'#d8b89d',3);
+ bazaarShape('M-18 -15L-12 -23L0 -18L12 -23L18 -15L11 -7L0 2L-11 -7Z','#373244','#644750',1.8);
+ for(const side of [-1,1]){
+   circle(side*24,-26,7,'#68555e');ring(side*24,-26,7,'#cfb09d');
+   line(side*7,-24,side*13,-26,stunned?'#b0d9ed':'#ffdda9',2.3)
+ }
+ paintFoundryHammer(lift?51:43,lift?-26:21,lift?-.38:.65,true);
+ if(e.hit>.16)ring(0,0,e.r+3,'#fff0ce')
+}
+function paintFoundryEnemy(e){
+ c.save();c.translate(e.x,e.y);c.lineCap='round';c.lineJoin='round';
+ circle(0,5,e.r+1,'#0e161cbd',8);
+ if(e.kind==='gate')paintFoundryBoss(e);
+ else if(e.kind==='shooter')paintBellowsDokkaebi(e);
+ else paintCastingDoll(e);
+ if(e.kind!=='gate'&&e.hit>.16)ring(0,0,e.r+2,'#ffdbb0');
+ c.restore()
+}
+function paintFoundryStrike(e){
+ if(e.kind!=='gate'||e.phase!=='warn'||!Number.isFinite(e.foundryGap))return;
+ const {x,y,foundryGap:angle}=e;
+ const progress=Math.max(0,Math.min(1,1-e.time/(e.duration||1)));
+ const maxRange=1040,start=angle-foundryGapHalf,end=angle+foundryGapHalf;
+ c.save();c.beginPath();c.rect(28,28,664,664);c.clip();
+ c.beginPath();c.moveTo(x,y);c.arc(x,y,maxRange,start,end);c.closePath();
+ c.fillStyle=progress>.65?'#7bdcbf42':'#7bdcbf2b';c.fill();
+ c.setLineDash([8,7]);
+ for(const a of [start,end])line(x,y,x+Math.cos(a)*maxRange,y+Math.sin(a)*maxRange,'#abead6',2.5);
+ c.setLineDash([]);
+ const inner=90+progress*18;
+ const px=x+Math.cos(angle)*inner,py=y+Math.sin(angle)*inner;
+ c.translate(px,py);c.rotate(angle);
+ line(-7,-8,6,0,'#c6f6e6',2.7);line(6,0,-7,8,'#c6f6e6',2.7);
+ c.restore()
+}
+function foundryRingPath(wave){
+ const {x,y,r,gap}=wave;
+ const start=gap==null?0:gap+foundryGapHalf;
+ const end=gap==null?tau:gap+tau-foundryGapHalf;
+ const outer=r+foundryRingHalf,inner=Math.max(0,r-foundryRingHalf);
+ const shape=new Path2D();
+ shape.arc(x,y,outer,start,end);
+ if(inner>0)shape.arc(x,y,inner,end,start,true);
+ else shape.lineTo(x,y);
+ shape.closePath();
+ return shape
+}
+function paintFoundryRingMarks(wave){
+ const {x,y,r,dir,gap}=wave;
+ const start=gap==null?0:gap+foundryGapHalf;
+ const length=gap==null?tau:tau-2*foundryGapHalf;
+ const color=dir>0?'#ffe7a8':'#bce7ff';
+ const edge=Math.max(2,r+5*dir);
+ c.save();c.clip(foundryRingPath(wave));
+ c.strokeStyle=color;c.lineWidth=2.5;
+ c.beginPath();c.arc(x,y,edge,start,start+length);c.stroke();
+ if(r<20){c.restore();return}
+ const marks=Math.min(20,Math.max(3,Math.floor(r*length/65)));
+ for(let i=0;i<marks;i++){
+   const angle=start+(i+.5)*length/marks;
+   c.save();c.translate(x,y);c.rotate(angle);
+   line(r-2*dir,-5,r+9*dir,0,color,1.9);
+   line(r+9*dir,0,r-2*dir,5,color,1.9);
+   c.restore()
+ }
+ c.restore()
+}
+function paintFoundryRings(){
+ c.save();c.beginPath();c.rect(28,28,664,664);c.clip();
+ for(const wave of foundryRings){
+   c.fillStyle=wave.dir>0?'#f4a24d62':'#84b8ef66';
+   c.fill(foundryRingPath(wave))
+ }
+ for(const wave of foundryRings)paintFoundryRingMarks(wave);
+ c.restore()
+}
+function paintFoundrySpark(b){
+ const angle=Math.atan2(b.dy,b.dx);
+ line(b.x-b.dx*.085,b.y-b.dy*.085,b.x,b.y,'#ef7d3d88',5);
+ c.save();c.translate(b.x,b.y);c.rotate(angle);
+ bazaarShape('M-10 -1L-2 -5L8 0L-1 5Z','#ffa35e','#ffe2ab',1.3);
+ line(-3,0,5,0,'#ffefbe',1.5);
+ c.restore()
+}
 function paintEnemy(e){
  const {x,y,r,kind}=e,color=e.phase==='stun'?blue:e.color;
  if(e.zone){
@@ -2821,6 +3140,7 @@ function paintEnemy(e){
  if(e.bazaar)paintBazaarEnemy(e);
  else if(e.loom)paintLoomEnemy(e);
  else if(e.mine)paintMineEnemy(e);
+ else if(e.foundry)paintFoundryEnemy(e);
  else{
  if(kind==='shooter'&&e.time<.5){ring(x,y,r+8,color,1-e.time*2);line(x,y,p.x,p.y,'#ff59724a')}
  c.save();c.translate(x,y);
@@ -2893,7 +3213,8 @@ function draw(){
  if(!dim&&!preview){
    if(inBazaar())paintBazaar();
    else if(inLoom())paintLoom();
-   else if(inMine())paintMine()
+   else if(inMine())paintMine();
+   else if(inFoundry())paintFoundry()
  }
  for(let i=0;i<4;i++){
  c.save();c.translate(360,360);c.rotate(i*Math.PI/2);c.translate(-360,-360);
@@ -2932,7 +3253,8 @@ function draw(){
    if(inBazaar())label('“장부는 두고 가. 사람부터 세어야지.”',360,253,'#f1d7ad',19);
    if(inLoom())label('“아이들 소매를 이었어. 어둠 속에서 놓칠까 봐.”',360,253,'#dfd7ec',18);
    if(inMine())label('“놈이 버팀쇠를 다 먹었는데도, 갱도는 무너지지 않았어.”',360,253,'#f3c4a5',17);
-   const patternKey=inBazaar()?'sashPattern':inLoom()?'warpPattern':inMine()?'minePattern':null;
+   if(inFoundry())label('“열 개를 부었는데, 대답은 열한 번 돌아왔지.”',360,253,'#efd39e',18);
+   const patternKey=inBazaar()?'sashPattern':inLoom()?'warpPattern':inMine()?'minePattern':inFoundry()?'foundryPattern':null;
    if(carryingPatterns.includes(patternKey)){
      const pattern=equipmentPatterns[patternKey];
      c.save();c.translate(360,516);
@@ -2944,19 +3266,24 @@ function draw(){
      }else if(inMine()){
        c.strokeStyle='#ef9e83';c.lineWidth=3;
        c.stroke(new Path2D('M-177 16 L-168 1 L-163 7 L-155 -16 L-150 -4 L-143 -16 L-138 10 L-131 5 L-130 16 Z'));
+     }else if(inFoundry()){
+       c.strokeStyle='#edbe78';c.lineWidth=3;
+       c.stroke(new Path2D('M-172 14 Q-166 8 -167 -3 Q-166 -15 -154 -16 Q-141 -15 -140 -3 Q-141 8 -134 14 Z M-170 9 H-137 M-154 -16 V-21 M-159 -21 H-149'));
      }else c.stroke(new Path2D('M-146 17L-161 2Q-176 -14 -159 -9L-143 7Q-130 17 -133 1L-149 -14Q-159 -23 -160 -7L-147 6Q-137 16 -136 2L-147 -10L-162 6L-153 17'));
      label(pattern.name+' 획득',15,-2,gold,19);
      label('귀환 시 '+pattern.gear+' 제작법 등록',16,21,'#f2e4c4',14);
      c.restore()
    }
-   label(inBazaar()?'첫 종':inLoom()?'둘째 종':inMine()?'셋째 종':'출구',360,367,gold,24);label(inBazaar()?'범종을 울려 2층으로 이동':floor===lastFloor?'마지막 출구 · 클릭하여 탈출':(floor+1)+'층으로 이동  ·  +'+grantDays(floor+1)+'일',360,458,gold,20)
+   label(inBazaar()?'첫 종':inLoom()?'둘째 종':inMine()?'셋째 종':inFoundry()?'넷째 종':'출구',360,367,gold,24);label(inBazaar()?'범종을 울려 2층으로 이동':floor===lastFloor?'마지막 출구 · 클릭하여 탈출':(floor+1)+'층으로 이동  ·  +'+grantDays(floor+1)+'일',360,458,gold,20)
 
  }
  if(combat){
+ if(foundryRings.length)paintFoundryRings();
  for(const e of enemies){
    if(e.bazaar)paintBazaarDanger(e);
    else if(e.loom)paintLoomDanger(e);
-   else if(e.mine)paintMineDanger(e)
+   else if(e.mine)paintMineDanger(e);
+   else if(e.foundry)paintFoundryStrike(e)
  }
  for(let e of enemies)paintEnemy(e);
  for(const b of shots)paintProjectile(b);
@@ -2970,11 +3297,11 @@ function draw(){
  }}c.globalAlpha=1;
  if(isBoss){
    c.save();
-   if(inBazaar()||inLoom()||inMine()){
+   if(inBazaar()||inLoom()||inMine()||inFoundry()){
      if(enemies[0].y<215)c.translate(0,475);
      rect(174,42,372,84,'#100e17bf')
    }
-   const e=enemies[0];label((e.bazaar?'장돌뱅이 도깨비':e.loom?'흰실 길쌈귀':e.mine?'쇠먹는 불가사리':'수문장')+'  ·  '+e.stage+'페이즈   /   '+fmt(Math.max(0,e.hp))+' · '+e.max,360,66,gold,18);
+   const e=enemies[0];label((e.bazaar?'장돌뱅이 도깨비':e.loom?'흰실 길쌈귀':e.mine?'쇠먹는 불가사리':e.foundry?'귀먹은 종장이':'수문장')+'  ·  '+e.stage+'페이즈   /   '+fmt(Math.max(0,e.hp))+' · '+e.max,360,66,gold,18);
    rect(185,80,350,6,'#53332b');rect(185,80,350*Math.max(0,e.hp/e.max),6,gold);
    rect(185,93,350,6,'#173442');rect(185,93,350*e.guard/e.guardMax,6,blue);
    label(e.phase==='stun'?'스턴  ·  피해 4배  ·  회복 '+Math.floor(100*e.guard/e.guardMax)+'%':'스턴  '+fmt(e.guard)+' / '+e.guardMax,360,119,blue,15);
@@ -2993,7 +3320,7 @@ function draw(){
      circle(e.x+90*Math.cos(angle),e.y+90*Math.sin(angle),5,'#fff4db',10);
      c.restore()
    }
- }else label((mission?'파동 미션':inBazaar()?'파장 뒤의 장터':inLoom()?'멈춘 베틀 골목':inMine()?'붉은 갱도':practice?'전투 연습':'일반 전투')+'   /   '+enemies.length+' 마리',360,74,'#ff9aab',19);
+ }else label((mission?'파동 미션':inBazaar()?'파장 뒤의 장터':inLoom()?'멈춘 베틀 골목':inMine()?'붉은 갱도':inFoundry()?'금이 간 종 주조장':practice?'전투 연습':'일반 전투')+'   /   '+enemies.length+' 마리',360,74,'#ff9aab',19);
  if(activeWeapon()){
    if(inBazaar())rect(121,631,478,31,'#130f1cce');
    const w=activeWeapon(),state=techniqueState(),a=state.aim;
@@ -3045,7 +3372,7 @@ function draw(){
  $('dimensions').textContent='미로  '+n+' × '+n;
  $('zcount').textContent=preview?'도주 예시':'안전  '+[...zones].filter(i=>seen.has(i)).length+' / '+zones.size;
  $('pack').textContent=preview?'두 칸 앞':mission?'스윕 전용':practice?'연습 중':'일반전 '+(combat&&!isBoss?enemies.length:balance(floor).count)+'마리';
- $('floor').textContent=inBazaar()?'1층 · 장터':inLoom()?'2층 · 멈춘 베틀 골목':inMine()?'3층 · 붉은 갱도':weaponLesson?'무기 전투 연습':apex?'100층':floor+'층 / 10층';
+ $('floor').textContent=inBazaar()?'1층 · 장터':inLoom()?'2층 · 멈춘 베틀 골목':inMine()?'3층 · 붉은 갱도':inFoundry()?'4층 · 종 주조장':weaponLesson?'무기 전투 연습':apex?'100층':floor+'층 / 10층';
  $('progress').textContent=mission?'미션 '+Math.ceil(missionTime)+'초':practice?'연습 중':cleared?'출구 개방':isBoss?'보스 전투':'수문장 탐색';
  const zoneHtml=[...zones].map(z=>{
    const moves=zoneMoves.get(z),ready=moves===10;
@@ -3083,7 +3410,7 @@ function draw(){
  }
  $('demo').hidden=$('test').hidden=!!weaponLesson;
  $('demo').disabled=$('test').disabled=eclipse||mode!=='walk'||paused;$('test').style.opacity=$('test').disabled?.4:1;
- let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','보상을 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'처음부터에서 다시 도전할 수 있습니다.',blue]:combat?isBoss?gateCue(enemies[0]):inBazaar()?['장터 전투','등불 망령은 민트색 과녁으로 돌진합니다. 재 사수의 주황색 잿불도 피하세요.',gold]:inLoom()?['베틀 골목 전투','실패 사이의 실을 피하세요. 북은 멀리서 뒤집힌 뒤 같은 길로 돌아옵니다.',gold]:inMine()?['붉은 갱도 전투','갱도지기가 곡괭이를 들면 옆을 노리세요. 쇳밥벌레가 멈춘 광석 주변은 철가루가 퍼집니다.',gold]:[practice?'전투 연습':'일반 전투','붉은 사수는 탄환, 주황 추격자는 근접 공격, 보라 술사는 지연 폭발을 사용합니다.',red]:a?['수문장 처치',floor===lastFloor?'출구를 클릭하면 10층에서 탈출합니다.':'남은 시간에 '+grantDays(floor+1)+'일을 더하고 다음 층에서 체력을 회복합니다.',gold]:relocated?['재배치 완료','체력을 모두 회복하고 검은 방을 통로 세 칸 이상 떨어진 곳으로 옮겼습니다.',green]:dim&&safe(room)&&rooms[room].length===1?['퇴로 차단','이곳에서 기다리면 검은 방이 물러납니다.',green]:dim?['바로 옆에 있습니다',eclipse?'검은 방에 들어가면 전투 사망합니다.':'검은 방에 들어가면 전리품과 함께 마을로 귀환합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:safe(room)?['세이프 존',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'')+(eclipse?'시간이 만료되면 안전하게 귀환합니다.':'마을로 귀환하거나 현재 위치에서 저장 후 종료할 수 있습니다.'),green]:['미로 탐색',eclipse?'보스를 쓰러뜨린 뒤 출구에서 귀환할 수 있습니다.':'어두운 보스 문을 찾으세요. 녹색 문 안의 세이프 존에서 마을로 돌아갈 수 있습니다.',blue];
+ let [title,desc,col]=mode==='flee'?[preview?'도주 미리보기':'적들이 도망칩니다',preview?'위쪽 문을 지나 오른쪽으로 한 칸 더 가면 검은 방입니다.':'몬스터들이 검은 방을 피해 달아납니다. 붉은 문을 거쳐 두 칸 앞입니다.',red]:mode==='ready'?['전투 연습','연습 중에는 미로의 시간이 멈춥니다.',blue]:mode==='reward'?['전투 승리','보상을 선택하고 탐색을 이어가세요.',green]:mode==='end'?['기록 종료',practice?'연습을 마치고 미로로 돌아갈 수 있습니다.':'처음부터에서 다시 도전할 수 있습니다.',blue]:combat?isBoss?gateCue(enemies[0]):inBazaar()?['장터 전투','등불 망령은 민트색 과녁으로 돌진합니다. 재 사수의 주황색 잿불도 피하세요.',gold]:inLoom()?['베틀 골목 전투','실패 사이의 실을 피하세요. 북은 멀리서 뒤집힌 뒤 같은 길로 돌아옵니다.',gold]:inMine()?['붉은 갱도 전투','갱도지기가 곡괭이를 들면 옆을 노리세요. 쇳밥벌레가 멈춘 광석 주변은 철가루가 퍼집니다.',gold]:inFoundry()?['종 주조장 전투','망치의 고리는 바깥으로 퍼집니다. 풀무 도깨비가 몸을 부풀리면 정면을 비우세요.',gold]:[practice?'전투 연습':'일반 전투','붉은 사수는 탄환, 주황 추격자는 근접 공격, 보라 술사는 지연 폭발을 사용합니다.',red]:a?['수문장 처치',floor===lastFloor?'출구를 클릭하면 10층에서 탈출합니다.':'남은 시간에 '+grantDays(floor+1)+'일을 더하고 다음 층에서 체력을 회복합니다.',gold]:relocated?['재배치 완료','체력을 모두 회복하고 검은 방을 통로 세 칸 이상 떨어진 곳으로 옮겼습니다.',green]:dim&&safe(room)&&rooms[room].length===1?['퇴로 차단','이곳에서 기다리면 검은 방이 물러납니다.',green]:dim?['바로 옆에 있습니다',eclipse?'검은 방에 들어가면 전투 사망합니다.':'검은 방에 들어가면 전리품과 함께 마을로 귀환합니다.',red]:close===2?['접근 경보','붉게 깜빡이는 문을 거쳐 두 칸 앞에 검은 방이 있습니다.',red]:safe(room)?['세이프 존',(!spawned?'검은 방 출현까지 '+Math.ceil(cfg.delay-clock)+'초. ':'')+(eclipse?'시간이 만료되면 안전하게 귀환합니다.':'마을로 귀환하거나 현재 위치에서 저장 후 종료할 수 있습니다.'),green]:['미로 탐색',eclipse?'보스를 쓰러뜨린 뒤 출구에서 귀환할 수 있습니다.':'어두운 보스 문을 찾으세요. 녹색 문 안의 세이프 존에서 마을로 돌아갈 수 있습니다.',blue];
  $('status').textContent=title;$('status').style.color=col;$('help').textContent=desc;
 }
 let last=performance.now();
@@ -3126,10 +3453,13 @@ const weapons=[
  ...weaponLessons.slice(1).map((_,i)=>starterWeapon(i+1)),
  {name:marketStaff.name,style:marketStaff,skill:marketStaff.skill,power:1.3,life:8,cost:4,ore:1,recipe:{0:2,10:1},needsPattern:'sashPattern'},
  {name:mineSpear.name,style:mineSpear,skill:mineSpear.skill,power:1.35,life:9,cost:6,ore:2,
-  recipe:{0:1,2:2,10:1},needsPattern:'minePattern',effect:'창끝 기본 타격 · 대상 방어율의 25% 무시'}
+  recipe:{0:1,2:2,10:1},needsPattern:'minePattern',effect:'창끝 기본 타격 · 대상 방어율의 25% 무시'},
+ {name:foundryMace.name,style:foundryMace,skill:foundryMace.skill,power:1.4,life:10,cost:8,ore:3,
+  recipe:{2:1,3:2,11:1},needsPattern:'foundryPattern',effect:'기본 타격 · 수문장 스턴 게이지 피해 +30%'}
 ];
 const marketStaffId=weapons.findIndex(item=>item.style===marketStaff);
 const mineSpearId=weapons.findIndex(item=>item.style===mineSpear);
+const foundryMaceId=weapons.findIndex(item=>item.style===foundryMace);
 function equippedStyle(id){
  return weapons[id]?.style??weaponLessons[starterIds.indexOf(id)]
 }
@@ -3312,7 +3642,8 @@ let carryingPatterns=[];
 const equipmentPatterns={
  sashPattern:{name:'샅바 매듭본',source:'1층 도깨비',gear:'장터 장봉'},
  warpPattern:{name:'날실 짜임본',source:'2층 길쌈귀',gear:'서리실 누비옷'},
- minePattern:{name:'쇠이빨 본',source:'3층 쇠먹는 불가사리',gear:'갱도 장창'}
+ minePattern:{name:'쇠이빨 본',source:'3층 쇠먹는 불가사리',gear:'갱도 장창'},
+ foundryPattern:{name:'종벽 거푸집본',source:'4층 귀먹은 종장이',gear:'청동종 철퇴'}
 };
 function patternRegistered(key){return village[key]===true}
 function patternStatus(key){
@@ -3435,7 +3766,7 @@ function renderMarket(){
  $('townLevel').textContent='Lv.'+level+(level===50?' · MAX':'  ·  경험치 '+hero.xp+'/'+need(level))+'　/　'+friends[hero.friend][0]+'　/　'+gearName(hero,'weapon')+' · '+gearName(hero,'armorId');
  const hint=$('shopHint');
  if(needSite!=null&&!village.levels[needSite]&&!(shopTab==='강화'&&village.levels[1])){
-  hint.textContent=(shopTab==='대장간'?patternStatus('sashPattern')+' · '+patternStatus('minePattern')+' · ':shopTab==='갑옷 제작'?patternStatus('warpPattern')+' · ':'')+'시설을 건설하면 이용할 수 있습니다.';
+  hint.textContent=(shopTab==='대장간'?patternStatus('sashPattern')+' · '+patternStatus('minePattern')+' · '+patternStatus('foundryPattern')+' · ':shopTab==='갑옷 제작'?patternStatus('warpPattern')+' · ':'')+'시설을 건설하면 이용할 수 있습니다.';
   townCard(lots[needSite][0],lots[needSite][2],'건설 계획',()=>{closeTownStore();openWorks(needSite)});return
  }
  if(shopTab==='먹거리'){
@@ -3452,11 +3783,12 @@ function renderMarket(){
  }
  if(shopTab==='주점')return renderArchive();
  if(shopTab==='창고'){
-   hint.textContent=patternStatus('sashPattern')+' · '+patternStatus('warpPattern')+' · '+patternStatus('minePattern')+' / 일반전에서 층별 재료 25% · 보스는 재료와 주화 각 1개 확정 · 귀환 시 입고되며 전투 사망 시 소멸합니다.';
+   hint.textContent=patternStatus('sashPattern')+' · '+patternStatus('warpPattern')+' · '+patternStatus('minePattern')+' · '+patternStatus('foundryPattern')+' / 일반전에서 층별 재료 25% · 보스는 재료와 주화 각 1개 확정 · 귀환 시 입고되며 전투 사망 시 소멸합니다.';
    for(let k of [10,11,12,0,1,2,3,4,5,6,7,8,9]){
      const use=k===0?'장터 장봉 · 서리실 누비옷 · 갱도 장창 · 붉은 검':k===2?'갱도 장창 · 월식검 · 붉은 검':k===1?'서리실 누비옷 · 흑철 갑옷 · 심연의 판갑':k===10?'장터 장봉 · 서리실 누비옷 · 갱도 장창 · 붉은 검 · 심연의 판갑':k>=10?'붉은 검 · 심연의 판갑':k%2?'심연의 판갑':'전설의 붉은 검';
      const sites=lots.flatMap(([name],i)=>blueprints[i].slice(village.levels[i]).some(spec=>spec[k])?[name]:[]);
-     townCard(sourceName(k)+' · '+goods[k]+' ×'+(hero.goods[k]??0),use+(sites.length?' / 공사 · '+sites.join(', '):''),'대장간 보기',()=>chooseTab('대장간'))
+     const foundryUse=Object.hasOwn(weapons[foundryMaceId].recipe,k)?'청동종 철퇴 · ':'';
+     townCard(sourceName(k)+' · '+goods[k]+' ×'+(hero.goods[k]??0),foundryUse+use+(sites.length?' / 공사 · '+sites.join(', '):''),'대장간 보기',()=>chooseTab('대장간'))
    }
    return
  }
@@ -3480,6 +3812,7 @@ function renderMarket(){
    if(shopTab==='대장간'){
      equipmentCard('weapon',marketStaffId,true);
      equipmentCard('weapon',mineSpearId,true);
+     equipmentCard('weapon',foundryMaceId,true);
    }
    if(shopTab==='갑옷 제작')equipmentCard('armorId',quiltId,true);
    for(const slot of slots){
